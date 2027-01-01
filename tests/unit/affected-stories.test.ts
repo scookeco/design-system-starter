@@ -214,6 +214,17 @@ describe('the gallery: which stories a change reaches', () => {
     expect(statsProblems(gallery, stats).problems).toEqual(['src/components/Slider/Slider.tsx → src/components/Badge/Badge.tsx: an import the bundler saw and the graph missed']);
   });
 
+  it('a ?raw import is not a self-edge: the wrapper module lists its own file as its importer', () => {
+    // Storybook 11 wraps each ?raw import in a module of its own, with the file itself as the importer.
+    const stats = {
+      modules: [
+        { id: './src/components/Badge/Badge.css?raw', reasons: [{ moduleName: './src/components/Badge/Badge.css' }] },
+        { id: './src/components/Badge/Badge.css', reasons: [{ moduleName: './src/components/Badge/Badge.css?raw' }] },
+      ],
+    };
+    expect(statsProblems(gallery, stats).problems).toEqual([]);
+  });
+
   it('a committed baseline maps to its story; a deleted usage doc reaches every Docs tab through the glob that listed it', () => {
     expect(run(['tests/visual/__screenshots__/linux/list-page--dark.png']).ids).toEqual(['list-page']);
     expect(run(['docs/usage/Gone.usage.tsx'], ['docs/usage/Gone.usage.tsx']).ids).toEqual(['badge-docs', 'slider-docs']);

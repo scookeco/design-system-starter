@@ -697,7 +697,9 @@ export const statsProblems = (gallery: Gallery, stats: { modules: StatsModule[] 
     if (!gallery.reachable.has(file)) problems.push(`${file}: in the bundle, not reached by the graph`);
     for (const reason of m.reasons ?? []) {
       const importer = statsFile(root, reason.moduleName);
-      if (!importer) continue;
+      // A `?raw` import is wrapped in a module of its own; the bundler lists the wrapper as the file's
+      // importer. Stripped of its query the wrapper is the file itself: not an edge between two files.
+      if (!importer || importer === file) continue;
       edges += 1;
       const info = gallery.graph.info(importer);
       const known = info.imports.some((e) => e.to === file) || info.reexports.some((r) => r.to === file);
