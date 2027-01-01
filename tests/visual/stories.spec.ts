@@ -8,7 +8,7 @@ import { runChecks } from './wcag22-run';
  * One test per story per theme, generated from the built Storybook's index.json, so a new story or
  * Docs tab is covered without touching this file. Each test loads the story once and runs, in order:
  *
- *   @visual   the full-page screenshot
+ *   @visual   the full-page screenshot, where screenshotThemes says (Guides: none; dark: composed pages only)
  *   @a11y     axe (light only: colour contrast is checked per token pair in tests/unit/contrast.test.ts,
  *             and axe on the dark theme repeats the light run's structural checks for about a third of
  *             the test's time)
@@ -32,18 +32,32 @@ const hasBaselines = (snapshotPath: string) => {
   return existsSync(dir) && readdirSync(dir).some((f) => f.endsWith('.png'));
 };
 
+/**
+ * Which themes a story's screenshot covers. Guides are text pages: axe reads them, a picture adds
+ * little. The dark theme is kept for the composed pages (Foundations, Layouts, Examples), where a
+ * dark-only break shows up; a component or primitive's dark colours are checked by the token
+ * contrast unit tests, so its dark screenshot is dropped.
+ */
+const DARK_SCREENSHOT_TITLE = /^(Foundations|Layouts|Examples)\//;
+const screenshotThemes = (title: string): readonly (typeof THEMES)[number][] =>
+  title.startsWith('Guides/') ? [] : DARK_SCREENSHOT_TITLE.test(title) ? ['light', 'dark'] : ['light'];
+
 const violations = (results: Awaited<ReturnType<typeof runAxe>>) =>
   results.violations.map((v) => `${v.id} (${v.impact ?? 'n/a'}): ${v.help}\n  ${v.nodes.map((n) => n.target.join(' ')).join('\n  ')}`);
 
 for (const story of stories) {
+  const shots = screenshotThemes(story.title);
   for (const theme of THEMES) {
-    const tags = ['@visual', ...(theme === 'light' ? ['@a11y', '@wcag22'] : [])];
+    // A dark test exists only for a dark screenshot: axe and the WCAG 2.2 checks run in the light theme.
+    if (theme === 'dark' && !shots.includes('dark')) continue;
+    const shot = shots.includes(theme);
+    const tags = [...(shot ? ['@visual'] : []), ...(theme === 'light' ? ['@a11y', '@wcag22'] : [])];
     test(`${story.title} / ${story.name} [${theme}] ${tags.join(' ')}`, async ({ page }, testInfo) => {
       // Screenshot, axe and the WCAG 2.2 checks share the test: each keeps its own budget.
       test.setTimeout(120_000);
       await openStory(page, story.id, theme);
 
-      if (STEPS.visual) {
+      if (STEPS.visual && shot) {
         const name = `${story.id}--${theme}.png`;
         const updating = testInfo.config.updateSnapshots === 'all' || testInfo.config.updateSnapshots === 'changed';
         if (!updating && !hasBaselines(testInfo.snapshotPath(name))) {

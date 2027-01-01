@@ -9445,7 +9445,7 @@ The gallery is the test fixture. Every state gets a story, and every story is sc
 |---|---|---|
 | Unit (Vitest) | Token source and aliases, contrast in light and dark, CSS structure, the token usage map, component behaviour (names, roles, keyboard, focus), the examples, docs coverage. | `npm test` |
 | Lint rules | Every ESLint and Stylelint rule fires on its violation fixture, every import boundary is proved, and the clean controls pass. | `npm run test:rules` |
-| Visual | A full-page screenshot of every story in light and dark, against Linux baselines. | `npm run test:visual` (`npm run test:visual:changed` while iterating) |
+| Visual | A full-page screenshot of every story against Linux baselines: in light, in dark for Foundations, Layouts and Examples, and none for Guides (axe reads those). | `npm run test:visual` (`npm run test:visual:changed` while iterating) |
 | axe | WCAG 2.2 A and AA rules on every story in both themes, and on every Docs tab. | `npm run test:visual` |
 | WCAG 2.2 checks | Target size, focus not obscured, accessible authentication and consistent help on every story; each check proved by a fixture story that must fail it. | `npm run test:wcag22` |
 | Budgets | Library JS and CSS size, one component’s cost, and that one import pulls in only what it composes. | `npm run size` (inside `npm run check`) |
