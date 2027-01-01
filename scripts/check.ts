@@ -38,26 +38,26 @@ const STAGES: Stage[] = [
 ];
 
 /**
- * Time budgets, in seconds: two to four times what each stage took on a clean install (an 8-core laptop,
- * all stages running at once). A stage over its budget fails the check, so the suite can't get slower
+ * Time budgets, in seconds, sized for the CI runner: the test stage took 32 s on an 8-core laptop and
+ * 90 s on GitHub's Ubuntu runner, and the whole check about 3 minutes there. A stage over its budget fails the check, so the suite can't get slower
  * without someone noticing: find what grew (the slowest tests are in the stage's own output) before
  * raising a number, and raise it only in the change that needs it. `wall` is the whole run when the
  * stages run concurrently; --serial skips it, because serial is slower by design.
  * CHECK_BUDGETS=off turns every budget off (a slow machine, a debugging session).
  */
 const BUDGETS: Record<string, number> = {
-  wall: 90,
-  test: 90,
-  typecheck: 60,
-  'test:rules': 60,
-  'manifest:check': 60,
-  'lint:js': 60,
-  size: 45,
-  'lint:css': 30,
-  'dead-modules': 30,
-  build: 30,
-  'build:app': 30,
-  'tokens:check': 30,
+  wall: 300,
+  test: 180,
+  typecheck: 120,
+  'test:rules': 120,
+  'manifest:check': 120,
+  'lint:js': 120,
+  size: 90,
+  'lint:css': 60,
+  'dead-modules': 60,
+  build: 60,
+  'build:app': 60,
+  'tokens:check': 60,
 };
 
 const ROOT = resolve(import.meta.dirname, '..');
