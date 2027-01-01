@@ -56,7 +56,7 @@ Delete one example at a time, and run the loop after each:
 1. **Delete the files.** Remove `src/examples/<Name>.tsx` and `<Name>.stories.tsx`, plus the extra files the table below lists.
 2. **Delete the routes.** Remove the example's rows from `src/examples/routes.tsx`. Each group has a comment naming it.
 3. **Run `npm run typecheck`.** It names every file that still imports what you deleted. A test file named after the example goes whole. In a shared test file, delete only the `describe` blocks for that example.
-4. **Run `npx vitest run`.** The checks name the rest:
+4. **Run `npm test`.** The checks name the rest:
    - `routes.test.tsx` lists links that now lead nowhere: nav items in `ExampleShell.tsx`, `GO_KEYS` and `PALETTE_ACTIONS` in `CommandMenu.tsx`, and `HOME` in `routes.tsx`.
    - `story-links.test.ts` lists guide links to the deleted stories. Add the example's title id (for example `'examples-inbox'`) to `REMOVED_EXAMPLES` in `docs/ui/removedExamples.ts`. Those links then render as plain text, and Page archetypes says the example isn't in this repo.
    - `repo-docs.test.ts` lists lines in this README and in `CLAUDE.md` that name deleted files, or tell agents to copy a deleted example. Edit or delete those lines.
@@ -147,6 +147,7 @@ No provider is chosen here. This is where one plugs in:
 | `npm run typecheck` | `tsc --noEmit`, strict. |
 | `npm run lint` | ESLint (`lint:js`) and Stylelint (`lint:css`), zero warnings allowed. |
 | `npm test` | Vitest: token, contrast, CSS-structure and component tests. |
+| `npm run test:storybook` | Interaction tests: every story with a `play` function, run in Chromium through the Storybook Vitest addon (Vitest browser mode). |
 | `npm run test:rules` | Lints every file in `fixtures/violations/` and asserts that the expected rule fires. |
 | `npm run dead-modules` | Fails on any module under `src/` or `docs/` that no entry point reaches (the app, `src/index.ts`, a story, a test, a script or config), naming each. Exceptions go in `KEEP` in `scripts/dead-modules.ts`, with a reason. |
 | `npm run build` | Library build (`dist/index.js`, `dist/styles.css`). |
