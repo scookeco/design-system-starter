@@ -188,12 +188,6 @@ export const vars = {
     },
     "mark": {
       "overhang": "var(--space-mark-overhang)"
-    },
-    "page": {
-      "margin": "var(--space-page-margin)"
-    },
-    "document": {
-      "grid-gap": "var(--space-document-grid-gap)"
     }
   },
   "size": {
@@ -260,26 +254,6 @@ export const vars = {
     },
     "skeleton": {
       "block": "var(--size-skeleton-block)"
-    },
-    "document": {
-      "measure": "var(--size-document-measure)",
-      "clause-indent": "var(--size-document-clause-indent)",
-      "note": "var(--size-document-note)",
-      "grid-row": "var(--size-document-grid-row)",
-      "seal": "var(--size-document-seal)",
-      "field": "var(--size-document-field)",
-      "barcode": "var(--size-document-barcode)"
-    },
-    "signature": {
-      "slot-inline": "var(--size-signature-slot-inline)",
-      "slot-block": "var(--size-signature-slot-block)",
-      "tag-inline": "var(--size-signature-tag-inline)"
-    },
-    "page": {
-      "letter": {
-        "inline": "var(--size-page-letter-inline)",
-        "block": "var(--size-page-letter-block)"
-      }
     }
   },
   "radius": {
@@ -291,8 +265,7 @@ export const vars = {
   "font": {
     "family": {
       "body": "var(--font-family-body)",
-      "code": "var(--font-family-code)",
-      "signature": "var(--font-family-signature)"
+      "code": "var(--font-family-code)"
     },
     "weight": {
       "body": "var(--font-weight-body)",
@@ -302,7 +275,6 @@ export const vars = {
   "border": {
     "width": {
       "default": "var(--border-width-default)",
-      "field": "var(--border-width-field)",
       "change-bar": "var(--border-width-change-bar)"
     }
   },
@@ -347,9 +319,7 @@ export const vars = {
   "ratio": {
     "square": "var(--ratio-square)",
     "landscape": "var(--ratio-landscape)",
-    "wide": "var(--ratio-wide)",
-    "page": "var(--ratio-page)",
-    "page-landscape": "var(--ratio-page-landscape)"
+    "wide": "var(--ratio-wide)"
   },
   "text": {
     "body": "var(--text-body)",
@@ -360,8 +330,7 @@ export const vars = {
     "heading-1": "var(--text-heading-1)",
     "heading-2": "var(--text-heading-2)",
     "heading-3": "var(--text-heading-3)",
-    "heading-4": "var(--text-heading-4)",
-    "signature": "var(--text-signature)"
+    "heading-4": "var(--text-heading-4)"
   }
 } as const;
 

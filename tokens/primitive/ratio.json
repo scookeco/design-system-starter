@@ -10,12 +10,6 @@
     },
     "16-9": {
       "$value": 1.7778
-    },
-    "letter": {
-      "$value": 0.7727
-    },
-    "letter-landscape": {
-      "$value": 1.2941
     }
   }
 }

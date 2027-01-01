@@ -10520,24 +10520,6 @@
           ]
         },
         {
-          "token": "ratio.page",
-          "readBy": [
-            {
-              "unit": "Frame",
-              "how": "prop"
-            }
-          ]
-        },
-        {
-          "token": "ratio.page-landscape",
-          "readBy": [
-            {
-              "unit": "Frame",
-              "how": "prop"
-            }
-          ]
-        },
-        {
           "token": "ratio.square",
           "readBy": [
             {
@@ -25674,30 +25656,6 @@
       "chain": [
         "ratio.landscape",
         "aspect.4-3"
-      ],
-      "modes": {}
-    },
-    "ratio.page": {
-      "cssVar": "--ratio-page",
-      "tier": "semantic",
-      "type": "number",
-      "description": "A page (US Letter, 8.5 × 11). DocumentViewer's paper is at least this tall: a short document still reads as a page, a longer one grows.",
-      "value": "0.7727",
-      "chain": [
-        "ratio.page",
-        "aspect.letter"
-      ],
-      "modes": {}
-    },
-    "ratio.page-landscape": {
-      "cssVar": "--ratio-page-landscape",
-      "tier": "semantic",
-      "type": "number",
-      "description": "A landscape page (US Letter turned, 11 × 8.5): a landscape DocumentPage in a grid document.",
-      "value": "1.2941",
-      "chain": [
-        "ratio.page-landscape",
-        "aspect.letter-landscape"
       ],
       "modes": {}
     },

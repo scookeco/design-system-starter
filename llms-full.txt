@@ -4585,7 +4585,7 @@ Props:
 
 Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
-Variants: ratio (square | landscape | wide | page | page-landscape).
+Variants: ratio (square | landscape | wide).
 
 **When to use**
 
@@ -4626,7 +4626,7 @@ Variants: ratio (square | landscape | wide | page | page-landscape).
 - Layout only. The media keeps its own alternative: `alt=""` when a visible name sits beside it, a real description when it carries information.
 
 Stories: `primitives-frame--landscape`, `primitives-frame--square`, `primitives-frame--wide`, `primitives-frame--centred-content`.
-Tokens read: `ratio.landscape`, `ratio.page`, `ratio.page-landscape`, `ratio.square`, `ratio.wide`.
+Tokens read: `ratio.landscape`, `ratio.square`, `ratio.wide`.
 
 ### Grid
 
@@ -7180,7 +7180,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 
 - `border.width.change-bar` `var(--border-width-change-bar)`: `2px`. The bar in the left margin beside a changed line in a redline (Change), as Word draws it.
 - `border.width.default` `var(--border-width-default)`: `1px`. Hairline borders on controls and surfaces.
-- `border.width.field` `var(--border-width-field)`: `2px`. Field tags placed on a document for a signer to complete (SignatureBlock).
 - `color.action.danger` `var(--color-action-danger)`: `#dc2626` (dark `#f87171`). Destructive action fill.
 - `color.action.danger-hover` `var(--color-action-danger-hover)`: `#b91c1c` (dark `#fca5a5`)
 - `color.action.primary` `var(--color-action-primary)`: `#4f46e5` (dark `#818cf8`). Primary action fill.
@@ -7272,7 +7271,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `focus.ring.width` `var(--focus-ring-width)`: `2px`. Thickness of the focus outline.
 - `font.family.body` `var(--font-family-body)`: `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. All interface text.
 - `font.family.code` `var(--font-family-code)`: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`. Code, IDs and other machine-readable values.
-- `font.family.signature` `var(--font-family-signature)`: `"Snell Roundhand", "Segoe Script", "Brush Script MT", cursive`. An adopted signature drawn on a signature line (SignatureBlock). A system script face: no font is downloaded.
 - `font.weight.body` `var(--font-weight-body)`: `400`. Running text.
 - `font.weight.strong` `var(--font-weight-strong)`: `600`. Emphasis inside running text.
 - `icon.stroke` `var(--icon-stroke)`: `1.75`. Stroke width for the system icon set.
@@ -7287,8 +7285,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `radius.pill` `var(--radius-pill)`: `9999px`. Badges and pills.
 - `radius.surface` `var(--radius-surface)`: `8px`. Cards, tables, dialogs, popovers.
 - `ratio.landscape` `var(--ratio-landscape)`: `1.3333`. File and document previews.
-- `ratio.page` `var(--ratio-page)`: `0.7727`. A page (US Letter, 8.5 × 11). DocumentViewer's paper is at least this tall: a short document still reads as a page, a longer one grows.
-- `ratio.page-landscape` `var(--ratio-page-landscape)`: `1.2941`. A landscape page (US Letter turned, 11 × 8.5): a landscape DocumentPage in a grid document.
 - `ratio.square` `var(--ratio-square)`: `1`. Avatars, logos, square thumbnails.
 - `ratio.wide` `var(--ratio-wide)`: `1.7778`. Video, cover images, banners.
 - `shadow.card` `var(--shadow-card)`: `0 1px 2px 0 #0206171a`. Resting surfaces on the canvas: cards, tables.
@@ -7301,7 +7297,7 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `size.avatar.md` `var(--size-avatar-md)`: `32px`. Avatar diameters.
 - `size.avatar.sm` `var(--size-avatar-sm)`: `24px`. Avatar diameters.
 - `size.bar` `var(--size-bar)`: `8px`. Thickness of Progress and Meter bars.
-- `size.breakpoint.lg` `var(--size-breakpoint-lg)`: `75rem`. At and above this a DocumentViewer's canvas has room beside the paper: clause notes move into the margin (below it they sit under the clause heading).
+- `size.breakpoint.lg` `var(--size-breakpoint-lg)`: `75rem`. At and above this a layout has room beside its main column.
 - `size.breakpoint.md` `var(--size-breakpoint-md)`: `48rem`. Below this the app shell's sidebar collapses to a drawer.
 - `size.breakpoint.sm` `var(--size-breakpoint-sm)`: `40rem`. Below this PageLayout stacks its nav, main and aside regions.
 - `size.content.lg` `var(--size-content-lg)`: `75rem`. Max measure for Center.
@@ -7314,13 +7310,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `size.dialog.lg` `var(--size-dialog-lg)`: `48rem`. Dialog widths: sm for confirmations, md for short forms, lg for longer forms.
 - `size.dialog.md` `var(--size-dialog-md)`: `36rem`. Dialog widths: sm for confirmations, md for short forms, lg for longer forms.
 - `size.dialog.sm` `var(--size-dialog-sm)`: `28rem`. Dialog widths: sm for confirmations, md for short forms, lg for longer forms.
-- `size.document.barcode` `var(--size-document-barcode)`: `96px`. Size of a QR code on a document (Barcode), its quiet zone included.
-- `size.document.clause-indent` `var(--size-document-clause-indent)`: `48px`. The gutter a clause number hangs in (Clause); each nested clause indents one more.
-- `size.document.field` `var(--size-document-field)`: `96px`. Least width of a field to fill in a document, and of the blank line an empty one prints as (DocumentField).
-- `size.document.grid-row` `var(--size-document-grid-row)`: `32px`. Height of one row in a DocumentGrid: the coordinate system a form page places its fields on.
-- `size.document.measure` `var(--size-document-measure)`: `48rem`. Max inline size of the paper: one continuous surface, centred, no page breaks.
-- `size.document.note` `var(--size-document-note)`: `12rem`. Inline size of a clause note in the margin beside the paper (ClauseNote).
-- `size.document.seal` `var(--size-document-seal)`: `96px`. Size of an issuer's seal or stamp on a certificate or license (Seal).
 - `size.drawer.md` `var(--size-drawer-md)`: `28rem`. Drawer widths: sm for navigation, md for details and filters.
 - `size.drawer.sm` `var(--size-drawer-sm)`: `16rem`. Drawer widths: sm for navigation, md for details and filters.
 - `size.grid-item.lg` `var(--size-grid-item-lg)`: `20rem`. Minimum item width for auto-fit Grid.
@@ -7329,8 +7318,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `size.icon.md` `var(--size-icon-md)`: `20px`. Icon sizes: sm inline with body text and in controls, md beside larger text.
 - `size.icon.sm` `var(--size-icon-sm)`: `16px`. Icon sizes: sm inline with body text and in controls, md beside larger text.
 - `size.overlay-max` `var(--size-overlay-max)`: `24rem`. Max width for tooltips and toasts.
-- `size.page.letter.block` `var(--size-page-letter-block)`: `11in`. Height of a US Letter page.
-- `size.page.letter.inline` `var(--size-page-letter-inline)`: `8.5in`. Width of a US Letter page.
 - `size.rail` `var(--size-rail)`: `48px`. Width of AppShell’s collapsed sidebar: the icon rail.
 - `size.scroll-region.lg` `var(--size-scroll-region-lg)`: `48rem`. Max block size for scrollable regions such as tables.
 - `size.scroll-region.md` `var(--size-scroll-region-md)`: `36rem`. Max block size for scrollable regions such as tables.
@@ -7338,13 +7325,9 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `size.sidebar.lg` `var(--size-sidebar-lg)`: `20rem`. Sidebar widths.
 - `size.sidebar.md` `var(--size-sidebar-md)`: `16rem`. Sidebar widths.
 - `size.sidebar.sm` `var(--size-sidebar-sm)`: `12rem`. Sidebar widths.
-- `size.signature.slot-block` `var(--size-signature-slot-block)`: `64px`. Block size of the space a signature takes.
-- `size.signature.slot-inline` `var(--size-signature-slot-inline)`: `12rem`. Inline size of the space a signature takes.
-- `size.signature.tag-inline` `var(--size-signature-tag-inline)`: `96px`. Inline size of the Sign tag inside the slot: half of it.
 - `size.skeleton.block` `var(--size-skeleton-block)`: `12rem`. Default height of a block skeleton (card, chart, image).
 - `size.target-min` `var(--size-target-min)`: `24px`. WCAG 2.2 minimum target size (24px).
 - `size.viewport.block` `var(--size-viewport-block)`: `100dvh`. Full viewport height: the app shell's block size.
-- `space.document.grid-gap` `var(--space-document-grid-gap)`: `4px`. Gap between the cells of a DocumentGrid.
 - `space.gap.2xl` `var(--space-gap-2xl)`: `48px`. Space between siblings. Layout primitives take these as gap.
 - `space.gap.2xs` `var(--space-gap-2xs)`: `4px`. Space between siblings. Layout primitives take these as gap.
 - `space.gap.lg` `var(--space-gap-lg)`: `24px`. Space between siblings. Layout primitives take these as gap.
@@ -7359,7 +7342,6 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `space.inset.xl` `var(--space-inset-xl)`: `32px`. Padding inside a box.
 - `space.inset.xs` `var(--space-inset-xs)`: `4px`. Padding inside a box.
 - `space.mark.overhang` `var(--space-mark-overhang)`: `2px`. How far a highlight’s or a data field’s background reaches past its text on each side, without moving the text.
-- `space.page.margin` `var(--space-page-margin)`: `1in`. Margin around a printed page's content, and inside a fixed form page.
 - `space.scroll-padding.end` `var(--space-scroll-padding-end)`: `80px`. Above a sticky action bar (AppShell, FocusedLayout and Drawer footers). At least the tallest bar.
 - `space.scroll-padding.start` `var(--space-scroll-padding-start)`: `48px`. Below a sticky header row (Table). At least the header's height.
 - `space.scroll-padding.toast` `var(--space-scroll-padding-toast)`: `128px`. Above an open toast (AppShell’s toast region, fixed at the end of main), so focus scrolls clear of it. At least one toast with an action.
@@ -7372,9 +7354,8 @@ Path, CSS custom property, value (and dark value), what it is for. Look up compo
 - `text.heading-3` `var(--text-heading-3)`: `600 1.25rem/1.375 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. Subsections.
 - `text.heading-4` `var(--text-heading-4)`: `600 1.125rem/1.375 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. Small groups, card headers.
 - `text.label` `var(--text-label)`: `500 0.875rem/1.25 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`. Form labels, buttons, tabs and navigation.
-- `text.signature` `var(--text-signature)`: `400 1.875rem/1.25 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive`. A signature drawn on its line (SignatureBlock, signed).
 - `z.base` `var(--z-base)`: `0`. Content in normal flow.
-- `z.behind` `var(--z-behind)`: `-1`. Behind content inside an isolated part: a document’s watermark, under its text.
+- `z.behind` `var(--z-behind)`: `-1`. Behind content inside an isolated part, under its text.
 - `z.dropdown` `var(--z-dropdown)`: `200`. Panels anchored to a trigger that close on their own: menus, selects, popovers, hover cards.
 - `z.modal` `var(--z-modal)`: `400`. Modal dialogs and drawers with their scrim. Everything below is inert while one is open.
 - `z.overlay` `var(--z-overlay)`: `300`. Layers over part of the page that aren’t modal: the skip link as it appears, an Imposter’s overlay (inside the Imposter’s own stacking context).
