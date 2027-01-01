@@ -18600,18 +18600,6 @@
     }
   ],
   "tokens": {
-    "border.width.change-bar": {
-      "cssVar": "--border-width-change-bar",
-      "tier": "semantic",
-      "type": "dimension",
-      "description": "The bar in the left margin beside a changed line in a redline (Change), as Word draws it.",
-      "value": "2px",
-      "chain": [
-        "border.width.change-bar",
-        "border-width.2"
-      ],
-      "modes": {}
-    },
     "border.width.default": {
       "cssVar": "--border-width-default",
       "tier": "semantic",

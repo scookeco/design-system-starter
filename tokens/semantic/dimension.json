@@ -258,10 +258,6 @@
       "default": {
         "$value": "{border-width.1}",
         "$description": "Hairline borders on controls and surfaces."
-      },
-      "change-bar": {
-        "$value": "{border-width.2}",
-        "$description": "The bar in the left margin beside a changed line in a redline (Change), as Word draws it."
       }
     }
   },

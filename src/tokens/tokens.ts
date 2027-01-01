@@ -274,8 +274,7 @@ export const vars = {
   },
   "border": {
     "width": {
-      "default": "var(--border-width-default)",
-      "change-bar": "var(--border-width-change-bar)"
+      "default": "var(--border-width-default)"
     }
   },
   "focus": {

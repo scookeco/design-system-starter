@@ -7178,7 +7178,6 @@ A persistent, quiet disclaimer sits under every composer: “AI can make mistake
 
 Path, CSS custom property, value (and dark value), what it is for. Look up component-tier tokens and alias chains in the manifest.
 
-- `border.width.change-bar` `var(--border-width-change-bar)`: `2px`. The bar in the left margin beside a changed line in a redline (Change), as Word draws it.
 - `border.width.default` `var(--border-width-default)`: `1px`. Hairline borders on controls and surfaces.
 - `color.action.danger` `var(--color-action-danger)`: `#dc2626` (dark `#f87171`). Destructive action fill.
 - `color.action.danger-hover` `var(--color-action-danger-hover)`: `#b91c1c` (dark `#fca5a5`)
