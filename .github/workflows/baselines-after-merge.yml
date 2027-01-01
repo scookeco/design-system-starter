@@ -95,12 +95,14 @@ jobs:
         env:
           SHA: ${{ needs.decide.outputs.sha }}
         run: |
+          # This step runs in sh, which has no ${SHA::7} substring expansion: cut the short SHA out explicitly.
+          short=$(printf '%.7s' "$SHA")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A tests/visual/__screenshots__/linux
           if git diff --cached --quiet; then
             if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-              echo "::notice title=No screenshot changed::Every Linux baseline already matches ${SHA::7}."
+              echo "::notice title=No screenshot changed::Every Linux baseline already matches ${short}."
             else
               echo "::notice title=No screenshot changed::The visual run failed on axe or the WCAG 2.2 checks, not on a screenshot. Fix the code: main stays red until then."
             fi
@@ -108,7 +110,7 @@ jobs:
           fi
           git diff --cached --stat | tail -1
           git checkout -B visual-baselines/main
-          git commit -m "Update Linux visual baselines after ${SHA::7}"
+          git commit -m "Update Linux visual baselines after ${short}"
           # One rolling branch: each failed run on main replaces it with that commit plus its baselines.
           git push --force origin visual-baselines/main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
@@ -131,9 +133,9 @@ jobs:
           fi
           open=$(gh pr list --repo "$REPO" --head visual-baselines/main --state open --json number --jq '.[0].number')
           if [ -n "$open" ]; then
-            echo "::notice title=Baselines updated::Pull request #$open now has the screenshots from ${SHA::7}."
+            echo "::notice title=Baselines updated::Pull request #$open now has the screenshots from ${short}."
             exit 0
           fi
           gh pr create --repo "$REPO" --base main --head visual-baselines/main \
-            --title "Update visual baselines after ${SHA::7}" \
+            --title "Update visual baselines after ${short}" \
             --body "The full visual run on main failed at ${SHA}. These are every Linux baseline regenerated from that commit in the canonical image (linux/arm64): review each changed image, and merge if it is the change you meant. An axe or WCAG 2.2 failure is not in here: if main is still red after this merges, fix the code."
