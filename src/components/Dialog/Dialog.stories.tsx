@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { createFormatter } from '../../format/format';
 import { Button } from '../Button/Button';
 import { Checkbox } from '../Checkbox/Checkbox';
@@ -123,5 +124,44 @@ export const SideWithoutFooter: Story = {
     description: undefined,
     title: 'Hardware lease',
     children: <Text>{`Owned by Facilities · updated ${f.date('2026-09-10')}`}</Text>,
+  },
+};
+
+/**
+ * Interaction test: a click opens the dialog, Escape closes it, and focus goes back to the button that
+ * opened it. Runs in the Storybook test project (npm run test:storybook); the same story still renders
+ * in the gallery and the screenshot and axe runs.
+ */
+export const OpenAndClose: Story = {
+  args: { trigger: <Button>Open dialog</Button> },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(document.body);
+    const trigger = canvas.getByRole('button', { name: 'Open dialog' });
+    await userEvent.click(trigger);
+    const dialog = await page.findByRole('dialog', { name: 'New record' });
+    // The dialog fades in: wait for it to be visible rather than checking the first frame.
+    await waitFor(() => expect(dialog).toBeVisible());
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(page.queryByRole('dialog', { name: 'New record' })).toBeNull());
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+/**
+ * Interaction test: a side sheet takes focus inside itself when it opens, and Tab cannot leave it.
+ */
+export const SideSheetKeepsFocus: Story = {
+  args: { side: 'end', title: 'Filters', trigger: <Button>Filters</Button>, children: <Checkbox label="Active" /> },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Filters' }));
+    const sheet = await page.findByRole('dialog', { name: 'Filters' });
+    await waitFor(() => expect(sheet).toContainElement(document.activeElement as HTMLElement));
+    for (let i = 0; i < 6; i += 1) {
+      await userEvent.tab();
+      await expect(sheet).toContainElement(document.activeElement as HTMLElement);
+    }
   },
 };

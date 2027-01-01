@@ -43,6 +43,10 @@
       "description": "Vitest: token, contrast, CSS-structure and component tests."
     },
     {
+      "command": "npm run test:storybook",
+      "description": "Interaction tests: every story with a `play` function, run in Chromium through the Storybook Vitest addon (Vitest browser mode)."
+    },
+    {
       "command": "npm run test:rules",
       "description": "Lints every file in `fixtures/violations/` and asserts that the expected rule fires."
     },
@@ -6614,6 +6618,14 @@
           {
             "id": "components-dialog--side-without-footer",
             "name": "Side Without Footer"
+          },
+          {
+            "id": "components-dialog--open-and-close",
+            "name": "Open And Close"
+          },
+          {
+            "id": "components-dialog--side-sheet-keeps-focus",
+            "name": "Side Sheet Keeps Focus"
           }
         ],
         "composes": [

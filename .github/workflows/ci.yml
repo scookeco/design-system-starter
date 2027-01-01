@@ -32,6 +32,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Interaction tests: play functions in a real browser (Vitest browser mode, through the Storybook addon).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook
 
   # Decides whether anything that can change a rendered pixel (or an axe result) changed, which
   # visual run it gets, and the image it runs in.
