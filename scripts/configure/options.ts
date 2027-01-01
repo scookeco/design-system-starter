@@ -95,7 +95,7 @@ export const OPTIONS: Option[] = [
         // Without screenshots the dark theme has nothing to run (axe and the WCAG 2.2 checks are light only).
         out = sub(
           out,
-          /  const shots = screenshotThemes[\s\S]*?const tags = [^\n]*\n/,
+          / {2}const shots = screenshotThemes[\s\S]*?const tags = [^\n]*\n/,
           "  for (const theme of THEMES) {\n    if (theme === 'dark') continue;\n    const tags = ['@a11y', '@wcag22'];\n",
         );
         out = sub(out, 'async ({ page }, testInfo) =>', 'async ({ page }) =>');
