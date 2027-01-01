@@ -5354,19 +5354,23 @@
       "kind": "component",
       "dir": "src/components/Combobox",
       "exports": [
-        "Combobox"
+        "Combobox",
+        "MultiSelect"
       ],
       "stylesheets": [
-        "src/components/Combobox/Combobox.css"
+        "src/components/Combobox/Combobox.css",
+        "src/components/Combobox/MultiSelect.css"
       ],
       "composes": [
         "Icon",
-        "Picker"
+        "Picker",
+        "Tag"
       ],
       "composesAll": [
         "Field",
         "Icon",
-        "Picker"
+        "Picker",
+        "Tag"
       ],
       "tokens": [
         {
@@ -5383,6 +5387,10 @@
           "readBy": [
             {
               "unit": "Picker",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -5406,6 +5414,10 @@
             {
               "unit": "Field",
               "how": "css"
+            },
+            {
+              "unit": "Tag",
+              "how": "css"
             }
           ]
         },
@@ -5428,6 +5440,10 @@
             {
               "unit": "Field",
               "how": "css"
+            },
+            {
+              "unit": "Tag",
+              "how": "css"
             }
           ]
         },
@@ -5440,6 +5456,10 @@
             },
             {
               "unit": "Picker",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -5475,6 +5495,10 @@
             },
             {
               "unit": "Picker",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -5529,6 +5553,15 @@
           ]
         },
         {
+          "token": "font.weight.strong",
+          "readBy": [
+            {
+              "unit": "Tag",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "icon.stroke",
           "readBy": [
             {
@@ -5560,6 +5593,15 @@
           ]
         },
         {
+          "token": "radius.pill",
+          "readBy": [
+            {
+              "unit": "Tag",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "radius.surface",
           "readBy": [
             {
@@ -5580,6 +5622,10 @@
         {
           "token": "size.control.lg",
           "readBy": [
+            {
+              "unit": "Combobox",
+              "how": "css"
+            },
             {
               "unit": "Field",
               "how": "css"
@@ -5641,6 +5687,10 @@
             {
               "unit": "Picker",
               "how": "css"
+            },
+            {
+              "unit": "Tag",
+              "how": "css"
             }
           ]
         },
@@ -5649,6 +5699,10 @@
           "readBy": [
             {
               "unit": "Field",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -5675,6 +5729,10 @@
           "token": "space.inset.2xs",
           "readBy": [
             {
+              "unit": "Combobox",
+              "how": "css"
+            },
+            {
               "unit": "Picker",
               "how": "css"
             }
@@ -5698,6 +5756,10 @@
             },
             {
               "unit": "Picker",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -5746,6 +5808,10 @@
             },
             {
               "unit": "Picker",
+              "how": "css"
+            },
+            {
+              "unit": "Tag",
               "how": "css"
             }
           ]
@@ -13310,494 +13376,6 @@
           "readBy": [
             {
               "unit": "Meter",
-              "how": "css"
-            }
-          ]
-        }
-      ]
-    },
-    "MultiSelect": {
-      "kind": "component",
-      "dir": "src/components/MultiSelect",
-      "exports": [
-        "MultiSelect"
-      ],
-      "stylesheets": [
-        "src/components/MultiSelect/MultiSelect.css"
-      ],
-      "composes": [
-        "Icon",
-        "Picker",
-        "Tag"
-      ],
-      "composesAll": [
-        "Field",
-        "Icon",
-        "Picker",
-        "Tag"
-      ],
-      "tokens": [
-        {
-          "token": "color.bg.elevated",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.bg.hover",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.bg.subtle",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.bg.surface",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.border.default",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.border.strong",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.default",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.disabled",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.link",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.muted",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.focus",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.status.danger.fg",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "ease.enter",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "focus.ring.offset",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "focus.ring.width",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "font.weight.strong",
-          "readBy": [
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "icon.stroke",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "motion.base",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "radius.control",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "radius.pill",
-          "readBy": [
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "radius.surface",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "shadow.popover",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.control.lg",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "MultiSelect",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.control.md",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.control.sm",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.icon.md",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.icon.sm",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.overlay-max",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.target-min",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.2xs",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.sm",
-          "readBy": [
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.xs",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.2xs",
-          "readBy": [
-            {
-              "unit": "MultiSelect",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.md",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.sm",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.xs",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.body",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.body-lg",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.caption",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            },
-            {
-              "unit": "Tag",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.label",
-          "readBy": [
-            {
-              "unit": "Field",
-              "how": "css"
-            },
-            {
-              "unit": "Picker",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "z.dropdown",
-          "readBy": [
-            {
-              "unit": "Picker",
               "how": "css"
             }
           ]

@@ -17,7 +17,7 @@ const ADOPTED = [
   },
   {
     feature: '`@starting-style` with transitions',
-    where: 'Entry of Popover, Tooltip, HoverCard, Menu, ContextMenu, Select, the pickers (Combobox, MultiSelect, DatePicker), Dialog, Drawer, CommandPalette and Toast',
+    where: 'Entry of Popover, Tooltip, HoverCard, Menu, ContextMenu, Select, the pickers (Combobox, DatePicker), Dialog, Drawer, CommandPalette and Toast',
     replaces: 'Nothing: overlays appeared at once. They now fade (a toast rises, a drawer slides from its edge) over motion tokens, with no JavaScript and no change to Radix or React Aria.',
     baseline: 'Newly available (2024-08-06)',
     without: 'The rule is ignored and the overlay appears at once, as before. Reduced motion makes the duration 0ms.',
@@ -149,7 +149,7 @@ const OVERLAYS = [
     why: 'Item-aligned positioning, typeahead, scroll buttons. The native equivalent (a customisable select) isn’t Baseline.',
   },
   {
-    component: 'Combobox, MultiSelect, DatePicker',
+    component: 'Combobox, DatePicker',
     from: 'React Aria',
     native: 'Keep React Aria',
     why: 'Combobox and grid keyboard models, virtual focus, announcements and collision handling, all measured in script.',

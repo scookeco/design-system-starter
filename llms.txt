@@ -137,7 +137,6 @@ UI rules (design system v0)
 - [Menu](docs/usage/Menu.usage.tsx): Action menu
 - [Message](docs/usage/Message.usage.tsx): One turn in a ChatThread: a header, the content
 - [Meter](docs/usage/Meter.usage.tsx): How much of a limit is used: seats, storage, API calls
-- [MultiSelect](docs/usage/MultiSelect.usage.tsx): Choosing several values from a list that narrows as you type
 - [Nav](docs/usage/Nav.usage.tsx): Vertical navigation: the app's primary sidebar or a section sub-nav
 - [NavTabs](docs/usage/NavTabs.usage.tsx): Section navigation that looks like tabs but is links
 - [NumberField](docs/usage/NumberField.usage.tsx): A number typed in the reader's own format

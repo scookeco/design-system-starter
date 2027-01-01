@@ -4485,9 +4485,48 @@
       "kind": "component",
       "source": "src/components/Combobox/Combobox.tsx",
       "status": null,
-      "description": "A text field with a list of options that narrows as you type: choosing one value from many (an owner from 200 people, an account). Typing filters by a locale-aware \"contains\"; ↑ ↓ move, ↵ chooses, Esc closes. Behaviour, ARIA and focus come from React Aria's ComboBox.",
+      "description": "A text field with a list of options that narrows as you type: choosing one value from many (an owner from 200 people, an account), or with `selection=\"multiple\"` several values from a longer list (tags, teams, event types in a filter), shown as removable chips while the list stays open. Typing filters by a locale-aware \"contains\"; ↑ ↓ move, ↵ chooses, Esc closes. Behaviour, ARIA and focus come from React Aria's ComboBox.",
       "docs": "docs/usage/Combobox.usage.tsx",
       "props": [
+        {
+          "name": "selection",
+          "type": "'single'",
+          "required": false,
+          "default": null,
+          "description": "One value (the default), or several shown as removable chips.",
+          "values": [
+            "multiple",
+            "single"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "default": null,
+          "description": "The chosen option's value, or null for none. The chosen values, in the order they were chosen."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null) => void",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "removeLabel",
+          "type": "undefined",
+          "required": false,
+          "default": null,
+          "description": "Accessible name of each chip's remove button: `(label) => 'Remove Legal'`."
+        },
         {
           "name": "label",
           "type": "string",
@@ -4506,27 +4545,6 @@
           "name": "options",
           "type": "readonly ComboboxOption[]",
           "required": true,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "value",
-          "type": "string | null",
-          "required": false,
-          "default": null,
-          "description": "The chosen option's value, or null for none."
-        },
-        {
-          "name": "defaultValue",
-          "type": "string | null",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "onValueChange",
-          "type": "(value: string | null) => void",
-          "required": false,
           "default": null,
           "description": null
         },
@@ -4555,7 +4573,7 @@
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "required": false,
-          "default": "'md'",
+          "default": null,
           "description": null,
           "values": [
             "sm",
@@ -4582,27 +4600,27 @@
           "type": "string",
           "required": false,
           "default": null,
-          "description": "Form field name: the chosen value is submitted."
+          "description": "Form field name: the chosen value is submitted (one value per chosen option when `selection=\"multiple\"`)."
         },
         {
           "name": "emptyMessage",
           "type": "string",
           "required": false,
-          "default": "'No matches'",
+          "default": null,
           "description": "Shown in the list when nothing matches what was typed."
         },
         {
           "name": "showOptionsLabel",
           "type": "string",
           "required": false,
-          "default": "'Show options'",
+          "default": null,
           "description": "Accessible name of the button that opens the list."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "default": "false",
+          "default": null,
           "description": "Render the list open (gallery and tests)."
         }
       ],
@@ -4614,6 +4632,10 @@
         "UNSAFE_style": true
       },
       "variants": {
+        "selection": [
+          "multiple",
+          "single"
+        ],
         "size": [
           "sm",
           "md",
@@ -4629,7 +4651,8 @@
       "usage": {
         "whenToUse": [
           "Choosing one value from a list too long to scan (people, accounts, countries): type to narrow it.",
-          "A filter that picks one actor or one owner."
+          "A filter that picks one actor or one owner.",
+          "Choosing several values from a longer list (event types in a filter, tags, teams): `selection=\"multiple\"`, the chosen values stay visible as removable chips while more are added."
         ],
         "whenNotToUse": [
           {
@@ -4637,8 +4660,8 @@
             "instead": "`Select`"
           },
           {
-            "situation": "Several values",
-            "instead": "`MultiSelect`"
+            "situation": "A handful of options that fit on screen, several to choose",
+            "instead": "a group of `Checkbox`es"
           },
           {
             "situation": "Free text with suggestions, or jumping around the app",
@@ -4646,8 +4669,8 @@
           }
         ],
         "do": {
-          "caption": "A long list with a second line that tells similar names apart.",
-          "code": "<Combobox label=\"Owner\" options={PEOPLE} defaultValue=\"p02\" />"
+          "caption": "A long list with a second line that tells similar names apart; with `selection=\"multiple\"`, chosen values as chips, each with its own remove button.",
+          "code": "<Stack gap=\"sm\">\n  <Combobox label=\"Owner\" options={PEOPLE} defaultValue=\"p02\" />\n  <Combobox selection=\"multiple\" label=\"Events\" options={EVENTS} defaultValue={['member.role_changed']} />\n</Stack>"
         },
         "dont": {
           "caption": "Three options behind typing: a Select (or radios) shows them at once.",
@@ -4657,7 +4680,9 @@
           "React Aria’s combobox pattern: the input keeps focus, ↑ ↓ move through the list (announced), ↵ chooses, Esc closes; the button opens the list for pointer users.",
           "Label, description and error are wired by React Aria’s slots and laid out like every other field.",
           "Inside a Dialog the list portals into the dialog and Esc closes only the list.",
-          "Typing matches with a locale-aware “contains”, so accents and case don’t get in the way."
+          "Typing matches with a locale-aware “contains”, so accents and case don’t get in the way.",
+          "With `selection=\"multiple\"` the options announce whether they’re selected and the list stays open while you choose. Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input.",
+          "`MultiSelect` is the same as `<Combobox selection=\"multiple\" />`, kept for one release."
         ]
       },
       "unit": {
@@ -4698,12 +4723,37 @@
           {
             "id": "components-combobox--in-dialog",
             "name": "In Dialog"
+          },
+          {
+            "id": "components-combobox--multiple-empty",
+            "name": "Multiple Empty"
+          },
+          {
+            "id": "components-combobox--multiple-with-values",
+            "name": "Multiple With Values"
+          },
+          {
+            "id": "components-combobox--multiple-wrapping",
+            "name": "Multiple Wrapping"
+          },
+          {
+            "id": "components-combobox--multiple-with-error",
+            "name": "Multiple With Error"
+          },
+          {
+            "id": "components-combobox--multiple-disabled",
+            "name": "Multiple Disabled"
+          },
+          {
+            "id": "components-combobox--multiple-open",
+            "name": "Multiple Open"
           }
         ],
         "composes": [
           "Field",
           "Icon",
-          "Picker"
+          "Picker",
+          "Tag"
         ],
         "tokens": [
           "color.bg.elevated",
@@ -4721,9 +4771,11 @@
           "ease.enter",
           "focus.ring.offset",
           "focus.ring.width",
+          "font.weight.strong",
           "icon.stroke",
           "motion.base",
           "radius.control",
+          "radius.pill",
           "radius.surface",
           "shadow.popover",
           "size.control.lg",
@@ -4762,7 +4814,7 @@
       "kind": "type-only",
       "source": "src/components/Combobox/Combobox.tsx",
       "status": null,
-      "description": null,
+      "description": "`selection` chooses the value: a string or null (default), or a list with `selection=\"multiple\"`.",
       "partOf": "Combobox",
       "propsOf": "Combobox"
     },
@@ -6262,6 +6314,13 @@
           "description": null
         },
         {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
           "name": "startName",
           "type": "string",
           "required": false,
@@ -6271,13 +6330,6 @@
         {
           "name": "endName",
           "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "hideLabel",
-          "type": "boolean",
           "required": false,
           "default": null,
           "description": null
@@ -10262,11 +10314,19 @@
     {
       "name": "MultiSelect",
       "kind": "component",
-      "source": "src/components/MultiSelect/MultiSelect.tsx",
-      "status": null,
-      "description": "Choosing several values from a list that narrows as you type: tags, teams, event types in a filter. Chosen values show as removable chips in the field; the list stays open while you pick. Behaviour, ARIA and focus come from React Aria's ComboBox in multiple-selection mode.",
-      "docs": "docs/usage/MultiSelect.usage.tsx",
+      "source": "src/components/Combobox/Combobox.tsx",
+      "status": "deprecated",
+      "description": null,
+      "partOf": "Combobox",
+      "docs": "docs/usage/Combobox.usage.tsx",
       "props": [
+        {
+          "name": "defaultValue",
+          "type": "readonly string[]",
+          "required": false,
+          "default": null,
+          "description": null
+        },
         {
           "name": "label",
           "type": "string",
@@ -10275,18 +10335,18 @@
           "description": "Visible label and accessible name. Required."
         },
         {
-          "name": "hideLabel",
+          "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": null,
           "description": null
         },
         {
-          "name": "options",
-          "type": "readonly MultiSelectOption[]",
-          "required": true,
+          "name": "name",
+          "type": "string",
+          "required": false,
           "default": null,
-          "description": null
+          "description": "Form field name: the chosen value is submitted (one value per chosen option when `selection=\"multiple\"`)."
         },
         {
           "name": "value",
@@ -10296,45 +10356,10 @@
           "description": "The chosen values, in the order they were chosen."
         },
         {
-          "name": "defaultValue",
-          "type": "readonly string[]",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "onValueChange",
-          "type": "(value: string[]) => void",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "error",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "required": false,
-          "default": "'md'",
+          "default": null,
           "description": null,
           "values": [
             "sm",
@@ -10343,8 +10368,8 @@
           ]
         },
         {
-          "name": "disabled",
-          "type": "boolean",
+          "name": "placeholder",
+          "type": "string",
           "required": false,
           "default": null,
           "description": null
@@ -10357,39 +10382,67 @@
           "description": null
         },
         {
-          "name": "name",
+          "name": "description",
           "type": "string",
           "required": false,
           "default": null,
-          "description": "Form field name: one value per chosen option is submitted."
-        },
-        {
-          "name": "emptyMessage",
-          "type": "string",
-          "required": false,
-          "default": "'No matches'",
           "description": null
         },
         {
-          "name": "showOptionsLabel",
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Render the list open (gallery and tests)."
+        },
+        {
+          "name": "error",
           "type": "string",
           "required": false,
-          "default": "'Show options'",
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "required": false,
+          "default": null,
           "description": null
         },
         {
           "name": "removeLabel",
           "type": "(label: string) => string",
           "required": false,
-          "default": "(text) => `Remove ${text}`",
+          "default": null,
           "description": "Accessible name of each chip's remove button: `(label) => 'Remove Legal'`."
         },
         {
-          "name": "defaultOpen",
+          "name": "hideLabel",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Render the list open (gallery and tests)."
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "options",
+          "type": "readonly ComboboxOption[]",
+          "required": true,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Shown in the list when nothing matches what was typed."
+        },
+        {
+          "name": "showOptionsLabel",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Accessible name of the button that opens the list."
         }
       ],
       "inherits": [],
@@ -10407,135 +10460,28 @@
         ]
       },
       "states": [
-        "hideLabel",
         "disabled",
         "required",
-        "defaultOpen"
-      ],
-      "usage": {
-        "whenToUse": [
-          "Choosing several values from a longer list: event types in a filter, tags, teams.",
-          "When the chosen values should stay visible (as chips) while more are added."
-        ],
-        "whenNotToUse": [
-          {
-            "situation": "A handful of options that fit on screen",
-            "instead": "a group of `Checkbox`es"
-          },
-          {
-            "situation": "One value",
-            "instead": "`Combobox` or `Select`"
-          }
-        ],
-        "do": {
-          "caption": "Chosen values as chips, each with its own remove button; the list narrows as you type.",
-          "code": "<MultiSelect label=\"Events\" options={EVENTS} defaultValue={['member.role_changed']} />"
-        },
-        "dont": {
-          "caption": "Two independent yes/no settings squeezed into a multi-select: checkboxes are clearer.",
-          "code": "<Stack gap=\"xs\">\n  <Checkbox label=\"Email me\" />\n  <Checkbox label=\"Notify me in the app\" />\n</Stack>"
-        },
-        "accessibility": [
-          "React Aria’s combobox in multiple-selection mode: options announce whether they’re selected, and the list stays open while you choose.",
-          "Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input.",
-          "The field wraps onto more lines rather than hiding chosen values behind a count."
-        ]
-      },
-      "unit": {
-        "dir": "src/components/MultiSelect",
-        "stories": [
-          {
-            "id": "components-multiselect--empty",
-            "name": "Empty"
-          },
-          {
-            "id": "components-multiselect--with-values",
-            "name": "With Values"
-          },
-          {
-            "id": "components-multiselect--wrapping",
-            "name": "Wrapping"
-          },
-          {
-            "id": "components-multiselect--with-error",
-            "name": "With Error"
-          },
-          {
-            "id": "components-multiselect--disabled",
-            "name": "Disabled"
-          },
-          {
-            "id": "components-multiselect--open",
-            "name": "Open"
-          }
-        ],
-        "composes": [
-          "Field",
-          "Icon",
-          "Picker",
-          "Tag"
-        ],
-        "tokens": [
-          "color.bg.elevated",
-          "color.bg.hover",
-          "color.bg.subtle",
-          "color.bg.surface",
-          "color.border.default",
-          "color.border.strong",
-          "color.fg.default",
-          "color.fg.disabled",
-          "color.fg.link",
-          "color.fg.muted",
-          "color.focus",
-          "color.status.danger.fg",
-          "ease.enter",
-          "focus.ring.offset",
-          "focus.ring.width",
-          "font.weight.strong",
-          "icon.stroke",
-          "motion.base",
-          "radius.control",
-          "radius.pill",
-          "radius.surface",
-          "shadow.popover",
-          "size.control.lg",
-          "size.control.md",
-          "size.control.sm",
-          "size.icon.md",
-          "size.icon.sm",
-          "size.overlay-max",
-          "size.target-min",
-          "space.gap.2xs",
-          "space.gap.sm",
-          "space.gap.xs",
-          "space.inset.2xs",
-          "space.inset.md",
-          "space.inset.sm",
-          "space.inset.xs",
-          "text.body",
-          "text.body-lg",
-          "text.caption",
-          "text.label",
-          "z.dropdown"
-        ]
-      }
+        "defaultOpen",
+        "hideLabel"
+      ]
     },
     {
       "name": "MultiSelectOption",
       "kind": "type-only",
-      "source": "src/components/MultiSelect/MultiSelect.tsx",
-      "status": null,
+      "source": "src/components/Combobox/Combobox.tsx",
+      "status": "deprecated",
       "description": null,
-      "partOf": "MultiSelect",
-      "definition": "type MultiSelectOption = PickerOptionData"
+      "partOf": "Combobox",
+      "definition": "type MultiSelectOption = ComboboxOption"
     },
     {
       "name": "MultiSelectProps",
       "kind": "type-only",
-      "source": "src/components/MultiSelect/MultiSelect.tsx",
-      "status": null,
+      "source": "src/components/Combobox/Combobox.tsx",
+      "status": "deprecated",
       "description": null,
-      "partOf": "MultiSelect",
+      "partOf": "Combobox",
       "propsOf": "MultiSelect"
     },
     {
