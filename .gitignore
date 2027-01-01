@@ -11,3 +11,6 @@ blob-report/
 # Visual baselines: CI (Linux) is the source of truth. Local platform snapshots stay local.
 tests/visual/__screenshots__/*
 !tests/visual/__screenshots__/linux/
+
+# Storybook 11 leaves this lock file beside the config while it runs.
+.storybook/storybook.lock
