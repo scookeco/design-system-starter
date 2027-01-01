@@ -13,7 +13,7 @@ const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../package.
  * else: data fetching, caching, mocking and validation are the app's choice, so they stay
  * devDependencies used by src/app and the examples (ESLint keeps them out of the system's code).
  *
- * React Aria (react-aria-components) is there for Combobox, MultiSelect, DatePicker,
+ * React Aria (react-aria-components) is there for Combobox, DatePicker,
  * DateRangePicker and NumberField only, wrapped like the Radix parts. @internationalized/date is
  * its own date library (already one of its dependencies, at the same range, so it dedupes): the
  * pickers need it to turn ISO date strings into its date values, and it is not re-exported.

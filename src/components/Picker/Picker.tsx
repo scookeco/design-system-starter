@@ -1,5 +1,5 @@
 /**
- * Internal: what the React Aria pickers (Combobox, MultiSelect, DatePicker, DateRangePicker,
+ * Internal: what the React Aria pickers (Combobox, DatePicker,
  * NumberField) share. Their label, description and error use React Aria's own slots, so the
  * control is labelled and described by React Aria's wiring, styled with the Field anatomy's
  * classes, so every form control keeps one structure and spacing.

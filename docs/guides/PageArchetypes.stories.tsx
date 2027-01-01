@@ -59,7 +59,7 @@ const ARCHETYPES = [
     id: 'examples-admin-console--members',
     example: 'Admin console',
     choose: 'Workspace administration: members and roles, the audit log, and the enterprise controls that grow around them.',
-    shows: 'Members (invite, change role with a review of the capabilities it adds and removes, remove; your own role and the last admin protected) and a filterable audit log (actor Combobox, event MultiSelect, DateRangePicker in the reader’s time zone, expandable rows, CSV export of the current filter); actions disabled with a reason or hidden by capability; the audit tab hidden and its route guarded.',
+    shows: 'Members (invite, change role with a review of the capabilities it adds and removes, remove; your own role and the last admin protected) and a filterable audit log (actor Combobox, event Combobox with selection="multiple", a DatePicker range in the reader’s time zone, expandable rows, CSV export of the current filter); actions disabled with a reason or hidden by capability; the audit tab hidden and its route guarded.',
   },
   {
     archetype: 'Settings',
