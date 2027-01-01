@@ -146,6 +146,10 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shard }}/4
       - name: The stories this change reaches (pull request, dispatched)
         if: needs.changes.outputs.full != 'true'
+        # Axe and the WCAG 2.2 checks only. Screenshots run on main and nightly (the full run above), and
+        # the Baselines after merge workflow reviews any that changed: a PR doesn't wait on them.
+        env:
+          VISUAL_STEPS: a11y,wcag22
         run: npm run test:visual:changed -- --base origin/${{ needs.changes.outputs.base }} -- --shard=${{ matrix.shard }}/4 --pass-with-no-tests
       - if: failure()
         uses: actions/upload-artifact@v7

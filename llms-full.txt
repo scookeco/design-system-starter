@@ -9482,7 +9482,7 @@ npm run test:visual:canonical -- --update      # the same stories in the CI imag
 #### The draft workflow
 
 - Open pull requests as drafts while iterating: they run the check job only, which is fast.
-- Mark it ready for review to build the gallery and run the visual, axe and WCAG 2.2 shards. Only Check is required to merge: fix any axe or WCAG 2.2 failure first, but a screenshot that changed on purpose can merge.
+- Mark it ready for review to build the gallery and run the axe and WCAG 2.2 shards. Screenshots are not compared on pull requests: main and the nightly run compare them, and the Baselines after merge workflow reviews any that changed. Only Check is required to merge, but fix any axe or WCAG 2.2 failure first.
 - After merge, the full run on main regenerates any screenshots that changed and opens one pull request with them to review (the Baselines after merge workflow).
 
 #### WCAG checks and rule tests
