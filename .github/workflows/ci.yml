@@ -104,7 +104,7 @@ jobs:
           retention-days: 7
 
   visual:
-    name: Visual regression and axe (${{ matrix.shard }}/4)
+    name: Visual regression and axe (${{ matrix.shard }}/8)
     needs: [changes, storybook]
     if: needs.storybook.result == 'success'
     # A shard that runs past this fails instead of quietly getting slower. Shards took 6 to 10 minutes
@@ -122,7 +122,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -143,14 +143,14 @@ jobs:
           fi
       - name: Every story (main, nightly)
         if: needs.changes.outputs.full == 'true'
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+        run: npx playwright test --shard=${{ matrix.shard }}/8
       - name: The stories this change reaches (pull request, dispatched)
         if: needs.changes.outputs.full != 'true'
         # Axe and the WCAG 2.2 checks only. Screenshots run on main and nightly (the full run above), and
         # the Baselines after merge workflow reviews any that changed: a PR doesn't wait on them.
         env:
           VISUAL_STEPS: a11y,wcag22
-        run: npm run test:visual:changed -- --base origin/${{ needs.changes.outputs.base }} -- --shard=${{ matrix.shard }}/4 --pass-with-no-tests
+        run: npm run test:visual:changed -- --base origin/${{ needs.changes.outputs.base }} -- --shard=${{ matrix.shard }}/8 --pass-with-no-tests
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
@@ -161,7 +161,7 @@ jobs:
           retention-days: 14
 
   # One stable check name for branch protection. A matrix job skipped by its `if` never
-  # expands, so "(1/4)" … "(4/4)" would never report; require this job instead of the shards.
+  # expands, so "(1/8)" … "(8/8)" would never report; require this job instead of the shards.
   # It passes when the shards were skipped (a draft, or nothing visual changed).
   visual-gate:
     name: Visual regression and axe
