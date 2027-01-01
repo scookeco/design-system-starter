@@ -37,6 +37,29 @@ const STAGES: Stage[] = [
   { script: 'size', needs: ['build'] },
 ];
 
+/**
+ * Time budgets, in seconds: two to four times what each stage took on a clean install (an 8-core laptop,
+ * all stages running at once). A stage over its budget fails the check, so the suite can't get slower
+ * without someone noticing: find what grew (the slowest tests are in the stage's own output) before
+ * raising a number, and raise it only in the change that needs it. `wall` is the whole run when the
+ * stages run concurrently; --serial skips it, because serial is slower by design.
+ * CHECK_BUDGETS=off turns every budget off (a slow machine, a debugging session).
+ */
+const BUDGETS: Record<string, number> = {
+  wall: 90,
+  test: 90,
+  typecheck: 60,
+  'test:rules': 60,
+  'manifest:check': 60,
+  'lint:js': 60,
+  size: 45,
+  'lint:css': 30,
+  'dead-modules': 30,
+  build: 30,
+  'build:app': 30,
+  'tokens:check': 30,
+};
+
 const ROOT = resolve(import.meta.dirname, '..');
 const verbose = process.argv.includes('--verbose');
 const serial = process.argv.includes('--serial');
@@ -101,4 +124,18 @@ const failed = all.filter((r) => !r.ok && !r.skipped);
 if (failed.length > 0) {
   console.log(`\n${String(failed.length)} failed: ${failed.map((r) => r.script).join(', ')} (output above)`);
   process.exit(1);
+}
+
+// Time budgets: a passing stage that took too long still fails the check.
+if (process.env.CHECK_BUDGETS !== 'off') {
+  const wall = (performance.now() - started) / 1000;
+  const over = [
+    ...all.filter((r) => r.ok && (BUDGETS[r.script] ?? Infinity) * 1000 < r.ms).map((r) => `${r.script}: ${seconds(r.ms)} (budget ${String(BUDGETS[r.script])}s)`),
+    ...(!serial && wall > (BUDGETS.wall ?? Infinity) ? [`the whole check: ${wall.toFixed(1)}s (budget ${String(BUDGETS.wall)}s)`] : []),
+  ];
+  if (over.length > 0) {
+    console.log(`\nOver budget:\n${over.map((o) => `  ${o}`).join('\n')}`);
+    console.log('Find what grew before raising a budget (BUDGETS in scripts/check.ts), and raise it only in the change that needs it. CHECK_BUDGETS=off skips this on a slow machine.');
+    process.exit(1);
+  }
 }
