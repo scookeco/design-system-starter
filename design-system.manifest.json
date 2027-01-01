@@ -7170,9 +7170,20 @@
       "kind": "component",
       "source": "src/components/DatePicker/DatePicker.tsx",
       "status": null,
-      "description": "A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider), or picked from a calendar. Values are ISO strings (\"2026-09-25\"), calendar dates with no zone. Behaviour, ARIA and focus come from React Aria's DatePicker.",
+      "description": "A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider), or picked from a calendar. Values are ISO strings (\"2026-09-25\"), calendar dates with no zone. With `mode=\"range\"` it is a start and an end, picked in one calendar, and the value is `{ start, end }`. To filter instants (an audit log's \"from\" and \"to\"), turn a range into the start of the first day and the end of the last in the reader's time zone, never UTC midnight. Behaviour, ARIA and focus come from React Aria's DatePicker and DateRangePicker.",
       "docs": "docs/usage/DatePicker.usage.tsx",
       "props": [
+        {
+          "name": "mode",
+          "type": "'single'",
+          "required": false,
+          "default": null,
+          "description": "One date (the default) or a range. A start and an end, picked in one calendar.",
+          "values": [
+            "range",
+            "single"
+          ]
+        },
         {
           "name": "value",
           "type": "IsoDate | null",
@@ -7193,13 +7204,6 @@
           "required": false,
           "default": null,
           "description": null
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Form field name: the ISO date is submitted."
         },
         {
           "name": "label",
@@ -7247,7 +7251,7 @@
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "required": false,
-          "default": "'md'",
+          "default": null,
           "description": null,
           "values": [
             "sm",
@@ -7273,28 +7277,28 @@
           "name": "calendarLabel",
           "type": "string",
           "required": false,
-          "default": "'Choose a date'",
+          "default": null,
           "description": "Accessible name of the button that opens the calendar."
         },
         {
           "name": "previousMonthLabel",
           "type": "string",
           "required": false,
-          "default": "'Previous month'",
+          "default": null,
           "description": "Previous and next month buttons."
         },
         {
           "name": "nextMonthLabel",
           "type": "string",
           "required": false,
-          "default": "'Next month'",
+          "default": null,
           "description": null
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "default": "false",
+          "default": null,
           "description": "Render the calendar open (gallery and tests)."
         }
       ],
@@ -7306,6 +7310,10 @@
         "UNSAFE_style": true
       },
       "variants": {
+        "mode": [
+          "range",
+          "single"
+        ],
         "size": [
           "sm",
           "md",
@@ -7321,12 +7329,13 @@
       "usage": {
         "whenToUse": [
           "A calendar date: a renewal, a due date, a birthday. Typed in the reader’s own order, or picked.",
-          "Values that are ISO calendar dates (“2026-09-25”), which is how the app passes them."
+          "A range of days: a report period, an audit log’s date filter, a leave request. Use `mode=\"range\"`: one field, one calendar, the two ends can’t be chosen out of order.",
+          "Values that are ISO calendar dates (“2026-09-25”), which is how the app passes them; a range is `{ start, end }` of those."
         ],
         "whenNotToUse": [
           {
-            "situation": "A start and an end",
-            "instead": "`DateRangePicker`"
+            "situation": "A preset period (last 7, 30, 90 days)",
+            "instead": "`SegmentedControl` or `Select`, with a custom range as an option"
           },
           {
             "situation": "A moment in time (with an hour)",
@@ -7348,7 +7357,9 @@
         "accessibility": [
           "Each segment (day, month, year) is a spin button: type digits or use ↑ ↓; the calendar button opens a grid navigable with the arrow keys, Page Up/Down for months.",
           "The locale comes from LocaleProvider, the same one `useFormat()` uses, so typed and displayed dates agree; the calendar opens on today in the provider’s time zone.",
-          "Inside a Dialog the calendar portals into it and Esc closes only the calendar."
+          "Inside a Dialog the calendar portals into it and Esc closes only the calendar.",
+          "A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight.",
+          "`DateRangePicker` is the same as `<DatePicker mode=\"range\">`, kept for one release."
         ]
       },
       "unit": {
@@ -7377,6 +7388,26 @@
           {
             "id": "components-datepicker--small",
             "name": "Small"
+          },
+          {
+            "id": "components-datepicker--range-empty",
+            "name": "Range Empty"
+          },
+          {
+            "id": "components-datepicker--range-with-value",
+            "name": "Range With Value"
+          },
+          {
+            "id": "components-datepicker--range-with-error",
+            "name": "Range With Error"
+          },
+          {
+            "id": "components-datepicker--range-disabled",
+            "name": "Range Disabled"
+          },
+          {
+            "id": "components-datepicker--range-open",
+            "name": "Range Open"
           },
           {
             "id": "components-datepicker--open",
@@ -7448,7 +7479,7 @@
       "kind": "type-only",
       "source": "src/components/DatePicker/DatePicker.tsx",
       "status": null,
-      "description": null,
+      "description": "`mode` chooses the value: an ISO date (default), or `{ start, end }` with `mode=\"range\"`.",
       "partOf": "DatePicker",
       "propsOf": "DatePicker"
     },
@@ -7465,11 +7496,32 @@
       "name": "DateRangePicker",
       "kind": "component",
       "source": "src/components/DatePicker/DatePicker.tsx",
-      "status": null,
-      "description": "A range of calendar dates, start to end: typed or picked in one calendar. Values are ISO strings. To filter instants (an audit log's \"from\" and \"to\"), turn the range into the start of the first day and the end of the last in the reader's time zone, never UTC midnight.",
+      "status": "deprecated",
+      "description": null,
       "partOf": "DatePicker",
-      "docs": "docs/usage/DateRangePicker.usage.tsx",
+      "docs": "docs/usage/DatePicker.usage.tsx",
       "props": [
+        {
+          "name": "defaultValue",
+          "type": "DateRange | null",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Visible label and accessible name. Required."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": null
+        },
         {
           "name": "value",
           "type": "DateRange | null",
@@ -7478,8 +7530,55 @@
           "description": null
         },
         {
-          "name": "defaultValue",
-          "type": "DateRange | null",
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": null,
+          "description": null,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "max",
+          "type": "IsoDate",
+          "required": false,
+          "default": null,
+          "description": "Latest date that can be chosen (ISO)."
+        },
+        {
+          "name": "min",
+          "type": "IsoDate",
+          "required": false,
+          "default": null,
+          "description": "Earliest date that can be chosen (ISO)."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Render the calendar open (gallery and tests)."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "error",
+          "type": "string",
           "required": false,
           "default": null,
           "description": null
@@ -7506,68 +7605,7 @@
           "description": null
         },
         {
-          "name": "label",
-          "type": "string",
-          "required": true,
-          "default": null,
-          "description": "Visible label and accessible name. Required."
-        },
-        {
           "name": "hideLabel",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "min",
-          "type": "IsoDate",
-          "required": false,
-          "default": null,
-          "description": "Earliest date that can be chosen (ISO)."
-        },
-        {
-          "name": "max",
-          "type": "IsoDate",
-          "required": false,
-          "default": null,
-          "description": "Latest date that can be chosen (ISO)."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "error",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
-          "required": false,
-          "default": "'md'",
-          "description": null,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "required",
           "type": "boolean",
           "required": false,
           "default": null,
@@ -7577,29 +7615,22 @@
           "name": "calendarLabel",
           "type": "string",
           "required": false,
-          "default": "'Choose dates'",
+          "default": null,
           "description": "Accessible name of the button that opens the calendar."
         },
         {
           "name": "previousMonthLabel",
           "type": "string",
           "required": false,
-          "default": "'Previous month'",
+          "default": null,
           "description": "Previous and next month buttons."
         },
         {
           "name": "nextMonthLabel",
           "type": "string",
           "required": false,
-          "default": "'Next month'",
+          "default": null,
           "description": null
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "default": "false",
-          "description": "Render the calendar open (gallery and tests)."
         }
       ],
       "inherits": [],
@@ -7617,66 +7648,17 @@
         ]
       },
       "states": [
-        "hideLabel",
         "disabled",
         "required",
-        "defaultOpen"
-      ],
-      "usage": {
-        "whenToUse": [
-          "A range of days: a report period, an audit log’s date filter, a leave request."
-        ],
-        "whenNotToUse": [
-          {
-            "situation": "One date",
-            "instead": "`DatePicker`"
-          },
-          {
-            "situation": "A preset period (last 7, 30, 90 days)",
-            "instead": "`SegmentedControl` or `Select`, with a custom range as an option"
-          }
-        ],
-        "do": {
-          "caption": "One field, one calendar: the two ends can’t be chosen out of order.",
-          "code": "<DateRangePicker label=\"Date range\" defaultValue={{ start: '2026-09-01', end: '2026-09-25' }} />"
-        },
-        "dont": {
-          "caption": "Two separate pickers: nothing stops an end before the start, and the range isn’t visible as one.",
-          "code": "<Stack gap=\"sm\">\n  <DatePicker label=\"From\" defaultValue=\"2026-09-25\" />\n  <DatePicker label=\"To\" defaultValue=\"2026-09-01\" />\n</Stack>"
-        },
-        "accessibility": [
-          "Start and end are separate groups of segments with their own names; the calendar marks both ends and the days between.",
-          "Values are calendar dates. To filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight."
-        ]
-      },
-      "stories": [
-        {
-          "id": "components-daterangepicker--empty",
-          "name": "Empty"
-        },
-        {
-          "id": "components-daterangepicker--with-value",
-          "name": "With Value"
-        },
-        {
-          "id": "components-daterangepicker--with-error",
-          "name": "With Error"
-        },
-        {
-          "id": "components-daterangepicker--disabled",
-          "name": "Disabled"
-        },
-        {
-          "id": "components-daterangepicker--open",
-          "name": "Open"
-        }
+        "defaultOpen",
+        "hideLabel"
       ]
     },
     {
       "name": "DateRangePickerProps",
       "kind": "type-only",
       "source": "src/components/DatePicker/DatePicker.tsx",
-      "status": null,
+      "status": "deprecated",
       "description": null,
       "partOf": "DatePicker",
       "propsOf": "DateRangePicker"

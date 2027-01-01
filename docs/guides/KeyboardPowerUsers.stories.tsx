@@ -188,7 +188,7 @@ useShortcut({
         <Rules
           items={[
             <>
-              <code>Combobox</code> and <code>MultiSelect</code> (type to narrow, ↑ ↓ ↵), <code>DatePicker</code> and <code>DateRangePicker</code>{' '}
+              <code>Combobox</code> and <code>MultiSelect</code> (type to narrow, ↑ ↓ ↵), <code>DatePicker</code> (and its <code>mode="range"</code>){' '}
               (type each segment or use ↑ ↓; the calendar is a grid), <code>NumberField</code> (↑ ↓ step, Page Up/Down by ten): React Aria
               behind the system’s closed API. Dates and numbers follow <code>LocaleProvider</code>, the same locale and time zone as{' '}
               <code>useFormat()</code>; values stay ISO dates and integer minor units.

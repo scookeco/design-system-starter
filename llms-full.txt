@@ -1820,66 +1820,67 @@ Tokens read: `button.danger.bg`, `button.danger.bg-hover`, `button.danger.fg`, `
 
 component · `src/components/DatePicker/DatePicker.tsx` · usage: `docs/usage/DatePicker.usage.tsx`
 
-A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider), or picked from a calendar. Values are ISO strings ("2026-09-25"), calendar dates with no zone. Behaviour, ARIA and focus come from React Aria's DatePicker.
+A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider), or picked from a calendar. Values are ISO strings ("2026-09-25"), calendar dates with no zone. With `mode="range"` it is a start and an end, picked in one calendar, and the value is `{ start, end }`. To filter instants (an audit log's "from" and "to"), turn a range into the start of the first day and the end of the last in the reader's time zone, never UTC midnight. Behaviour, ARIA and focus come from React Aria's DatePicker and DateRangePicker.
 
 Props:
+- `mode?: 'single'`: One date (the default) or a range. A start and an end, picked in one calendar.
 - `value?: IsoDate | null`
 - `defaultValue?: IsoDate | null`
 - `onValueChange?: (value: IsoDate | null) => void`
-- `name?: string`: Form field name: the ISO date is submitted.
 - `label: string`: Visible label and accessible name. Required.
 - `hideLabel?: boolean`
 - `min?: IsoDate`: Earliest date that can be chosen (ISO).
 - `max?: IsoDate`: Latest date that can be chosen (ISO).
 - `description?: string`
 - `error?: string`
-- `size?: 'sm' | 'md' | 'lg'` = `'md'`
+- `size?: 'sm' | 'md' | 'lg'`
 - `disabled?: boolean`
 - `required?: boolean`
-- `calendarLabel?: string` = `'Choose a date'`: Accessible name of the button that opens the calendar.
-- `previousMonthLabel?: string` = `'Previous month'`: Previous and next month buttons.
-- `nextMonthLabel?: string` = `'Next month'`
-- `defaultOpen?: boolean` = `false`: Render the calendar open (gallery and tests).
+- `calendarLabel?: string`: Accessible name of the button that opens the calendar.
+- `previousMonthLabel?: string`: Previous and next month buttons.
+- `nextMonthLabel?: string`
+- `defaultOpen?: boolean`: Render the calendar open (gallery and tests).
 
 Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
-Variants: size (sm | md | lg).
+Variants: mode (range | single); size (sm | md | lg).
 States: hideLabel, disabled, required, defaultOpen.
 
 #### DateRangePicker
 
-component, part of DatePicker. A range of calendar dates, start to end: typed or picked in one calendar. Values are ISO strings. To filter instants (an audit log's "from" and "to"), turn the range into the start of the first day and the end of the last in the reader's time zone, never UTC midnight.
+component, part of DatePicker.
 
 Props:
-- `value?: DateRange | null`
 - `defaultValue?: DateRange | null`
+- `label: string`: Visible label and accessible name. Required.
+- `disabled?: boolean`
+- `value?: DateRange | null`
+- `size?: 'sm' | 'md' | 'lg'`
+- `max?: IsoDate`: Latest date that can be chosen (ISO).
+- `min?: IsoDate`: Earliest date that can be chosen (ISO).
+- `required?: boolean`
+- `defaultOpen?: boolean`: Render the calendar open (gallery and tests).
+- `description?: string`
+- `error?: string`
 - `onValueChange?: (value: DateRange | null) => void`
 - `startName?: string`: Form field names for the two ends.
 - `endName?: string`
-- `label: string`: Visible label and accessible name. Required.
 - `hideLabel?: boolean`
-- `min?: IsoDate`: Earliest date that can be chosen (ISO).
-- `max?: IsoDate`: Latest date that can be chosen (ISO).
-- `description?: string`
-- `error?: string`
-- `size?: 'sm' | 'md' | 'lg'` = `'md'`
-- `disabled?: boolean`
-- `required?: boolean`
-- `calendarLabel?: string` = `'Choose dates'`: Accessible name of the button that opens the calendar.
-- `previousMonthLabel?: string` = `'Previous month'`: Previous and next month buttons.
-- `nextMonthLabel?: string` = `'Next month'`
-- `defaultOpen?: boolean` = `false`: Render the calendar open (gallery and tests).
+- `calendarLabel?: string`: Accessible name of the button that opens the calendar.
+- `previousMonthLabel?: string`: Previous and next month buttons.
+- `nextMonthLabel?: string`
 
 Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
 **When to use**
 
 - A calendar date: a renewal, a due date, a birthday. Typed in the reader’s own order, or picked.
-- Values that are ISO calendar dates (“2026-09-25”), which is how the app passes them.
+- A range of days: a report period, an audit log’s date filter, a leave request. Use `mode="range"`: one field, one calendar, the two ends can’t be chosen out of order.
+- Values that are ISO calendar dates (“2026-09-25”), which is how the app passes them; a range is `{ start, end }` of those.
 
 **When not to use**
 
-- A start and an end → `DateRangePicker`
+- A preset period (last 7, 30, 90 days) → `SegmentedControl` or `Select`, with a custom range as an option
 - A moment in time (with an hour) → a date and a time, stored as an instant; show it with `useFormat().dateTime`
 - Showing a date → `useFormat().date(iso)`
 
@@ -1900,8 +1901,10 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 - Each segment (day, month, year) is a spin button: type digits or use ↑ ↓; the calendar button opens a grid navigable with the arrow keys, Page Up/Down for months.
 - The locale comes from LocaleProvider, the same one `useFormat()` uses, so typed and displayed dates agree; the calendar opens on today in the provider’s time zone.
 - Inside a Dialog the calendar portals into it and Esc closes only the calendar.
+- A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight.
+- `DateRangePicker` is the same as `<DatePicker mode="range">`, kept for one release.
 
-Stories: `components-datepicker--empty`, `components-datepicker--with-value`, `components-datepicker--with-description`, `components-datepicker--with-error`, `components-datepicker--disabled`, `components-datepicker--small`, `components-datepicker--open`, `components-datepicker--german`, `components-datepicker--in-dialog`.
+Stories: `components-datepicker--empty`, `components-datepicker--with-value`, `components-datepicker--with-description`, `components-datepicker--with-error`, `components-datepicker--disabled`, `components-datepicker--small`, `components-datepicker--range-empty`, `components-datepicker--range-with-value`, `components-datepicker--range-with-error`, `components-datepicker--range-disabled`, `components-datepicker--range-open`, `components-datepicker--open`, `components-datepicker--german`, `components-datepicker--in-dialog`.
 Composes: Field, Icon, Picker.
 Tokens read: `color.action.primary`, `color.bg.elevated`, `color.bg.hover`, `color.bg.selected`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.border.strong`, `color.fg.default`, `color.fg.disabled`, `color.fg.link`, `color.fg.muted`, `color.fg.on-action`, `color.focus`, `color.status.danger.fg`, `ease.enter`, `focus.ring.offset`, `focus.ring.width`, `icon.stroke`, `motion.base`, `radius.control`, `radius.indicator`, `radius.surface`, `shadow.popover`, `size.control.lg`, `size.control.md`, `size.control.sm`, `size.icon.md`, `size.icon.sm`, `size.overlay-max`, `size.target-min`, `space.gap.2xs`, `space.gap.sm`, `space.gap.xs`, `space.inset.2xs`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `text.body`, `text.body-lg`, `text.caption`, `text.label`, `z.dropdown`.
 
@@ -8976,7 +8979,7 @@ TextField, Textarea, Select, RadioGroup, Slider and FileUpload render the same p
 | [Combobox](src/components/Combobox/Combobox.stories.tsx) | One value from a list too long to scan: type to narrow it (an owner, an account). | A short fixed list (Select). |
 | [MultiSelect](src/components/MultiSelect/MultiSelect.stories.tsx) | Several values from a longer list, shown as removable chips: event types, tags. | A handful of independent options (Checkboxes). |
 | [DatePicker](src/components/DatePicker/DatePicker.stories.tsx) | A calendar date, typed in the reader’s order or picked; ISO in and out. | A moment in time with an hour (a date and a time, stored as an instant). |
-| [DateRangePicker](src/components/DatePicker/DateRangePicker.stories.tsx) | A start and an end date in one field and one calendar. | Preset periods (SegmentedControl). |
+| [DatePicker, range](src/components/DatePicker/DatePicker.stories.tsx) | A start and an end date in one field and one calendar (mode="range"). | Preset periods (SegmentedControl). |
 | [NumberField](src/components/NumberField/NumberField.stories.tsx) | Quantities, amounts (integer minor units with a currency) and percentages, in the reader’s format. | Numbers that aren’t quantities: phone numbers, ids (TextField). |
 | [RadioGroup](src/components/RadioGroup/RadioGroup.stories.tsx) | One value from a few options that are all worth reading. | A view switch that applies at once (SegmentedControl). |
 | [Checkbox](src/components/Checkbox/Checkbox.stories.tsx) | A yes/no answer, or several independent options, saved with the form. | A setting that takes effect immediately (Switch). |
@@ -9097,7 +9100,7 @@ A page of results people open one at a time is a ResultList: one tab stop for th
 
 #### Keyboard-first components
 
-- `Combobox` and `MultiSelect` (type to narrow, ↑ ↓ ↵), `DatePicker` and `DateRangePicker` (type each segment or use ↑ ↓; the calendar is a grid), `NumberField` (↑ ↓ step, Page Up/Down by ten): React Aria behind the system’s closed API. Dates and numbers follow `LocaleProvider`, the same locale and time zone as `useFormat()`; values stay ISO dates and integer minor units.
+- `Combobox` and `MultiSelect` (type to narrow, ↑ ↓ ↵), `DatePicker` (and its `mode="range"`) (type each segment or use ↑ ↓; the calendar is a grid), `NumberField` (↑ ↓ step, Page Up/Down by ten): React Aria behind the system’s closed API. Dates and numbers follow `LocaleProvider`, the same locale and time zone as `useFormat()`; values stay ISO dates and integer minor units.
 - Inside a Dialog their popovers portal into the dialog, and Esc closes only the popover.
 - `Toolbar` is one tab stop with arrow keys between its buttons, as `ResultList` is between its results; `ContextMenu` opens with Shift+F10 on the focused row and repeats actions that are visible elsewhere; `InlineEdit` edits one value in place with Enter and Esc; `SplitView`’s divider resizes with the arrow keys.
 
