@@ -1,7 +1,7 @@
 import { useId, useState, type MouseEvent, type ReactNode } from 'react';
 import { cx, type EscapeHatch } from '../../internal/closed-api';
 import { Button } from '../../components/Button/Button';
-import { Drawer } from '../../components/Drawer/Drawer';
+import { Dialog } from '../../components/Dialog/Dialog';
 import { Icon } from '../../components/Icon/Icon';
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from '../../components/Icon/icons';
 import { NavDisplayContext } from '../../components/Nav/Nav';
@@ -59,7 +59,7 @@ export interface AppShellProps extends EscapeHatch {
   /**
    * An assistant beside the page: an <AssistantPanel>. Wide, it is a column at main's inline end,
    * under the header, and main keeps scrolling on its own; narrow, it gives way to a launcher in the
-   * header that opens the panel in a Drawer. Omit it and the frame is unchanged.
+   * header that opens the panel in a Dialog with side="end". Omit it and the frame is unchanged.
    */
   assistant?: ReactNode;
   /**
@@ -108,7 +108,7 @@ export interface AppShellProps extends EscapeHatch {
  * tooltips; accessible names stay). The choice is remembered in localStorage.
  *
  * Below the size.breakpoint.md container width the sidebar is replaced by a Menu button that
- * opens the nav in a Drawer from the inline start: scrim, focus trap, Escape, focus return.
+ * opens the nav in a Dialog (side="start") from the inline start: scrim, focus trap, Escape, focus return.
  */
 export function AppShell({
   brand,
@@ -195,7 +195,7 @@ export function AppShell({
           </div>
           <header className="app-shell__header">
             <div className="app-shell__toggle">
-              <Drawer
+              <Dialog
                 title={menuLabel}
                 hideTitle
                 side="start"
@@ -213,7 +213,7 @@ export function AppShell({
                   <div className="app-shell__brand">{brand}</div>
                   <NavDisplayContext value="full">{nav}</NavDisplayContext>
                 </div>
-              </Drawer>
+              </Dialog>
             </div>
             {headerSpan === 'full' ? <div className="app-shell__brand">{brand}</div> : null}
             <div className="app-shell__context">{breadcrumbs}</div>

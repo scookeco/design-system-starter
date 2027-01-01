@@ -1285,7 +1285,7 @@
       "kind": "layout",
       "source": "src/layouts/AppShell/AppShell.tsx",
       "status": null,
-      "description": "The app frame every signed-in page renders inside: skip link, sidebar (brand + nav), header (breadcrumbs, actions, account menu) and main. Pages fill its slots; they never rebuild the frame. The toast region is mounted here, once. Wide: a toggle at the foot of the sidebar collapses it to an icon rail (labels move into tooltips; accessible names stay). The choice is remembered in localStorage. Below the size.breakpoint.md container width the sidebar is replaced by a Menu button that opens the nav in a Drawer from the inline start: scrim, focus trap, Escape, focus return.",
+      "description": "The app frame every signed-in page renders inside: skip link, sidebar (brand + nav), header (breadcrumbs, actions, account menu) and main. Pages fill its slots; they never rebuild the frame. The toast region is mounted here, once. Wide: a toggle at the foot of the sidebar collapses it to an icon rail (labels move into tooltips; accessible names stay). The choice is remembered in localStorage. Below the size.breakpoint.md container width the sidebar is replaced by a Menu button that opens the nav in a Dialog (side=\"start\") from the inline start: scrim, focus trap, Escape, focus return.",
       "docs": "docs/usage/AppShell.usage.tsx",
       "props": [
         {
@@ -1349,7 +1349,7 @@
           "type": "ReactNode",
           "required": false,
           "default": null,
-          "description": "An assistant beside the page: an <AssistantPanel>. Wide, it is a column at main's inline end, under the header, and main keeps scrolling on its own; narrow, it gives way to a launcher in the header that opens the panel in a Drawer. Omit it and the frame is unchanged."
+          "description": "An assistant beside the page: an <AssistantPanel>. Wide, it is a column at main's inline end, under the header, and main keeps scrolling on its own; narrow, it gives way to a launcher in the header that opens the panel in a Dialog with side=\"end\". Omit it and the frame is unchanged."
         },
         {
           "name": "footer",
@@ -1546,7 +1546,7 @@
         ],
         "composes": [
           "Button",
-          "Drawer",
+          "Dialog",
           "Icon",
           "Kbd",
           "Link",
@@ -1609,6 +1609,9 @@
           "size.control.lg",
           "size.control.md",
           "size.control.sm",
+          "size.dialog.lg",
+          "size.dialog.md",
+          "size.dialog.sm",
           "size.drawer.md",
           "size.drawer.sm",
           "size.icon.md",
@@ -1666,7 +1669,7 @@
       "kind": "layout",
       "source": "src/layouts/AssistantPanel/AssistantPanel.tsx",
       "status": null,
-      "description": "The assistant beside the page, in AppShell's `assistant` slot. Wide, it is a panel at the inline end that the person resizes (drag the edge, arrow keys on it, or Widen / Narrow) and closes to a launcher; the width is remembered. Narrow, it gives way to a launcher in the header that opens the same content in a Drawer. The content is mounted in one place at a time.",
+      "description": "The assistant beside the page, in AppShell's `assistant` slot. Wide, it is a panel at the inline end that the person resizes (drag the edge, arrow keys on it, or Widen / Narrow) and closes to a launcher; the width is remembered. Narrow, it gives way to a launcher in the header that opens the same content in a side Dialog. The content is mounted in one place at a time.",
       "docs": "docs/usage/AssistantPanel.usage.tsx",
       "props": [
         {
@@ -1820,7 +1823,7 @@
         ],
         "composes": [
           "Button",
-          "Drawer",
+          "Dialog",
           "Icon",
           "Spinner"
         ],
@@ -1857,6 +1860,7 @@
           "motion.spin",
           "radius.control",
           "radius.pill",
+          "radius.surface",
           "shadow.modal",
           "size.assistant.default",
           "size.assistant.max",
@@ -1864,6 +1868,9 @@
           "size.control.lg",
           "size.control.md",
           "size.control.sm",
+          "size.dialog.lg",
+          "size.dialog.md",
+          "size.dialog.sm",
           "size.drawer.md",
           "size.drawer.sm",
           "size.icon.md",
@@ -7563,18 +7570,18 @@
           "description": null
         },
         {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": "Render the calendar open (gallery and tests)."
-        },
-        {
           "name": "description",
           "type": "string",
           "required": false,
           "default": null,
           "description": null
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Render the calendar open (gallery and tests)."
         },
         {
           "name": "error",
@@ -7877,15 +7884,45 @@
       "kind": "component",
       "source": "src/components/Dialog/Dialog.tsx",
       "status": null,
-      "description": "Modal dialog. Focus trap, Escape, scroll lock and focus return come from Radix Dialog.",
+      "description": "Modal dialog: a centred box over a scrim, or with `side` a sheet along an edge (the drawer: details and filters from the end, navigation from the start). Focus trap, Escape, scroll lock, outside click and focus return come from Radix Dialog.",
       "docs": "docs/usage/Dialog.usage.tsx",
       "props": [
+        {
+          "name": "side",
+          "type": "undefined",
+          "required": false,
+          "default": null,
+          "description": "Centred over a scrim (the default). Set `side` for a sheet along an edge. The edge it slides from: `end` for details and filters, `start` for navigation.",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": null,
+          "description": "Width: `sm` for navigation, `md` (default) for details and filters.",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "hideTitle",
+          "type": "undefined",
+          "required": false,
+          "default": null,
+          "description": "Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead)."
+        },
         {
           "name": "title",
           "type": "string",
           "required": true,
           "default": null,
-          "description": "Accessible name and visible title. Required."
+          "description": "Accessible name and visible title (unless `hideTitle`). Required."
         },
         {
           "name": "description",
@@ -7899,7 +7936,7 @@
           "type": "ReactElement",
           "required": false,
           "default": null,
-          "description": "Element that opens the dialog, typically a system Button."
+          "description": "Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls."
         },
         {
           "name": "open",
@@ -7923,29 +7960,17 @@
           "description": null
         },
         {
-          "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
-          "required": false,
-          "default": "'md'",
-          "description": null,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        {
           "name": "footer",
           "type": "ReactNode",
           "required": false,
           "default": null,
-          "description": "Actions row. Put the primary action last."
+          "description": "Actions row, pinned to the bottom. Put the primary action last."
         },
         {
           "name": "closeLabel",
           "type": "string",
           "required": false,
-          "default": "'Close'",
+          "default": null,
           "description": "Label of the close button (icon-only, so it needs a name)."
         },
         {
@@ -7964,6 +7989,10 @@
         "UNSAFE_style": true
       },
       "variants": {
+        "side": [
+          "start",
+          "end"
+        ],
         "size": [
           "sm",
           "md",
@@ -7977,7 +8006,8 @@
       "usage": {
         "whenToUse": [
           "Confirming a destructive or irreversible action (`size=\"sm\"`, danger button that repeats the verb).",
-          "A quick create or edit of a light record: two or three fields."
+          "A quick create or edit of a light record: two or three fields.",
+          "A side sheet over the page (`side=\"end\"`) for work that needs the page as context: a record’s details from a list, a longer set of filters. `side=\"start\"` with `size=\"sm\"` is for navigation; AppShell opens its nav this way on narrow screens. Put the primary action last in `footer`; it stays pinned while the body scrolls."
         ],
         "whenNotToUse": [
           {
@@ -7995,6 +8025,18 @@
           {
             "situation": "Choosing an action",
             "instead": "`Menu`"
+          },
+          {
+            "situation": "Three or four quick filter options",
+            "instead": "`Popover`"
+          },
+          {
+            "situation": "A confirmation or a small form in a side sheet: a full-height sheet for one sentence and two buttons",
+            "instead": "the centred `Dialog` (no `side`)"
+          },
+          {
+            "situation": "Content people need beside the page while they keep working in it",
+            "instead": "`PageLayout`’s aside"
           }
         ],
         "do": {
@@ -8008,7 +8050,9 @@
         "accessibility": [
           "`title` is required and names the dialog; `description` is announced with it.",
           "Focus moves into the dialog, is trapped there, and returns to the trigger on close. Escape closes it.",
-          "The close button is icon-only, so it has a name (`closeLabel`, default “Close”)."
+          "The close button is icon-only, so it has a name (`closeLabel`, default “Close”).",
+          "A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically.",
+          "`Drawer` is the same as `<Dialog side=\"end\">`, kept for one release."
         ]
       },
       "unit": {
@@ -8033,6 +8077,22 @@
           {
             "id": "components-dialog--without-description",
             "name": "Without Description"
+          },
+          {
+            "id": "components-dialog--side-closed",
+            "name": "Side Closed"
+          },
+          {
+            "id": "components-dialog--side-end-open",
+            "name": "Side End Open"
+          },
+          {
+            "id": "components-dialog--side-start-open",
+            "name": "Side Start Open"
+          },
+          {
+            "id": "components-dialog--side-without-footer",
+            "name": "Side Without Footer"
           }
         ],
         "composes": [
@@ -8055,6 +8115,8 @@
           "size.dialog.lg",
           "size.dialog.md",
           "size.dialog.sm",
+          "size.drawer.md",
+          "size.drawer.sm",
           "size.icon.md",
           "size.icon.sm",
           "space.gap.md",
@@ -8062,6 +8124,8 @@
           "space.gap.xs",
           "space.inset.lg",
           "space.inset.md",
+          "space.inset.sm",
+          "space.scroll-padding.end",
           "text.body",
           "text.heading-3",
           "z.modal"
@@ -8073,7 +8137,7 @@
       "kind": "type-only",
       "source": "src/components/Dialog/Dialog.tsx",
       "status": null,
-      "description": null,
+      "description": "`side` chooses the shape: omitted, a centred dialog; `start` or `end`, a side sheet.",
       "partOf": "Dialog",
       "propsOf": "Dialog"
     },
@@ -10638,6 +10702,8 @@
           "size.dialog.sm",
           "size.document.grid-row",
           "size.document.measure",
+          "size.drawer.md",
+          "size.drawer.sm",
           "size.icon.md",
           "size.icon.sm",
           "size.overlay-max",
@@ -10659,6 +10725,7 @@
           "space.inset.xl",
           "space.inset.xs",
           "space.page.margin",
+          "space.scroll-padding.end",
           "text.body",
           "text.body-lg",
           "text.caption",
@@ -10691,24 +10758,50 @@
     {
       "name": "Drawer",
       "kind": "component",
-      "source": "src/components/Drawer/Drawer.tsx",
-      "status": null,
-      "description": "Modal side sheet over a scrim. Focus trap, Escape, scroll lock, outside click and focus return come from Radix Dialog; this component only lays it along an edge.",
-      "docs": "docs/usage/Drawer.usage.tsx",
+      "source": "src/components/Dialog/Dialog.tsx",
+      "status": "deprecated",
+      "description": null,
+      "partOf": "Dialog",
+      "docs": "docs/usage/Dialog.usage.tsx",
       "props": [
         {
           "name": "title",
           "type": "string",
           "required": true,
           "default": null,
-          "description": "Accessible name, and the visible title unless hideTitle. Required."
+          "description": "Accessible name and visible title (unless `hideTitle`). Required."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Actions row, pinned to the bottom. Put the primary action last."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": null,
+          "description": "Width: `sm` for navigation, `md` (default) for details and filters.",
+          "values": [
+            "sm",
+            "md"
+          ]
         },
         {
           "name": "hideTitle",
           "type": "boolean",
           "required": false,
-          "default": "false",
-          "description": "Keep the title as the accessible name but don't show it (a navigation drawer that shows the brand instead)."
+          "default": null,
+          "description": "Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead)."
         },
         {
           "name": "description",
@@ -10718,33 +10811,11 @@
           "description": "Short supporting text, announced with the title."
         },
         {
-          "name": "side",
-          "type": "'start' | 'end'",
-          "required": false,
-          "default": "'end'",
-          "description": "The edge it slides from. end (default) for details and filters; start for navigation.",
-          "values": [
-            "start",
-            "end"
-          ]
-        },
-        {
-          "name": "size",
-          "type": "'sm' | 'md'",
-          "required": false,
-          "default": "'md'",
-          "description": "Width: sm for navigation, md (default) for details and filters.",
-          "values": [
-            "sm",
-            "md"
-          ]
-        },
-        {
           "name": "trigger",
           "type": "ReactElement",
           "required": false,
           "default": null,
-          "description": "Element that opens the drawer, typically a system Button. It gets aria-expanded and aria-controls."
+          "description": "Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls."
         },
         {
           "name": "open",
@@ -10768,25 +10839,22 @@
           "description": null
         },
         {
-          "name": "footer",
-          "type": "ReactNode",
-          "required": false,
-          "default": null,
-          "description": "Actions pinned to the bottom. Put the primary action last."
-        },
-        {
           "name": "closeLabel",
           "type": "string",
           "required": false,
-          "default": "'Close'",
+          "default": null,
           "description": "Label of the close button (icon-only, so it needs a name)."
         },
         {
-          "name": "children",
-          "type": "ReactNode",
+          "name": "side",
+          "type": "'start' | 'end'",
           "required": false,
-          "default": null,
-          "description": null
+          "default": "'end'",
+          "description": null,
+          "values": [
+            "start",
+            "end"
+          ]
         }
       ],
       "inherits": [],
@@ -10797,114 +10865,28 @@
         "UNSAFE_style": true
       },
       "variants": {
-        "side": [
-          "start",
-          "end"
-        ],
         "size": [
           "sm",
           "md"
+        ],
+        "side": [
+          "start",
+          "end"
         ]
       },
       "states": [
         "hideTitle",
         "open",
         "defaultOpen"
-      ],
-      "usage": {
-        "whenToUse": [
-          "A side sheet over the page for work that needs the page as context: a record’s details from a list, a longer set of filters, navigation on a narrow screen.",
-          "`side=\"end\"` (default) for details and filters; `side=\"start\"` with `size=\"sm\"` for navigation. AppShell already opens its nav this way on narrow screens.",
-          "Put the primary action last in `footer`; it stays pinned while the body scrolls."
-        ],
-        "whenNotToUse": [
-          {
-            "situation": "A short confirmation or a small form",
-            "instead": "`Dialog`"
-          },
-          {
-            "situation": "Three or four quick filter options",
-            "instead": "`Popover`"
-          },
-          {
-            "situation": "Content people need beside the page while they keep working in it",
-            "instead": "`PageLayout`’s aside"
-          }
-        ],
-        "do": {
-          "caption": "Filters in a drawer from the end, opened by a labelled button, applied from the footer.",
-          "code": "<Drawer\n  title=\"Filters\"\n  description=\"Narrow the list. Applies when you choose Show.\"\n  trigger={<Button variant=\"secondary\">Filters</Button>}\n  footer={<Button>Show 12 records</Button>}\n>\n  <Checkbox label=\"Active\" defaultChecked />\n</Drawer>"
-        },
-        "dont": {
-          "caption": "A confirmation in a drawer: a full-height sheet for one sentence and two buttons; a Dialog is the right size.",
-          "code": "<Stack gap=\"xs\" align=\"start\">\n  <Drawer title=\"Delete record?\" description=\"This cannot be undone.\" trigger={<Button variant=\"danger\">Delete record</Button>} />\n  <Dialog title=\"Delete record?\" description=\"This cannot be undone.\" trigger={<Button variant=\"secondary\">Dialog instead</Button>} />\n</Stack>"
-        },
-        "accessibility": [
-          "A modal dialog named by its required `title` (kept as the name when `hideTitle` hides it). Focus moves in, stays trapped, and returns to the trigger on close.",
-          "Escape, the close button (named by `closeLabel`) and a click on the scrim all close it; the page behind is inert.",
-          "The trigger gets `aria-expanded` and `aria-controls` automatically."
-        ]
-      },
-      "unit": {
-        "dir": "src/components/Drawer",
-        "stories": [
-          {
-            "id": "components-drawer--closed",
-            "name": "Closed"
-          },
-          {
-            "id": "components-drawer--end-open",
-            "name": "End Open"
-          },
-          {
-            "id": "components-drawer--start-open",
-            "name": "Start Open"
-          },
-          {
-            "id": "components-drawer--without-footer",
-            "name": "Without Footer"
-          }
-        ],
-        "composes": [
-          "Icon"
-        ],
-        "tokens": [
-          "color.bg.elevated",
-          "color.bg.hover",
-          "color.bg.scrim",
-          "color.border.default",
-          "color.fg.default",
-          "color.fg.muted",
-          "ease.enter",
-          "icon.stroke",
-          "motion.slow",
-          "radius.control",
-          "shadow.modal",
-          "size.control.sm",
-          "size.drawer.md",
-          "size.drawer.sm",
-          "size.icon.md",
-          "size.icon.sm",
-          "space.gap.md",
-          "space.gap.sm",
-          "space.gap.xs",
-          "space.inset.lg",
-          "space.inset.md",
-          "space.inset.sm",
-          "space.scroll-padding.end",
-          "text.body",
-          "text.heading-3",
-          "z.modal"
-        ]
-      }
+      ]
     },
     {
       "name": "DrawerProps",
       "kind": "type-only",
-      "source": "src/components/Drawer/Drawer.tsx",
-      "status": null,
+      "source": "src/components/Dialog/Dialog.tsx",
+      "status": "deprecated",
       "description": null,
-      "partOf": "Drawer",
+      "partOf": "Dialog",
       "propsOf": "Drawer"
     },
     {

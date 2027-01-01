@@ -29,7 +29,6 @@ import {
   Center,
   Cluster,
   Dialog,
-  Drawer,
   Grid,
   Heading,
   PageHeader,
@@ -248,7 +247,8 @@ function SettingsDrawer({ integration, settings, permission, initialConfirmDisco
   }, [initialSave, integration.id, integration.version, update]);
 
   return (
-    <Drawer
+    <Dialog
+      side="end"
       open
       onOpenChange={(next) => (next ? undefined : onClose())}
       title={`${integration.name} settings`}
@@ -316,6 +316,6 @@ function SettingsDrawer({ integration, settings, permission, initialConfirmDisco
           </Cluster>
         }
       />
-    </Drawer>
+    </Dialog>
   );
 }
