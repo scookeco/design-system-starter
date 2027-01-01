@@ -147,7 +147,6 @@ UI rules (design system v0)
 - [DocumentSelect](docs/usage/DocumentSelect.usage.tsx): A choice from a list in a document
 - [DocumentTitle](docs/usage/DocumentTitle.usage.tsx): The top of an agreement in a Document
 - [DocumentViewer](docs/usage/DocumentViewer.usage.tsx): Shows one Document on screen
-- [Drawer](docs/usage/Drawer.usage.tsx): Modal side sheet over a scrim
 - [EmptyState](docs/usage/EmptyState.usage.tsx): What a list, table or panel shows instead of its content
 - [Exhibit](docs/usage/Exhibit.usage.tsx): An exhibit attached to an agreement in the same Document
 - [Feedback](docs/usage/Feedback.usage.tsx): Thumbs up or down on one AI result
@@ -1859,8 +1858,8 @@ Props:
 - `max?: IsoDate`: Latest date that can be chosen (ISO).
 - `min?: IsoDate`: Earliest date that can be chosen (ISO).
 - `required?: boolean`
-- `defaultOpen?: boolean`: Render the calendar open (gallery and tests).
 - `description?: string`
+- `defaultOpen?: boolean`: Render the calendar open (gallery and tests).
 - `error?: string`
 - `onValueChange?: (value: DateRange | null) => void`
 - `startName?: string`: Form field names for the two ends.
@@ -1983,29 +1982,52 @@ Tokens read: `color.bg.surface`, `color.border.default`, `color.fg.default`, `co
 
 component · `src/components/Dialog/Dialog.tsx` · usage: `docs/usage/Dialog.usage.tsx`
 
-Modal dialog. Focus trap, Escape, scroll lock and focus return come from Radix Dialog.
+Modal dialog: a centred box over a scrim, or with `side` a sheet along an edge (the drawer: details and filters from the end, navigation from the start). Focus trap, Escape, scroll lock, outside click and focus return come from Radix Dialog.
 
 Props:
-- `title: string`: Accessible name and visible title. Required.
+- `side?: undefined`: Centred over a scrim (the default). Set `side` for a sheet along an edge. The edge it slides from: `end` for details and filters, `start` for navigation.
+- `size?: 'sm' | 'md' | 'lg'`: Width: `sm` for navigation, `md` (default) for details and filters.
+- `hideTitle?: undefined`: Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead).
+- `title: string`: Accessible name and visible title (unless `hideTitle`). Required.
 - `description?: string`: Short supporting text, announced with the title.
-- `trigger?: ReactElement`: Element that opens the dialog, typically a system Button.
+- `trigger?: ReactElement`: Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls.
 - `open?: boolean`
 - `defaultOpen?: boolean`
 - `onOpenChange?: (open: boolean) => void`
-- `size?: 'sm' | 'md' | 'lg'` = `'md'`
-- `footer?: ReactNode`: Actions row. Put the primary action last.
-- `closeLabel?: string` = `'Close'`: Label of the close button (icon-only, so it needs a name).
+- `footer?: ReactNode`: Actions row, pinned to the bottom. Put the primary action last.
+- `closeLabel?: string`: Label of the close button (icon-only, so it needs a name).
 - `children?: ReactNode`
 
 Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
-Variants: size (sm | md | lg).
+Variants: side (start | end); size (sm | md | lg).
 States: open, defaultOpen.
+
+#### Drawer
+
+component, part of Dialog.
+
+Props:
+- `title: string`: Accessible name and visible title (unless `hideTitle`). Required.
+- `children?: ReactNode`
+- `footer?: ReactNode`: Actions row, pinned to the bottom. Put the primary action last.
+- `size?: 'sm' | 'md'`: Width: `sm` for navigation, `md` (default) for details and filters.
+- `hideTitle?: boolean`: Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead).
+- `description?: string`: Short supporting text, announced with the title.
+- `trigger?: ReactElement`: Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls.
+- `open?: boolean`
+- `defaultOpen?: boolean`
+- `onOpenChange?: (open: boolean) => void`
+- `closeLabel?: string`: Label of the close button (icon-only, so it needs a name).
+- `side?: 'start' | 'end'` = `'end'`
+
+Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
 **When to use**
 
 - Confirming a destructive or irreversible action (`size="sm"`, danger button that repeats the verb).
 - A quick create or edit of a light record: two or three fields.
+- A side sheet over the page (`side="end"`) for work that needs the page as context: a record’s details from a list, a longer set of filters. `side="start"` with `size="sm"` is for navigation; AppShell opens its nav this way on narrow screens. Put the primary action last in `footer`; it stays pinned while the body scrolls.
 
 **When not to use**
 
@@ -2013,6 +2035,9 @@ States: open, defaultOpen.
 - Telling people something happened → `Toast` or `Banner`
 - Confirming something that can be undone (archive, move, remove a tag) → do it at once and offer Undo in a `Toast` (its `action`); keep the dialog for what can’t be undone, and for bulk actions
 - Choosing an action → `Menu`
+- Three or four quick filter options → `Popover`
+- A confirmation or a small form in a side sheet: a full-height sheet for one sentence and two buttons → the centred `Dialog` (no `side`)
+- Content people need beside the page while they keep working in it → `PageLayout`’s aside
 
 **Do:** A focused quick-create: a short title, the fields, and the primary action last.
 
@@ -2055,10 +2080,12 @@ States: open, defaultOpen.
 - `title` is required and names the dialog; `description` is announced with it.
 - Focus moves into the dialog, is trapped there, and returns to the trigger on close. Escape closes it.
 - The close button is icon-only, so it has a name (`closeLabel`, default “Close”).
+- A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically.
+- `Drawer` is the same as `<Dialog side="end">`, kept for one release.
 
-Stories: `components-dialog--closed`, `components-dialog--open`, `components-dialog--small`, `components-dialog--large`, `components-dialog--without-description`.
+Stories: `components-dialog--closed`, `components-dialog--open`, `components-dialog--small`, `components-dialog--large`, `components-dialog--without-description`, `components-dialog--side-closed`, `components-dialog--side-end-open`, `components-dialog--side-start-open`, `components-dialog--side-without-footer`.
 Composes: Icon.
-Tokens read: `color.bg.elevated`, `color.bg.hover`, `color.bg.scrim`, `color.border.default`, `color.fg.default`, `color.fg.muted`, `ease.enter`, `icon.stroke`, `motion.slow`, `radius.control`, `radius.surface`, `shadow.modal`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.icon.md`, `size.icon.sm`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `text.body`, `text.heading-3`, `z.modal`.
+Tokens read: `color.bg.elevated`, `color.bg.hover`, `color.bg.scrim`, `color.border.default`, `color.fg.default`, `color.fg.muted`, `ease.enter`, `icon.stroke`, `motion.slow`, `radius.control`, `radius.surface`, `shadow.modal`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.scroll-padding.end`, `text.body`, `text.heading-3`, `z.modal`.
 
 ### Disclosure
 
@@ -2973,76 +3000,7 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 
 Stories: `components-documentviewer--default`, `components-documentviewer--placeholders`, `components-documentviewer--placeholders-filled`, `components-documentviewer--with-selection`.
 Composes: Dialog, Document, DocumentRuntime, Icon, Kbd, Shortcuts, Switch, Toolbar, Tooltip.
-Tokens read: `border.width.default`, `color.action.primary`, `color.bg.elevated`, `color.bg.hover`, `color.bg.inverse`, `color.bg.scrim`, `color.bg.selected`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.border.strong`, `color.fg.default`, `color.fg.disabled`, `color.fg.inverse`, `color.fg.muted`, `color.fg.on-action`, `color.status.danger.fg`, `ease.enter`, `font.weight.strong`, `icon.stroke`, `motion.fast`, `motion.slow`, `radius.control`, `radius.pill`, `radius.surface`, `ratio.page`, `ratio.page-landscape`, `shadow.card`, `shadow.modal`, `shadow.popover`, `size.control.md`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.document.grid-row`, `size.document.measure`, `size.icon.md`, `size.icon.sm`, `size.overlay-max`, `size.page.letter.block`, `size.page.letter.inline`, `size.target-min`, `space.document.grid-gap`, `space.gap.2xl`, `space.gap.2xs`, `space.gap.lg`, `space.gap.md`, `space.gap.sm`, `space.gap.xl`, `space.gap.xs`, `space.inset.2xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xl`, `space.inset.xs`, `space.page.margin`, `text.body`, `text.body-lg`, `text.caption`, `text.heading-3`, `text.label`, `z.dropdown`, `z.modal`, `z.tooltip`.
-
-### Drawer
-
-component · `src/components/Drawer/Drawer.tsx` · usage: `docs/usage/Drawer.usage.tsx`
-
-Modal side sheet over a scrim. Focus trap, Escape, scroll lock, outside click and focus return come from Radix Dialog; this component only lays it along an edge.
-
-Props:
-- `title: string`: Accessible name, and the visible title unless hideTitle. Required.
-- `hideTitle?: boolean` = `false`: Keep the title as the accessible name but don't show it (a navigation drawer that shows the brand instead).
-- `description?: string`: Short supporting text, announced with the title.
-- `side?: 'start' | 'end'` = `'end'`: The edge it slides from. end (default) for details and filters; start for navigation.
-- `size?: 'sm' | 'md'` = `'md'`: Width: sm for navigation, md (default) for details and filters.
-- `trigger?: ReactElement`: Element that opens the drawer, typically a system Button. It gets aria-expanded and aria-controls.
-- `open?: boolean`
-- `defaultOpen?: boolean`
-- `onOpenChange?: (open: boolean) => void`
-- `footer?: ReactNode`: Actions pinned to the bottom. Put the primary action last.
-- `closeLabel?: string` = `'Close'`: Label of the close button (icon-only, so it needs a name).
-- `children?: ReactNode`
-
-Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
-
-Variants: side (start | end); size (sm | md).
-States: hideTitle, open, defaultOpen.
-
-**When to use**
-
-- A side sheet over the page for work that needs the page as context: a record’s details from a list, a longer set of filters, navigation on a narrow screen.
-- `side="end"` (default) for details and filters; `side="start"` with `size="sm"` for navigation. AppShell already opens its nav this way on narrow screens.
-- Put the primary action last in `footer`; it stays pinned while the body scrolls.
-
-**When not to use**
-
-- A short confirmation or a small form → `Dialog`
-- Three or four quick filter options → `Popover`
-- Content people need beside the page while they keep working in it → `PageLayout`’s aside
-
-**Do:** Filters in a drawer from the end, opened by a labelled button, applied from the footer.
-
-```tsx
-<Drawer
-  title="Filters"
-  description="Narrow the list. Applies when you choose Show."
-  trigger={<Button variant="secondary">Filters</Button>}
-  footer={<Button>Show 12 records</Button>}
->
-  <Checkbox label="Active" defaultChecked />
-</Drawer>
-```
-
-**Don't:** A confirmation in a drawer: a full-height sheet for one sentence and two buttons; a Dialog is the right size.
-
-```tsx
-<Stack gap="xs" align="start">
-  <Drawer title="Delete record?" description="This cannot be undone." trigger={<Button variant="danger">Delete record</Button>} />
-  <Dialog title="Delete record?" description="This cannot be undone." trigger={<Button variant="secondary">Dialog instead</Button>} />
-</Stack>
-```
-
-**Accessibility**
-
-- A modal dialog named by its required `title` (kept as the name when `hideTitle` hides it). Focus moves in, stays trapped, and returns to the trigger on close.
-- Escape, the close button (named by `closeLabel`) and a click on the scrim all close it; the page behind is inert.
-- The trigger gets `aria-expanded` and `aria-controls` automatically.
-
-Stories: `components-drawer--closed`, `components-drawer--end-open`, `components-drawer--start-open`, `components-drawer--without-footer`.
-Composes: Icon.
-Tokens read: `color.bg.elevated`, `color.bg.hover`, `color.bg.scrim`, `color.border.default`, `color.fg.default`, `color.fg.muted`, `ease.enter`, `icon.stroke`, `motion.slow`, `radius.control`, `shadow.modal`, `size.control.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.scroll-padding.end`, `text.body`, `text.heading-3`, `z.modal`.
+Tokens read: `border.width.default`, `color.action.primary`, `color.bg.elevated`, `color.bg.hover`, `color.bg.inverse`, `color.bg.scrim`, `color.bg.selected`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.border.strong`, `color.fg.default`, `color.fg.disabled`, `color.fg.inverse`, `color.fg.muted`, `color.fg.on-action`, `color.status.danger.fg`, `ease.enter`, `font.weight.strong`, `icon.stroke`, `motion.fast`, `motion.slow`, `radius.control`, `radius.pill`, `radius.surface`, `ratio.page`, `ratio.page-landscape`, `shadow.card`, `shadow.modal`, `shadow.popover`, `size.control.md`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.document.grid-row`, `size.document.measure`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `size.overlay-max`, `size.page.letter.block`, `size.page.letter.inline`, `size.target-min`, `space.document.grid-gap`, `space.gap.2xl`, `space.gap.2xs`, `space.gap.lg`, `space.gap.md`, `space.gap.sm`, `space.gap.xl`, `space.gap.xs`, `space.inset.2xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xl`, `space.inset.xs`, `space.page.margin`, `space.scroll-padding.end`, `text.body`, `text.body-lg`, `text.caption`, `text.heading-3`, `text.label`, `z.dropdown`, `z.modal`, `z.tooltip`.
 
 ### EmptyState
 
@@ -7547,7 +7505,7 @@ Tokens read: none.
 
 layout · `src/layouts/AppShell/AppShell.tsx` · usage: `docs/usage/AppShell.usage.tsx`
 
-The app frame every signed-in page renders inside: skip link, sidebar (brand + nav), header (breadcrumbs, actions, account menu) and main. Pages fill its slots; they never rebuild the frame. The toast region is mounted here, once. Wide: a toggle at the foot of the sidebar collapses it to an icon rail (labels move into tooltips; accessible names stay). The choice is remembered in localStorage. Below the size.breakpoint.md container width the sidebar is replaced by a Menu button that opens the nav in a Drawer from the inline start: scrim, focus trap, Escape, focus return.
+The app frame every signed-in page renders inside: skip link, sidebar (brand + nav), header (breadcrumbs, actions, account menu) and main. Pages fill its slots; they never rebuild the frame. The toast region is mounted here, once. Wide: a toggle at the foot of the sidebar collapses it to an icon rail (labels move into tooltips; accessible names stay). The choice is remembered in localStorage. Below the size.breakpoint.md container width the sidebar is replaced by a Menu button that opens the nav in a Dialog (side="start") from the inline start: scrim, focus trap, Escape, focus return.
 
 Props:
 - `brand: ReactNode`: Product name or mark: at the top of the sidebar, or at the header's inline start when the header spans the frame.
@@ -7558,7 +7516,7 @@ Props:
 - `help?: ReactNode`: Help, in the same place on every page (WCAG 2.2 SC 3.2.6 Consistent Help): a Help menu with self-help and a way to contact a person. Rendered in the header, after the global actions and right before the account menu. Pass it from the app's one shell composition, never per page.
 - `userMenu?: ReactNode`: Account menu, anchored at the header's inline end: <Menu trigger={…Avatar…}>.
 - `children: ReactNode`: The page. Rendered inside <main>, the only region that scrolls.
-- `assistant?: ReactNode`: An assistant beside the page: an <AssistantPanel>. Wide, it is a column at main's inline end, under the header, and main keeps scrolling on its own; narrow, it gives way to a launcher in the header that opens the panel in a Drawer. Omit it and the frame is unchanged.
+- `assistant?: ReactNode`: An assistant beside the page: an <AssistantPanel>. Wide, it is a column at main's inline end, under the header, and main keeps scrolling on its own; narrow, it gives way to a launcher in the header that opens the panel in a Dialog with side="end". Omit it and the frame is unchanged.
 - `footer?: ReactNode`: Page action bar (a long form's Cancel · Save). Sticks to the bottom of main while the page scrolls. A submit button here reaches its form with the form="<form id>" attribute.
 - `skipLinkLabel?: string` = `'Skip to content'`: First focusable element; jumps past the sidebar and header to main.
 - `menuLabel?: string` = `'Menu'`: Label of the button that opens the navigation drawer when the shell is too narrow to show the sidebar; also the drawer's name.
@@ -7627,14 +7585,14 @@ States: defaultNavOpen, sidebarCollapsed, defaultSidebarCollapsed.
 - A sticky `footer` reserves `space.scroll-padding.end` in main, so a field that gets focus scrolls clear of the bar instead of under it (SC 2.4.11).
 
 Stories: `layouts-appshell--default`, `layouts-appshell--sidebar-collapsed`, `layouts-appshell--without-breadcrumbs`, `layouts-appshell--with-global-action`, `layouts-appshell--with-help`, `layouts-appshell--with-action-bar`, `layouts-appshell--with-assistant`, `layouts-appshell--full-width-header`, `layouts-appshell--full-width-header-collapsed`, `layouts-appshell--full-width-header-narrow`, `layouts-appshell--user-menu-open`, `layouts-appshell--narrow-collapsed`, `layouts-appshell--narrow-nav-open`.
-Composes: Button, Drawer, Icon, Kbd, Link, Nav, Spinner, Toast, Tooltip.
-Tokens read: `border.width.default`, `button.danger.bg`, `button.danger.bg-hover`, `button.danger.fg`, `button.ghost.bg-hover`, `button.ghost.fg`, `button.primary.bg`, `button.primary.bg-hover`, `button.primary.fg`, `button.secondary.bg`, `button.secondary.bg-hover`, `button.secondary.border`, `button.secondary.fg`, `color.action.primary`, `color.bg.canvas`, `color.bg.elevated`, `color.bg.hover`, `color.bg.inverse`, `color.bg.scrim`, `color.bg.selected`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.border.strong`, `color.fg.default`, `color.fg.disabled`, `color.fg.inverse`, `color.fg.link`, `color.fg.muted`, `color.status.danger.fg`, `color.status.info.fg`, `color.status.neutral.fg`, `color.status.success.fg`, `color.status.warning.fg`, `ease.enter`, `ease.linear`, `ease.standard`, `focus.ring.offset`, `focus.ring.width`, `font.weight.strong`, `icon.stroke`, `motion.fast`, `motion.slow`, `motion.spin`, `radius.control`, `radius.indicator`, `radius.pill`, `radius.surface`, `shadow.modal`, `shadow.popover`, `size.control.lg`, `size.control.md`, `size.control.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `size.overlay-max`, `size.rail`, `size.sidebar.md`, `size.target-min`, `size.viewport.block`, `space.gap.2xs`, `space.gap.lg`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.scroll-padding.end`, `space.scroll-padding.toast`, `text.body`, `text.body-lg`, `text.caption`, `text.heading-3`, `text.heading-4`, `text.label`, `z.modal`, `z.overlay`, `z.sticky`, `z.toast`, `z.tooltip`.
+Composes: Button, Dialog, Icon, Kbd, Link, Nav, Spinner, Toast, Tooltip.
+Tokens read: `border.width.default`, `button.danger.bg`, `button.danger.bg-hover`, `button.danger.fg`, `button.ghost.bg-hover`, `button.ghost.fg`, `button.primary.bg`, `button.primary.bg-hover`, `button.primary.fg`, `button.secondary.bg`, `button.secondary.bg-hover`, `button.secondary.border`, `button.secondary.fg`, `color.action.primary`, `color.bg.canvas`, `color.bg.elevated`, `color.bg.hover`, `color.bg.inverse`, `color.bg.scrim`, `color.bg.selected`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.border.strong`, `color.fg.default`, `color.fg.disabled`, `color.fg.inverse`, `color.fg.link`, `color.fg.muted`, `color.status.danger.fg`, `color.status.info.fg`, `color.status.neutral.fg`, `color.status.success.fg`, `color.status.warning.fg`, `ease.enter`, `ease.linear`, `ease.standard`, `focus.ring.offset`, `focus.ring.width`, `font.weight.strong`, `icon.stroke`, `motion.fast`, `motion.slow`, `motion.spin`, `radius.control`, `radius.indicator`, `radius.pill`, `radius.surface`, `shadow.modal`, `shadow.popover`, `size.control.lg`, `size.control.md`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `size.overlay-max`, `size.rail`, `size.sidebar.md`, `size.target-min`, `size.viewport.block`, `space.gap.2xs`, `space.gap.lg`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.scroll-padding.end`, `space.scroll-padding.toast`, `text.body`, `text.body-lg`, `text.caption`, `text.heading-3`, `text.heading-4`, `text.label`, `z.modal`, `z.overlay`, `z.sticky`, `z.toast`, `z.tooltip`.
 
 ### AssistantPanel
 
 layout · `src/layouts/AssistantPanel/AssistantPanel.tsx` · usage: `docs/usage/AssistantPanel.usage.tsx`
 
-The assistant beside the page, in AppShell's `assistant` slot. Wide, it is a panel at the inline end that the person resizes (drag the edge, arrow keys on it, or Widen / Narrow) and closes to a launcher; the width is remembered. Narrow, it gives way to a launcher in the header that opens the same content in a Drawer. The content is mounted in one place at a time.
+The assistant beside the page, in AppShell's `assistant` slot. Wide, it is a panel at the inline end that the person resizes (drag the edge, arrow keys on it, or Widen / Narrow) and closes to a launcher; the width is remembered. Narrow, it gives way to a launcher in the header that opens the same content in a side Dialog. The content is mounted in one place at a time.
 
 Props:
 - `title: string`: The assistant's name: the panel's landmark name and heading, the drawer's title ("Assistant"). Required.
@@ -7686,8 +7644,8 @@ States: open, defaultOpen, defaultDrawerOpen.
 - Narrow, the Drawer brings its focus trap, Escape and focus return.
 
 Stories: `layouts-assistantpanel--open`, `layouts-assistantpanel--closed`, `layouts-assistantpanel--with-header-actions`, `layouts-assistantpanel--narrow`, `layouts-assistantpanel--narrow-open`.
-Composes: Button, Drawer, Icon, Spinner.
-Tokens read: `button.danger.bg`, `button.danger.bg-hover`, `button.danger.fg`, `button.ghost.bg-hover`, `button.ghost.fg`, `button.primary.bg`, `button.primary.bg-hover`, `button.primary.fg`, `button.secondary.bg`, `button.secondary.bg-hover`, `button.secondary.border`, `button.secondary.fg`, `color.bg.elevated`, `color.bg.hover`, `color.bg.scrim`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.fg.default`, `color.fg.disabled`, `color.fg.muted`, `color.focus`, `ease.enter`, `ease.linear`, `ease.standard`, `focus.ring.width`, `icon.stroke`, `motion.fast`, `motion.slow`, `motion.spin`, `radius.control`, `radius.pill`, `shadow.modal`, `size.assistant.default`, `size.assistant.max`, `size.assistant.min`, `size.control.lg`, `size.control.md`, `size.control.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `size.target-min`, `space.gap.2xs`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.scroll-padding.end`, `text.body`, `text.body-lg`, `text.heading-3`, `text.heading-4`, `text.label`, `z.modal`, `z.sticky`.
+Composes: Button, Dialog, Icon, Spinner.
+Tokens read: `button.danger.bg`, `button.danger.bg-hover`, `button.danger.fg`, `button.ghost.bg-hover`, `button.ghost.fg`, `button.primary.bg`, `button.primary.bg-hover`, `button.primary.fg`, `button.secondary.bg`, `button.secondary.bg-hover`, `button.secondary.border`, `button.secondary.fg`, `color.bg.elevated`, `color.bg.hover`, `color.bg.scrim`, `color.bg.subtle`, `color.bg.surface`, `color.border.default`, `color.fg.default`, `color.fg.disabled`, `color.fg.muted`, `color.focus`, `ease.enter`, `ease.linear`, `ease.standard`, `focus.ring.width`, `icon.stroke`, `motion.fast`, `motion.slow`, `motion.spin`, `radius.control`, `radius.pill`, `radius.surface`, `shadow.modal`, `size.assistant.default`, `size.assistant.max`, `size.assistant.min`, `size.control.lg`, `size.control.md`, `size.control.sm`, `size.dialog.lg`, `size.dialog.md`, `size.dialog.sm`, `size.drawer.md`, `size.drawer.sm`, `size.icon.md`, `size.icon.sm`, `size.target-min`, `space.gap.2xs`, `space.gap.md`, `space.gap.sm`, `space.gap.xs`, `space.inset.lg`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.scroll-padding.end`, `text.body`, `text.body-lg`, `text.heading-3`, `text.heading-4`, `text.label`, `z.modal`, `z.sticky`.
 
 ### AuthLayout
 

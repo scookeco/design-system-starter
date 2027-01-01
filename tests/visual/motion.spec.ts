@@ -54,7 +54,7 @@ const OVERLAYS = [
   { name: 'HoverCard', story: 'components-hovercard--closed', selector: '.hover-card', token: '--motion-base', properties: ['opacity'], open: (page: Page) => page.getByRole('link').first().hover() },
   { name: 'Menu', story: 'components-menu--closed', selector: '.menu', token: '--motion-base', properties: ['opacity'], open: (page: Page) => page.getByRole('button').first().click() },
   { name: 'Dialog', story: 'components-dialog--closed', selector: '.dialog__overlay', token: '--motion-slow', properties: ['opacity'], open: (page: Page) => page.getByRole('button').first().click() },
-  { name: 'Drawer', story: 'components-drawer--closed', selector: '.drawer', token: '--motion-slow', properties: ['opacity', 'translate'], open: (page: Page) => page.getByRole('button').first().click() },
+  { name: 'Dialog (side)', story: 'components-dialog--side-closed', selector: '.drawer', token: '--motion-slow', properties: ['opacity', 'translate'], open: (page: Page) => page.getByRole('button').first().click() },
   { name: 'Toast', story: 'components-toast--imperative', selector: '.toast', token: '--motion-slow', properties: ['opacity', 'translate'], open: (page: Page) => page.getByRole('button').first().click() },
 ] as const;
 

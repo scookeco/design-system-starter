@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx, type EscapeHatch } from '../../internal/closed-api';
 import { Button } from '../../components/Button/Button';
-import { Drawer } from '../../components/Drawer/Drawer';
+import { Dialog } from '../../components/Dialog/Dialog';
 import { CloseIcon, SparkleIcon } from '../../components/Icon/icons';
 import './AssistantPanel.css';
 
@@ -75,7 +75,7 @@ export interface AssistantPanelProps extends EscapeHatch {
  * The assistant beside the page, in AppShell's `assistant` slot. Wide, it is a panel at the inline
  * end that the person resizes (drag the edge, arrow keys on it, or Widen / Narrow) and closes to a
  * launcher; the width is remembered. Narrow, it gives way to a launcher in the header that opens the
- * same content in a Drawer. The content is mounted in one place at a time.
+ * same content in a side Dialog. The content is mounted in one place at a time.
  */
 export function AssistantPanel({
   title,
@@ -209,7 +209,8 @@ export function AssistantPanel({
         </div>
       )}
       <div className="assistant-panel__narrow">
-        <Drawer
+        <Dialog
+          side="end"
           title={title}
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
@@ -220,7 +221,7 @@ export function AssistantPanel({
           }
         >
           <div className="assistant-panel__drawer-body">{children}</div>
-        </Drawer>
+        </Dialog>
       </div>
     </div>
   );

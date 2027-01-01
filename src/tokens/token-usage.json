@@ -1121,7 +1121,7 @@
       ],
       "composes": [
         "Button",
-        "Drawer",
+        "Dialog",
         "Icon",
         "Nav",
         "Toast",
@@ -1129,7 +1129,7 @@
       ],
       "composesAll": [
         "Button",
-        "Drawer",
+        "Dialog",
         "Icon",
         "Kbd",
         "Link",
@@ -1278,7 +1278,7 @@
           "token": "color.bg.elevated",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1295,7 +1295,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1321,7 +1321,7 @@
           "token": "color.bg.scrim",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1369,7 +1369,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1399,7 +1399,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1451,7 +1451,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1521,7 +1521,7 @@
           "token": "ease.enter",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1621,7 +1621,7 @@
           "token": "motion.slow",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1651,7 +1651,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1694,6 +1694,10 @@
           "token": "radius.surface",
           "readBy": [
             {
+              "unit": "Dialog",
+              "how": "css"
+            },
+            {
               "unit": "Toast",
               "how": "css"
             }
@@ -1703,7 +1707,7 @@
           "token": "shadow.modal",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1755,7 +1759,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1765,10 +1769,37 @@
           ]
         },
         {
+          "token": "size.dialog.lg",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.dialog.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.dialog.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "size.drawer.md",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1777,7 +1808,7 @@
           "token": "size.drawer.sm",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1907,7 +1938,7 @@
           "token": "space.gap.md",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1920,7 +1951,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1945,7 +1976,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -1970,7 +2001,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -1987,7 +2018,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -2008,7 +2039,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -2046,7 +2077,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2064,7 +2095,7 @@
           "token": "text.body",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -2103,7 +2134,7 @@
           "token": "text.heading-3",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2142,7 +2173,7 @@
           "token": "z.modal",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2196,12 +2227,12 @@
       ],
       "composes": [
         "Button",
-        "Drawer",
+        "Dialog",
         "Icon"
       ],
       "composesAll": [
         "Button",
-        "Drawer",
+        "Dialog",
         "Icon",
         "Spinner"
       ],
@@ -2318,7 +2349,7 @@
           "token": "color.bg.elevated",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2327,7 +2358,7 @@
           "token": "color.bg.hover",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2336,7 +2367,7 @@
           "token": "color.bg.scrim",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2371,7 +2402,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2380,7 +2411,7 @@
           "token": "color.fg.default",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2398,7 +2429,7 @@
           "token": "color.fg.muted",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             },
             {
@@ -2420,7 +2451,7 @@
           "token": "ease.enter",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2478,7 +2509,7 @@
           "token": "motion.slow",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2500,7 +2531,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2515,10 +2546,19 @@
           ]
         },
         {
+          "token": "radius.surface",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "shadow.modal",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2576,7 +2616,34 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.dialog.lg",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.dialog.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.dialog.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2585,7 +2652,7 @@
           "token": "size.drawer.md",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2594,7 +2661,7 @@
           "token": "size.drawer.sm",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2651,7 +2718,7 @@
           "token": "space.gap.md",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2664,7 +2731,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2681,7 +2748,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2694,7 +2761,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2711,7 +2778,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2728,7 +2795,7 @@
               "how": "css"
             },
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2746,7 +2813,7 @@
           "token": "space.scroll-padding.end",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2755,7 +2822,7 @@
           "token": "text.body",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2773,7 +2840,7 @@
           "token": "text.heading-3",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -2800,7 +2867,7 @@
           "token": "z.modal",
           "readBy": [
             {
-              "unit": "Drawer",
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -10754,10 +10821,12 @@
       "kind": "component",
       "dir": "src/components/Dialog",
       "exports": [
-        "Dialog"
+        "Dialog",
+        "Drawer"
       ],
       "stylesheets": [
-        "src/components/Dialog/Dialog.css"
+        "src/components/Dialog/Dialog.css",
+        "src/components/Dialog/Drawer.css"
       ],
       "composes": [
         "Icon"
@@ -10911,6 +10980,24 @@
           ]
         },
         {
+          "token": "size.drawer.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.drawer.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "size.icon.md",
           "readBy": [
             {
@@ -10966,6 +11053,24 @@
         },
         {
           "token": "space.inset.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "space.inset.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "space.scroll-padding.end",
           "readBy": [
             {
               "unit": "Dialog",
@@ -14550,6 +14655,24 @@
           ]
         },
         {
+          "token": "size.drawer.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.drawer.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "size.icon.md",
           "readBy": [
             {
@@ -14778,6 +14901,10 @@
           "token": "space.inset.sm",
           "readBy": [
             {
+              "unit": "Dialog",
+              "how": "css"
+            },
+            {
               "unit": "Toolbar",
               "how": "css"
             },
@@ -14818,6 +14945,15 @@
           "readBy": [
             {
               "unit": "Document",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "space.scroll-padding.end",
+          "readBy": [
+            {
+              "unit": "Dialog",
               "how": "css"
             }
           ]
@@ -14918,258 +15054,6 @@
           "readBy": [
             {
               "unit": "Tooltip",
-              "how": "css"
-            }
-          ]
-        }
-      ]
-    },
-    "Drawer": {
-      "kind": "component",
-      "dir": "src/components/Drawer",
-      "exports": [
-        "Drawer"
-      ],
-      "stylesheets": [
-        "src/components/Drawer/Drawer.css"
-      ],
-      "composes": [
-        "Icon"
-      ],
-      "composesAll": [
-        "Icon"
-      ],
-      "tokens": [
-        {
-          "token": "color.bg.elevated",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.bg.hover",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.bg.scrim",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.border.default",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.default",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "color.fg.muted",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "ease.enter",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "icon.stroke",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "motion.slow",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "radius.control",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "shadow.modal",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.control.sm",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.drawer.md",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.drawer.sm",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.icon.md",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "size.icon.sm",
-          "readBy": [
-            {
-              "unit": "Icon",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.md",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.sm",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.gap.xs",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.lg",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.md",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.inset.sm",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "space.scroll-padding.end",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.body",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "text.heading-3",
-          "readBy": [
-            {
-              "unit": "Drawer",
-              "how": "css"
-            }
-          ]
-        },
-        {
-          "token": "z.modal",
-          "readBy": [
-            {
-              "unit": "Drawer",
               "how": "css"
             }
           ]
@@ -27529,6 +27413,24 @@
           ]
         },
         {
+          "token": "size.drawer.md",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "size.drawer.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "size.icon.md",
           "readBy": [
             {
@@ -27643,6 +27545,15 @@
           ]
         },
         {
+          "token": "space.inset.sm",
+          "readBy": [
+            {
+              "unit": "Dialog",
+              "how": "css"
+            }
+          ]
+        },
+        {
           "token": "space.inset.xs",
           "readBy": [
             {
@@ -27651,6 +27562,15 @@
             },
             {
               "unit": "Shortcuts",
+              "how": "css"
+            }
+          ]
+        },
+        {
+          "token": "space.scroll-padding.end",
+          "readBy": [
+            {
+              "unit": "Dialog",
               "how": "css"
             }
           ]
