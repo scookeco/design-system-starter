@@ -107,6 +107,10 @@ jobs:
     name: Visual regression and axe (${{ matrix.shard }}/4)
     needs: [changes, storybook]
     if: needs.storybook.result == 'success'
+    # A shard that runs past this fails instead of quietly getting slower. Shards took 6 to 10 minutes
+    # (the slowest: 9 min 56 s), so the limit is 15. It lives here, not in playwright.config.ts: a
+    # config edit counts as a change to every story (scripts/affected-stories.ts, EVERYTHING).
+    timeout-minutes: 15
     # arm64: the baselines are linux/arm64, so Apple silicon runs the same image natively
     # (npm run test:visual:canonical) instead of emulating x86. Free for public repositories.
     runs-on: ubuntu-24.04-arm
