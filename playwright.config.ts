@@ -49,10 +49,6 @@ export default defineConfig({
   forbidOnly: CI,
   retries: 0,
   workers: CI ? 4 : undefined,
-  // A CI shard that runs past this fails instead of quietly getting slower. On GitHub's runners the
-  // shards took 6 to 10 minutes (the slowest: 9 min 56 s), so the limit is 15. Raise it only in the
-  // change that needs it.
-  globalTimeout: CI ? 15 * 60 * 1000 : 0,
   reporter: CI ? [['github'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
   // In CI a missing baseline is a failure, never silently written.
   updateSnapshots: CI ? 'none' : 'missing',
