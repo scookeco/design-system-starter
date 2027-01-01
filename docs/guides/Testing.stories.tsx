@@ -123,6 +123,21 @@ npm run test:visual:canonical -- --update      # the same stories in the CI imag
           ]}
         />
       </DocSection>
+      <DocSection title="Principles">
+        <Rules
+          items={[
+            <>Test what would hurt most if it broke, at the lowest level that catches it: money, logins, permissions, anything that can't be undone.</>,
+            <>Turn every bug into a test that fails first, then keep it at the lowest level that catches it.</>,
+            <>Name each test as a sentence about behaviour, and keep one behaviour per test. Expect results, not internal calls.</>,
+            <>Make tests deterministic: set the date, and never depend on run order or the network.</>,
+            <>Every test must be able to fail. Fixtures that break on purpose are how the checks prove it.</>,
+            <>Delete a test only after checking what still covers it, and never because it is failing.</>,
+            <>Keep the suite fast: affected tests while coding, the full check before pushing.</>,
+            <>When an agent writes code, it works from tests a person wrote or approved, and those tests are read-only while it works. See the testing rules in CLAUDE.md.</>,
+            <>Use the app yourself before calling a feature done. Passing tests only show what someone thought to check.</>,
+          ]}
+        />
+      </DocSection>
       <DocSection title="WCAG checks and rule tests">
         <Rules
           items={[

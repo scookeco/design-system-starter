@@ -1,0 +1,49 @@
+name: Configure presets
+
+# Every preset and every single option of `npm run configure` is applied to a fresh copy of the
+# starter, then the full check runs on it. An option that stops fitting the starter fails here, in
+# the pull request that changed the starter, instead of in a portal months later.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: configure-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  configure:
+    name: Configure ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: full
+            args: --preset full
+          - name: app
+            args: --preset app
+          - name: desktop-only
+            args: --drop desktop-only
+          - name: ai-patterns
+            args: --drop ai-patterns
+          - name: visual-regression
+            args: --drop visual-regression
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The script regenerates the generated files and writes starter.setup.json, as a portal's first run does.
+      - run: node scripts/configure.ts ${{ matrix.args }}
+      - run: npm install --package-lock-only
+      - run: npm ci
+      - run: npm run check

@@ -6,6 +6,8 @@ import '../docs/docs.css';
 // CSS-free on purpose (no component, no stylesheet): safe to import statically, unlike system components.
 import { LocaleProvider } from '../src/format/LocaleProvider';
 import { mswLoader } from 'msw-storybook-addon/csf3';
+// On file:// (the standalone build) the handlers answer fetch() in the page; see standalone.ts.
+import { standaloneMockWorker } from './standalone';
 // Import-free on purpose: the mock server's latency and failure settings.
 import { configureMocks } from '../src/app/mocks/config';
 
@@ -206,7 +208,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: 'light', width: 'full', locale: 'en-US', latency: '400', failure: '0', role: 'admin', anotherUser: 'none', dataset: 'default' },
-  loaders: [mswLoader()],
+  loaders: [mswLoader(window.location.protocol === 'file:' ? (standaloneMockWorker as NonNullable<Parameters<typeof mswLoader>[0]>) : undefined)],
   decorators: [withContainerWidth, withTheme, withLocale, withMockSettings],
   // Every component, layout and primitive gets a Docs tab. Examples, Foundations, Guides and
   // stories tagged `modal-open` opt out with '!autodocs' (an open modal would cover the docs page).

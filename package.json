@@ -28,6 +28,7 @@
     "check": "node scripts/check.ts",
     "validate": "npm run check && npm run test:visual:changed",
     "build-storybook": "storybook build --quiet",
+    "storybook:standalone": "node scripts/storybook-standalone.ts",
     "test:visual": "npm run build-storybook && playwright test",
     "test:visual:update": "npm run build-storybook && playwright test --grep @visual --update-snapshots=changed",
     "test:wcag22": "npm run build-storybook && playwright test --grep @wcag22",
@@ -59,6 +60,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "esbuild": "^0.28.2",
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.12.0",
@@ -75,6 +77,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^8.3.1",
+    "vite-plugin-singlefile": "2.3.4",
     "vitest": "^5.0.2",
     "zod": "^4.6.5"
   },

@@ -24,6 +24,14 @@ Verify between steps with `npm run typecheck`, `npm run lint` and `npx vitest ru
 
 Work on a branch. Never commit to `main` directly.
 
+## Testing rules for agents
+
+- Write the failing test first and show it failing, with the expected value written by a person (the spec, the ticket, or the numbers in the task), not read back from the code. Name the existing tests that cover the code you will change and run them before and after.
+- Test files are read-only while you change the code they cover. If a test must change, say why in the change description, and review deletions, skips, weakened checks and new expected values as their own item.
+- Fake only what this repo does not own (the payment provider, the network). Keep the app's own code, including its mock API, real in tests.
+- Keep the loop fast: run the affected tests while coding (`npx vitest run <file>`), and the full `npm run check` before pushing.
+- Open the app and use the feature (`npm run dev:app`) before calling it done; a passing test is not proof of the behaviour.
+
 ## Repo map
 
 - `tokens/`: DTCG source (primitive → semantic → component). The only place values live.

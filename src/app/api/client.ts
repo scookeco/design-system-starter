@@ -72,8 +72,15 @@ export const configureApi = (config: { baseUrl: string }) => {
   apiConfig.baseUrl = config.baseUrl.replace(/\/+$/, '');
 };
 
-/** The absolute URL of an API path (`/t/acme/records`), under the configured base. */
-export const apiUrl = (path: string) => new URL(`${apiConfig.baseUrl}${path}`, globalThis.location?.origin ?? 'http://localhost').toString();
+/**
+ * The absolute URL of an API path (`/t/acme/records`), under the configured base. A page opened from
+ * disk (file://) has the opaque origin "null", which is not a valid base: fall back to localhost there
+ * (the Storybook standalone build answers these requests in the page, never over the network).
+ */
+export const apiUrl = (path: string) => {
+  const origin = globalThis.location?.origin;
+  return new URL(`${apiConfig.baseUrl}${path}`, origin && origin !== 'null' ? origin : 'http://localhost').toString();
+};
 
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
