@@ -7,7 +7,7 @@ import { inline } from '../ui/inline';
 const SUITES = [
   { suite: 'Unit (Vitest)', covers: 'Token source and aliases, contrast in light and dark, CSS structure, the token usage map, component behaviour (names, roles, keyboard, focus), the examples, docs coverage.', run: '`npm test`' },
   { suite: 'Lint rules', covers: 'Every ESLint and Stylelint rule fires on its violation fixture, every import boundary is proved, and the clean controls pass.', run: '`npm run test:rules`' },
-  { suite: 'Visual', covers: 'A full-page screenshot of every story in light and dark, against Linux baselines.', run: '`npm run test:visual` (`npm run test:visual:changed` while iterating)' },
+  { suite: 'Visual', covers: 'A full-page screenshot of every story against Linux baselines: in light, in dark for Foundations, Layouts and Examples, and none for Guides (axe reads those).', run: '`npm run test:visual` (`npm run test:visual:changed` while iterating)' },
   { suite: 'axe', covers: 'WCAG 2.2 A and AA rules on every story in both themes, and on every Docs tab.', run: '`npm run test:visual`' },
   { suite: 'WCAG 2.2 checks', covers: 'Target size, focus not obscured, accessible authentication and consistent help on every story; each check proved by a fixture story that must fail it.', run: '`npm run test:wcag22`' },
   { suite: 'Budgets', covers: 'Library JS and CSS size, one component’s cost, and that one import pulls in only what it composes.', run: '`npm run size` (inside `npm run check`)' },

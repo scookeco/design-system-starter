@@ -13,7 +13,7 @@ npm run size           # bundle size budgets (.size-limit.json) + tree-shaking c
 npm run dev            # Storybook gallery; restart it after npm ci or a pull (a running one goes stale)
 npm run dev:app        # the app itself on the mock API (VITE_API_MOCKS, VITE_API_BASE_URL); build:app and preview:app build and serve dist-app/
 npm run validate       # check + test:visual:changed: the fast local gate, no Docker
-npm run test:visual    # screenshots + axe for every story, light and dark, plus the WCAG 2.2 checks (mainly for debugging; macOS has no committed baselines, so screenshots skip)
+npm run test:visual    # screenshots for every story (light; dark for Foundations, Layouts and Examples; none for Guides), axe in light, plus the WCAG 2.2 checks (mainly for debugging; macOS has no committed baselines, so screenshots skip)
 npm run test:wcag22    # only the WCAG 2.2 story checks: target size, focus not obscured, accessible auth, consistent help
 npm run test:visual:changed   # the same checks for only the stories your changes reach (since origin/main, uncommitted included), natively; on macOS screenshots compare with the merge base rendered on this machine; -- --dry-run for the plan
 npm run test:visual:canonical -- --update   # test:visual:changed in the CI image (Docker, linux/arm64: native on Apple silicon): checks and rewrites the committed Linux baselines your change moves
