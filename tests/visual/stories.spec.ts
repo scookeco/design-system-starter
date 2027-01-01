@@ -9,7 +9,9 @@ import { runChecks } from './wcag22-run';
  * Docs tab is covered without touching this file. Each test loads the story once and runs, in order:
  *
  *   @visual   the full-page screenshot
- *   @a11y     axe (both themes: colour contrast differs between them)
+ *   @a11y     axe (light only: colour contrast is checked per token pair in tests/unit/contrast.test.ts,
+ *             and axe on the dark theme repeats the light run's structural checks for about a third of
+ *             the test's time)
  *   @wcag22   the WCAG 2.2 checks beyond axe (light only: none depends on colour). Last, because
  *             the focus-not-obscured check tabs through the page, opening tooltips and scrolling.
  *
@@ -35,7 +37,7 @@ const violations = (results: Awaited<ReturnType<typeof runAxe>>) =>
 
 for (const story of stories) {
   for (const theme of THEMES) {
-    const tags = ['@visual', '@a11y', ...(theme === 'light' ? ['@wcag22'] : [])];
+    const tags = ['@visual', ...(theme === 'light' ? ['@a11y', '@wcag22'] : [])];
     test(`${story.title} / ${story.name} [${theme}] ${tags.join(' ')}`, async ({ page }, testInfo) => {
       // Screenshot, axe and the WCAG 2.2 checks share the test: each keeps its own budget.
       test.setTimeout(120_000);
@@ -58,7 +60,7 @@ for (const story of stories) {
         }
       }
 
-      if (STEPS.a11y) {
+      if (STEPS.a11y && theme === 'light') {
         const results = await runAxe(page, story.tags?.includes('modal-open') ? MODAL_OPEN_EXCEPTIONS : []);
         expect.soft(violations(results), `axe violations in ${story.id} [${theme}]`).toEqual([]);
       }
