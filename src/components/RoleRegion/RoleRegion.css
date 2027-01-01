@@ -1,8 +1,0 @@
-@layer components {
-  .role-region {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-gap-sm) var(--space-gap-md);
-    min-inline-size: 0;
-  }
-}

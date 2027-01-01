@@ -69,67 +69,7 @@ export { Message, type MessageProps, type MessageRole } from './Message/Message'
 export { ChatThread, type ChatThreadProps } from './ChatThread/ChatThread';
 export { Composer, type ComposerProps, type ComposerAttachment } from './Composer/Composer';
 export { Citation, SourcesList, type CitationProps, type SourcesListProps, type Source } from './Citation/Citation';
-export {
-  Document,
-  DocumentFlow,
-  DocumentPage,
-  DocumentGrid,
-  DocumentCell,
-  type DocumentProps,
-  type DocumentCellProps,
-  type DocumentPageProps,
-  type DocumentGridProps,
-  type DocumentArea,
-  type DocumentLifecycle,
-  type DocumentShell,
-  type DocumentValues,
-} from './Document/Document';
-export {
-  DocumentViewer,
-  type DocumentViewerProps,
-  type DocumentSelection,
-} from './DocumentViewer/DocumentViewer';
 export { Highlight, type HighlightProps, type HighlightTone } from './Highlight/Highlight';
-export { Clause, Term, type ClauseProps, type TermProps } from './Clause/Clause';
-export { Xref, type XrefProps } from './Xref/Xref';
-export { Definitions, Definition, type DefinitionProps } from './Definitions/Definitions';
-export { DocumentSection, type DocumentSectionProps } from './DocumentSection/DocumentSection';
-export { Step, type StepProps } from './Step/Step';
-export { Toc, type TocProps } from './Toc/Toc';
-export { DocumentHeader, DocumentFooter, type DocumentHeaderProps, type DocumentFooterProps, type RunningPages } from './DocumentHeader/DocumentHeader';
-export { Letterhead, type LetterheadProps } from './Letterhead/Letterhead';
-export { Margin, type MarginProps } from './Margin/Margin';
-export { Watermark, type WatermarkProps } from './Watermark/Watermark';
-export { DocumentList, DocumentListItem, type DocumentListProps, type DocumentListStyle } from './DocumentList/DocumentList';
-export { Callout, type CalloutProps, type CalloutKind } from './Callout/Callout';
-export { KeyValue, KeyValueItem, type KeyValueProps, type KeyValueItemProps } from './KeyValue/KeyValue';
-export { Address, type AddressProps } from './Address/Address';
-export { Figure, type FigureProps } from './Figure/Figure';
-export { Seal, type SealProps } from './Seal/Seal';
-export { DocumentField, type DocumentFieldProps, type DocumentFieldType } from './DocumentField/DocumentField';
-export { DocumentCheckbox, type DocumentCheckboxProps } from './DocumentCheckbox/DocumentCheckbox';
-export { DocumentRadioGroup, DocumentOption, type DocumentRadioGroupProps, type DocumentOptionProps } from './DocumentRadioGroup/DocumentRadioGroup';
-export { DocumentSelect, type DocumentSelectProps } from './DocumentSelect/DocumentSelect';
-export { DocumentFieldset, type DocumentFieldsetProps } from './DocumentFieldset/DocumentFieldset';
-export { DocumentAttachment, type DocumentAttachmentProps } from './DocumentAttachment/DocumentAttachment';
-export { Repeat, type RepeatProps } from './Repeat/Repeat';
-export { Conditional, type ConditionalProps } from './Conditional/Conditional';
-export { Computed, type ComputedProps, type ComputedFormat } from './Computed/Computed';
-export { LineItems, type LineItemsProps, type LineItemsColumn } from './LineItems/LineItems';
-export { Parties, Party, type PartyProps, type PartyKind, type PartyColor } from './Parties/Parties';
-export { Signature, Initials, DateSigned, type SignatureProps, type InitialsProps, type DateSignedProps } from './Signature/Signature';
-export { RoleRegion, type RoleRegionProps } from './RoleRegion/RoleRegion';
-export { Acknowledge, type AcknowledgeProps } from './Acknowledge/Acknowledge';
-export { Barcode, type BarcodeProps, type BarcodeSymbology } from './Barcode/Barcode';
-export { validateDocument, type DocumentProblems } from './DocumentRuntime/validate';
-export { exportDocument, type DocumentExport } from './DocumentRuntime/collect';
-export { parseExpression, evaluateExpression, expressionProblems, type Expression } from './DocumentRuntime/expression';
-export { SignatureBlock, type SignatureBlockProps } from './SignatureBlock/SignatureBlock';
-export { SignaturePage, SignatureParty, type SignaturePageProps, type SignaturePartyProps } from './SignaturePage/SignaturePage';
-export { Exhibit, type ExhibitProps } from './Exhibit/Exhibit';
-export { DocumentTitle, Recitals, Recital, type DocumentTitleProps, type RecitalsProps } from './DocumentTitle/DocumentTitle';
-export { ClauseNote, type ClauseNoteProps, type NegotiationPosition, type ClauseSourceColor } from './ClauseNote/ClauseNote';
-export { Change, type ChangeProps, type ChangeKind, type ChangeColor } from './Change/Change';
 export { Suggestion, type SuggestionProps } from './Suggestion/Suggestion';
 export { ReviewChanges, type ReviewChangesProps, type ProposedChange, type ChangeDecision, type ChangeOutcome } from './ReviewChanges/ReviewChanges';
 export { Feedback, type FeedbackProps, type FeedbackValue, type FeedbackRating } from './Feedback/Feedback';

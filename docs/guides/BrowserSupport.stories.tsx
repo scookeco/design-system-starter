@@ -59,7 +59,7 @@ const ADOPTED = [
   },
   {
     feature: '`box-decoration-break: clone`',
-    where: 'Highlight, and a DocumentField placeholder, that wraps onto a second line',
+    where: 'Highlight, that wraps onto a second line',
     replaces: 'Nothing: the background would break square at the line end.',
     baseline: 'Limited: Chrome, Edge and Firefox; Safari only as -webkit-box-decoration-break',
     without: 'Ignored: a wrapped highlight keeps its rounded outer ends, and its inner ends are square. Nothing moves.',
@@ -70,27 +70,6 @@ const ADOPTED = [
     replaces: 'A second block of colour variables per scheme.',
     baseline: 'Newly available (2024-05-13); widely available on 2026-11-13',
     without: 'The one required feature that isn’t widely available yet: without it no colour resolves. Adopted with dark mode; if a supported browser lacked it, the token build would write one block per scheme instead.',
-  },
-  {
-    feature: '`@page` with `size`, named pages (`page`) and page margin boxes',
-    where: 'Document: a flow document prints on letter pages with `space.page.margin`; a grid DocumentPage prints edge to edge on its own named page, landscape when it is. DocumentHeader and DocumentFooter run in the margin boxes (`@top-center`, `@bottom-center`, `counter(page)`), their text handed over in custom properties',
-    replaces: 'Nothing: printing a document took the browser’s default page and margins.',
-    baseline: 'Newly available (2024-12-11); widely available on 2027-06-11',
-    without: 'Print is an enhancement: the document prints on the browser’s default page and margins, and the screen is unchanged. Headless Chromium (the PDF render target) supports it.',
-  },
-  {
-    feature: 'Alt text for generated content (`content: … / …`)',
-    where: 'Document numbers drawn by counters: Clause (1., 1.1, (a), (i)), Exhibit letters, Step and Recital numbers',
-    replaces: 'Nothing: Chromium leaves counter values out of accessible names, so “1. Definitions” was announced “. Definitions”. The alt text puts the number back in the heading’s name.',
-    baseline: 'Newly available (2024-07-09); widely available on 2027-01-09',
-    without: 'Each rule declares the plain `content` first; a browser without the alt syntax drops the second declaration and still draws the number. tests/visual/document-numbering.spec.ts reads the numbers from the accessibility tree.',
-  },
-  {
-    feature: '`break-before: page`',
-    where: 'DocumentPage: a page in a flow document (a signature page) starts a new printed page',
-    replaces: 'n/a',
-    baseline: 'Widely available',
-    without: 'Required for print only: on screen the sheet continues.',
   },
   {
     feature: 'Cascade layers, container queries, logical properties, `:focus-visible`, `color-scheme`, individual transforms (`translate`), `:dir()`',
