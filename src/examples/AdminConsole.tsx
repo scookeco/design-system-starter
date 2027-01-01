@@ -7,7 +7,7 @@
  *               Your own role and the last admin are protected by named predicates the page,
  *               the mutation and the server share (src/app/model/members.ts).
  *   Audit log   who did what, to what, when: filter by actor (Combobox), event (MultiSelect) and
- *               dates (DateRangePicker, turned into instants in the reader's time zone), expand a
+ *               dates (DatePicker with mode="range", turned into instants in the reader's time zone), expand a
  *               row for the payload, export the current filter as CSV. Needs audit:read: the tab
  *               is hidden without it and the route shows the 403 page.
  *
@@ -15,7 +15,7 @@
  * a projection of the mutations, denied attempts included.
  */
 import { useState } from 'react';
-import { Badge, Banner, Button, Center, ChevronDownIcon, ChevronRightIcon, Cluster, CodeBlock, Combobox, DateRangePicker, Dialog, DownloadIcon, EmptyState, Menu, MoreIcon, MultiSelect, NavTabs, PageHeader, Pagination, PlusIcon, RadioGroup, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text, TextField, useFormat, useToast, type BadgeTone } from '../index';
+import { Badge, Banner, Button, Center, ChevronDownIcon, ChevronRightIcon, Cluster, CodeBlock, Combobox, DatePicker, Dialog, DownloadIcon, EmptyState, Menu, MoreIcon, MultiSelect, NavTabs, PageHeader, Pagination, PlusIcon, RadioGroup, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text, TextField, useFormat, useToast, type BadgeTone } from '../index';
 import { AUDIT_ACTIONS, type AuditAction, type AuditEvent, type Member } from '../app/api/admin';
 import { ApiError } from '../app/api/client';
 import { ROLES, type Capability, type Role } from '../app/api/schemas';
@@ -430,7 +430,8 @@ function AuditSection({ initialExpanded }: { initialExpanded: readonly string[] 
           onValueChange={(actions) => refine({ actions: actions as AuditAction[] })}
           size="sm"
         />
-        <DateRangePicker
+        <DatePicker
+          mode="range"
           label="Dates"
           size="sm"
           value={url.from && url.to ? { start: url.from, end: url.to } : null}

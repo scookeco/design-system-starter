@@ -57,7 +57,9 @@ interface DateFieldBase extends EscapeHatch {
   defaultOpen?: boolean;
 }
 
-export interface DatePickerProps extends DateFieldBase {
+interface SingleDatePickerProps extends DateFieldBase {
+  /** One date (the default) or a range. */
+  mode?: 'single';
   value?: IsoDate | null;
   defaultValue?: IsoDate | null;
   onValueChange?: (value: IsoDate | null) => void;
@@ -70,7 +72,9 @@ export interface DateRange {
   end: IsoDate;
 }
 
-export interface DateRangePickerProps extends DateFieldBase {
+interface RangeDatePickerProps extends DateFieldBase {
+  /** A start and an end, picked in one calendar. */
+  mode: 'range';
   value?: DateRange | null;
   defaultValue?: DateRange | null;
   onValueChange?: (value: DateRange | null) => void;
@@ -78,6 +82,12 @@ export interface DateRangePickerProps extends DateFieldBase {
   startName?: string;
   endName?: string;
 }
+
+/** `mode` chooses the value: an ISO date (default), or `{ start, end }` with `mode="range"`. */
+export type DatePickerProps = SingleDatePickerProps | RangeDatePickerProps;
+
+/** @deprecated Use `DatePickerProps` with `mode="range"`. */
+export type DateRangePickerProps = Omit<RangeDatePickerProps, 'mode'>;
 
 /**
  * Where the calendar opens when there's no value: today in the time zone LocaleProvider set, not
@@ -129,12 +139,7 @@ function Segments({ slot }: { slot?: 'start' | 'end' }) {
   );
 }
 
-/**
- * A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider),
- * or picked from a calendar. Values are ISO strings ("2026-09-25"), calendar dates with no zone.
- * Behaviour, ARIA and focus come from React Aria's DatePicker.
- */
-export function DatePicker({
+function SingleDatePicker({
   label,
   hideLabel,
   value,
@@ -154,7 +159,7 @@ export function DatePicker({
   defaultOpen = false,
   UNSAFE_className,
   UNSAFE_style,
-}: DatePickerProps) {
+}: SingleDatePickerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { container, ready } = usePortalContainer(ref);
   const [open, setOpen] = useStartOpen(defaultOpen, ready);
@@ -196,12 +201,7 @@ export function DatePicker({
   );
 }
 
-/**
- * A range of calendar dates, start to end: typed or picked in one calendar. Values are ISO
- * strings. To filter instants (an audit log's "from" and "to"), turn the range into the start of
- * the first day and the end of the last in the reader's time zone, never UTC midnight.
- */
-export function DateRangePicker({
+function RangeDatePicker({
   label,
   hideLabel,
   value,
@@ -222,7 +222,7 @@ export function DateRangePicker({
   defaultOpen = false,
   UNSAFE_className,
   UNSAFE_style,
-}: DateRangePickerProps) {
+}: RangeDatePickerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { container, ready } = usePortalContainer(ref);
   const [open, setOpen] = useStartOpen(defaultOpen, ready);
@@ -272,4 +272,21 @@ export function DateRangePicker({
       </AriaDateRangePicker>
     </PickerLocale>
   );
+}
+
+/**
+ * A calendar date: typed segment by segment in the reader's locale order (from LocaleProvider),
+ * or picked from a calendar. Values are ISO strings ("2026-09-25"), calendar dates with no zone.
+ * With `mode="range"` it is a start and an end, picked in one calendar, and the value is
+ * `{ start, end }`. To filter instants (an audit log's "from" and "to"), turn a range into the
+ * start of the first day and the end of the last in the reader's time zone, never UTC midnight.
+ * Behaviour, ARIA and focus come from React Aria's DatePicker and DateRangePicker.
+ */
+export function DatePicker(props: DatePickerProps) {
+  return props.mode === 'range' ? <RangeDatePicker {...props} /> : <SingleDatePicker {...props} />;
+}
+
+/** @deprecated Use `<DatePicker mode="range" />`. Kept for one release. */
+export function DateRangePicker(props: DateRangePickerProps) {
+  return <RangeDatePicker {...props} mode="range" />;
 }

@@ -11,7 +11,7 @@ const CONTROLS = [
   { name: 'Combobox', id: 'components-combobox--empty', choose: 'One value from a list too long to scan: type to narrow it (an owner, an account).', avoid: 'A short fixed list (Select).' },
   { name: 'MultiSelect', id: 'components-multiselect--empty', choose: 'Several values from a longer list, shown as removable chips: event types, tags.', avoid: 'A handful of independent options (Checkboxes).' },
   { name: 'DatePicker', id: 'components-datepicker--empty', choose: 'A calendar date, typed in the reader’s order or picked; ISO in and out.', avoid: 'A moment in time with an hour (a date and a time, stored as an instant).' },
-  { name: 'DateRangePicker', id: 'components-daterangepicker--empty', choose: 'A start and an end date in one field and one calendar.', avoid: 'Preset periods (SegmentedControl).' },
+  { name: 'DatePicker, range', id: 'components-datepicker--range-empty', choose: 'A start and an end date in one field and one calendar (mode="range").', avoid: 'Preset periods (SegmentedControl).' },
   { name: 'NumberField', id: 'components-numberfield--empty', choose: 'Quantities, amounts (integer minor units with a currency) and percentages, in the reader’s format.', avoid: 'Numbers that aren’t quantities: phone numbers, ids (TextField).' },
   { name: 'RadioGroup', id: 'components-radiogroup--unselected', choose: 'One value from a few options that are all worth reading.', avoid: 'A view switch that applies at once (SegmentedControl).' },
   { name: 'Checkbox', id: 'components-checkbox--unchecked', choose: 'A yes/no answer, or several independent options, saved with the form.', avoid: 'A setting that takes effect immediately (Switch).' },
