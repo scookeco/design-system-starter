@@ -127,6 +127,8 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ needs.decide.outputs.sha }}
         run: |
+          # This step runs in sh: no ${SHA::7}. (The commit step above defines its own short SHA.)
+          short=$(printf '%.7s' "$SHA")
           if [ "$HAS_TOKEN" != "true" ]; then
             echo "::notice title=Baselines pushed::visual-baselines/main has the new screenshots. Open the pull request: https://github.com/$REPO/compare/main...visual-baselines/main?expand=1 (opening it yourself starts its CI; a BASELINES_TOKEN secret makes this automatic)."
             exit 0
