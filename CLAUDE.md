@@ -24,6 +24,8 @@ npm run regen          # tokens + manifest: every generated file (after a merge 
 
 Verify between steps with `npm run typecheck`, `npm run lint` and `npm test` (the unit project; `npx vitest run` would also start the browser project). Before pushing, run `npm run validate` (no Docker: native screenshots compare with the merge base). When it shows the screenshots you meant to change, make the Linux baselines with `npm run test:visual:canonical -- --update` (or the Update visual baselines workflow without Docker), and commit them with the change: then one push runs CI once. Pull requests run only the stories they reach; `main` and the nightly run check everything. Batch related changes into one pull request.
 
+Before proposing a merge of two components, read `docs/decisions/` (choices that look like duplicates and stay).
+
 Work on a branch. Never commit to `main` directly.
 
 ## Repo map
