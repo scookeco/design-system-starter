@@ -48,10 +48,10 @@
         "$description": "Hover wash on neutral interactive rows and ghost controls."
       },
       "selected": {
-        "$value": "{color.indigo.50}",
+        "$value": "{color.brand.50}",
         "$extensions": {
           "starter.modes": {
-            "dark": "{color.indigo.950}"
+            "dark": "{color.brand.950}"
           }
         },
         "$description": "Selected rows and items."
@@ -122,10 +122,10 @@
         "$description": "Text on bg.inverse."
       },
       "link": {
-        "$value": "{color.indigo.700}",
+        "$value": "{color.brand.700}",
         "$extensions": {
           "starter.modes": {
-            "dark": "{color.indigo.300}"
+            "dark": "{color.brand.300}"
           }
         },
         "$description": "Inline links and text-only actions."
@@ -171,19 +171,19 @@
     },
     "action": {
       "primary": {
-        "$value": "{color.indigo.600}",
+        "$value": "{color.brand.600}",
         "$extensions": {
           "starter.modes": {
-            "dark": "{color.indigo.400}"
+            "dark": "{color.brand.400}"
           }
         },
         "$description": "Primary action fill."
       },
       "primary-hover": {
-        "$value": "{color.indigo.700}",
+        "$value": "{color.brand.700}",
         "$extensions": {
           "starter.modes": {
-            "dark": "{color.indigo.300}"
+            "dark": "{color.brand.300}"
           }
         }
       },
@@ -498,10 +498,10 @@
       }
     },
     "focus": {
-      "$value": "{color.indigo.600}",
+      "$value": "{color.brand.600}",
       "$extensions": {
         "starter.modes": {
-          "dark": "{color.indigo.300}"
+          "dark": "{color.brand.300}"
         }
       },
       "$description": "Focus ring. Must meet 3:1 against every surface."

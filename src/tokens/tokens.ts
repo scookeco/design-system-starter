@@ -4,28 +4,6 @@
  * (vars.space.gap.md). Primitives are deliberately absent: nothing outside the token source reads them.
  */
 export const vars = {
-  "button": {
-    "primary": {
-      "bg": "var(--button-primary-bg)",
-      "bg-hover": "var(--button-primary-bg-hover)",
-      "fg": "var(--button-primary-fg)"
-    },
-    "secondary": {
-      "bg": "var(--button-secondary-bg)",
-      "bg-hover": "var(--button-secondary-bg-hover)",
-      "fg": "var(--button-secondary-fg)",
-      "border": "var(--button-secondary-border)"
-    },
-    "ghost": {
-      "bg-hover": "var(--button-ghost-bg-hover)",
-      "fg": "var(--button-ghost-fg)"
-    },
-    "danger": {
-      "bg": "var(--button-danger-bg)",
-      "bg-hover": "var(--button-danger-bg-hover)",
-      "fg": "var(--button-danger-fg)"
-    }
-  },
   "color": {
     "chart": {
       "categorical": {
@@ -330,6 +308,28 @@ export const vars = {
     "heading-2": "var(--text-heading-2)",
     "heading-3": "var(--text-heading-3)",
     "heading-4": "var(--text-heading-4)"
+  },
+  "button": {
+    "primary": {
+      "bg": "var(--button-primary-bg)",
+      "bg-hover": "var(--button-primary-bg-hover)",
+      "fg": "var(--button-primary-fg)"
+    },
+    "secondary": {
+      "bg": "var(--button-secondary-bg)",
+      "bg-hover": "var(--button-secondary-bg-hover)",
+      "fg": "var(--button-secondary-fg)",
+      "border": "var(--button-secondary-border)"
+    },
+    "ghost": {
+      "bg-hover": "var(--button-ghost-bg-hover)",
+      "fg": "var(--button-ghost-fg)"
+    },
+    "danger": {
+      "bg": "var(--button-danger-bg)",
+      "bg-hover": "var(--button-danger-bg-hover)",
+      "fg": "var(--button-danger-fg)"
+    }
   }
 } as const;
 

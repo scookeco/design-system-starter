@@ -42,7 +42,7 @@ This repo is a GitHub template. A portal is a **one-time copy** made with **Use 
 1. In `package.json`, set `name` and `description`, then run `npm install --package-lock-only` so the lockfile's name follows.
 2. Change the first heading of this README and of `CLAUDE.md`. The manifest reads its name from the README heading and its summary from the `description`.
 3. For the brand colours, follow **Guides → Theming and adding a brand**:
-   - add the ramp to `tokens/primitive/color.json`;
+   - add the ramp in a brand overlay: a file in the `brand` folder beside the tiers, merged over the house ramp (the semantic tokens already read it);
    - point the brand-carrying tokens in `tokens/semantic/color.json` at it (the guide lists them);
    - run `npm run tokens`;
    - run `npm test`, which checks every pair for contrast in both schemes.

@@ -6758,18 +6758,18 @@ The semantic colours whose light or dark value comes from the brand ramp. Rebran
 
 | Token | Light | Dark |
 |---|---|---|
-| `color.action.primary` | `color.indigo.600` | `color.indigo.400` |
-| `color.action.primary-hover` | `color.indigo.700` | `color.indigo.300` |
-| `color.bg.selected` | `color.indigo.50` | `color.indigo.950` |
-| `color.fg.link` | `color.indigo.700` | `color.indigo.300` |
-| `color.focus` | `color.indigo.600` | `color.indigo.300` |
+| `color.action.primary` | `color.brand.600` | `color.brand.400` |
+| `color.action.primary-hover` | `color.brand.700` | `color.brand.300` |
+| `color.bg.selected` | `color.brand.50` | `color.brand.950` |
+| `color.fg.link` | `color.brand.700` | `color.brand.300` |
+| `color.focus` | `color.brand.600` | `color.brand.300` |
 
 #### Changing the brand, step by step
 
 For a rebrand of the one product: the house colours change for everyone.
 
-1. Add the new ramp to `tokens/primitive/color.json`, all eleven steps (50 to 950), so light and dark each have room to pick a passing shade.
-2. In `tokens/semantic/color.json`, point each brand-carrying token above at the new ramp: the light `$value` and the dark value under `$extensions.starter.modes.dark`.
+1. Create `tokens/brand/color.json` with the brand ramp, all eleven steps (50 to 950), so light and dark each have room to pick a passing shade: `{ "color": { "$type": "color", "brand": { "50": { "$value": "#…" }, … } } }`. It is merged over the house brand in `tokens/primitive/color.json` before the build, so you only write the steps you change.
+2. Nothing in `tokens/semantic/` changes: every brand-carrying token above already reads the `brand` ramp, in its light `$value` and in the dark value under `$extensions.starter.modes.dark`.
 3. Run `npm run tokens`. It regenerates tokens.css, tokens.ts and the token usage map.
 4. Run `npm test`. The contrast test checks every pair in both schemes: link text at 4.5:1 on every surface, the primary fill and the focus ring at 3:1, the label on the primary fill at 4.5:1. A failing pair means a darker (or, in dark mode, lighter) step.
 5. Run the visual suite, review the changed screenshots, and regenerate the Linux baselines on the branch.

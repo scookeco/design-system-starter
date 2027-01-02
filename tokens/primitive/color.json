@@ -75,6 +75,42 @@
         "$value": "#1e1b4b"
       }
     },
+    "brand": {
+      "50": {
+        "$value": "#eef2ff"
+      },
+      "100": {
+        "$value": "#e0e7ff"
+      },
+      "200": {
+        "$value": "#c7d2fe"
+      },
+      "300": {
+        "$value": "#a5b4fc"
+      },
+      "400": {
+        "$value": "#818cf8"
+      },
+      "500": {
+        "$value": "#6366f1"
+      },
+      "600": {
+        "$value": "#4f46e5"
+      },
+      "700": {
+        "$value": "#4338ca"
+      },
+      "800": {
+        "$value": "#3730a3"
+      },
+      "900": {
+        "$value": "#312e81"
+      },
+      "950": {
+        "$value": "#1e1b4b"
+      },
+      "$description": "The house brand ramp (a copy of indigo). Brand-carrying semantic colours read this ramp, so a rebrand overrides only this ramp (tokens/brand/)."
+    },
     "green": {
       "50": {
         "$value": "#f0fdf4"
