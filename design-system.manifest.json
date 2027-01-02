@@ -4751,6 +4751,14 @@
           {
             "id": "components-combobox--multiple-open",
             "name": "Multiple Open"
+          },
+          {
+            "id": "components-combobox--type-and-choose",
+            "name": "Type And Choose"
+          },
+          {
+            "id": "components-combobox--multiple-choose-and-remove",
+            "name": "Multiple Choose And Remove"
           }
         ],
         "composes": [

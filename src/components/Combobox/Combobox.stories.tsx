@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Dialog } from '../Dialog/Dialog';
 import { Combobox } from './Combobox';
@@ -70,4 +71,48 @@ export const MultipleDisabled: Story = {
 export const MultipleOpen: Story = {
   tags: ['modal-open', '!autodocs'],
   args: { selection: 'multiple', label: 'Events', options: EVENTS, defaultValue: ['member.role_changed'], defaultOpen: true },
+};
+
+/**
+ * Interaction test: typing narrows the list, ↓ and ↵ choose, and the field shows the choice. Runs in the
+ * Storybook test project (npm run test:storybook).
+ */
+export const TypeAndChoose: Story = {
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: 'Owner' });
+    const page = within(document.body);
+    await userEvent.click(input);
+    await userEvent.type(input, 'pri');
+    await waitFor(() => expect(page.getAllByRole('option')).toHaveLength(1));
+    await expect(page.getByRole('option', { name: /Priya Natarajan/ })).toBeVisible();
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await waitFor(() => expect(input).toHaveValue('Priya Natarajan'));
+  },
+};
+
+/**
+ * Interaction test, multiple: each choice becomes a chip and the list stays open for the next one;
+ * removing a chip puts focus back in the input.
+ */
+export const MultipleChooseAndRemove: Story = {
+  args: { selection: 'multiple', label: 'Events', options: EVENTS, placeholder: 'Any event' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(document.body);
+    const input = canvas.getByRole('combobox', { name: 'Events' });
+    await userEvent.click(input);
+    await userEvent.type(input, 'role');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await waitFor(() => expect(canvas.getByText('Role changed')).toBeVisible());
+    await userEvent.type(input, 'removed');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await waitFor(() => expect(canvas.getByText('Member removed')).toBeVisible());
+    await expect(page.getAllByRole('option', { selected: true })).toHaveLength(2);
+    // While the list is open React Aria hides the chips from assistive technology: close it, as a person would.
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(page.queryByRole('listbox')).toBeNull());
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove Role changed' }));
+    await waitFor(() => expect(canvas.queryByText('Role changed')).toBeNull());
+    await expect(input).toHaveFocus();
+  },
 };

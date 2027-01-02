@@ -6,7 +6,7 @@ import { inline } from '../ui/inline';
 
 const SUITES = [
   { suite: 'Unit (Vitest)', covers: 'Token source and aliases, contrast in light and dark, CSS structure, the token usage map, component behaviour (names, roles, keyboard, focus), the examples, docs coverage.', run: '`npm test`' },
-  { suite: 'Interaction (Storybook)', covers: 'Behaviour that needs a real browser: a dialog opens and closes with Escape and returns focus to its trigger, a side sheet keeps focus inside. Written as a `play` function on a story, so the same story is in the gallery.', run: '`npm run test:storybook`' },
+  { suite: 'Interaction (Storybook)', covers: 'Behaviour that needs a real browser: a dialog opens and closes with Escape and returns focus to its trigger, a side sheet keeps focus inside, a combobox narrows as you type and chooses with the keyboard, and removing a chip puts focus back in its input. Written as a `play` function on a story, so the same story is in the gallery.', run: '`npm run test:storybook`' },
   { suite: 'Lint rules', covers: 'Every ESLint and Stylelint rule fires on its violation fixture, every import boundary is proved, and the clean controls pass.', run: '`npm run test:rules`' },
   { suite: 'Visual', covers: 'A full-page screenshot of every story against Linux baselines: in light, in dark for Foundations, Layouts and Examples, and none for Guides (axe reads those).', run: '`npm run test:visual` (`npm run test:visual:changed` while iterating)' },
   { suite: 'axe', covers: 'WCAG 2.2 A and AA rules on every story in both themes, and on every Docs tab.', run: '`npm run test:visual`' },
