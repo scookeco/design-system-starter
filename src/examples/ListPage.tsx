@@ -47,6 +47,7 @@
  * Selection belongs to one filter: change the search, a filter or the view and it clears.
  */
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react';
+import { LoadFailed, NoAccess, queryArm } from './QueryState';
 import { Badge, Banner, Button, Center, Checkbox, Cluster, Dialog, DownloadIcon, EmptyState, Link, NavTabs, PageHeader, Pagination, PlusIcon, Popover, SearchField, SegmentedControl, SettingsIcon, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Tag, Text, TextField, Tooltip, useFormat, useToast } from '../index';
 import { MOVABLE_STATUSES, type BulkDeleteResult, type MovableStatus, type RecordStatus, type SortKey } from '../app/api/schemas';
 import { useBulkDeleteRecords, useCreateRecord, useMoveRecord, useStartBulkDelete, type BulkSelection } from '../app/model/mutations';
@@ -173,6 +174,7 @@ function ListPageContent({
   const [url, nav] = useUrlState(listCodec);
   const query = { ...url, q: url.q.trim(), pageSize: PAGE_SIZE };
   const list = useRecordList(query);
+  const listArm = queryArm(list);
   const counts = useRecordCounts({ q: query.q, status: query.status });
   const commitSearch = useCallback((q: string) => nav.replace({ q, page: 1 }), [nav]);
   // Back from a record: the list scrolls to where it was and focus returns to the row that was opened.
@@ -506,7 +508,7 @@ function ListPageContent({
               </Cluster>
             ) : null}
 
-            {list.isPending ? (
+            {listArm === 'pending' ? (
               <Stack aria-busy="true">
                 <Table caption="Records" hideCaption maxHeight="md">
                   <TableHead>
@@ -531,17 +533,10 @@ function ListPageContent({
                   </TableBody>
                 </Table>
               </Stack>
-            ) : list.isError ? (
-              <EmptyState
-                reason="error"
-                title="Couldn’t load records"
-                description="The server didn’t answer as expected. Nothing was lost."
-                action={
-                  <Button variant="secondary" onClick={() => void list.refetch()}>
-                    Retry
-                  </Button>
-                }
-              />
+            ) : listArm === 'forbidden' ? (
+              <NoAccess what="records" />
+            ) : listArm === 'error' ? (
+              <LoadFailed what="records" onRetry={() => void list.refetch()} />
             ) : rows.length === 0 ? (
               <EmptyState
                 reason="no-results"
@@ -657,7 +652,7 @@ function ListPageContent({
               />
             ) : (
               <Text size="caption" tone="muted" aria-live="polite">
-                {list.isPending ? 'Loading records…' : list.isError ? 'Records couldn’t be loaded' : '0 records'}
+                {listArm === 'pending' ? 'Loading records…' : listArm === 'ready' ? '0 records' : 'Records couldn’t be loaded'}
               </Text>
             )}
           </>

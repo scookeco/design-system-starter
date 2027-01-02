@@ -520,6 +520,7 @@
         "examples-list-page--first-use",
         "examples-list-page--empty-results",
         "examples-list-page--load-error",
+        "examples-list-page--load-forbidden",
         "examples-list-page--invalid-payload",
         "examples-list-page--create-dialog-open",
         "examples-list-page--filters-open",
@@ -624,6 +625,7 @@
         "examples-record-page--as-viewer-more-actions",
         "examples-record-page--as-editor-more-actions",
         "examples-record-page--rename-forbidden",
+        "examples-record-page--load-forbidden",
         "examples-record-page--edited-elsewhere",
         "examples-record-page--deleted-elsewhere",
         "examples-record-page--jobs-follow-you"

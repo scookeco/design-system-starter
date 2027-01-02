@@ -35,6 +35,7 @@
  * arrives anyway (a role changed mid-session) says so in a toast that stays.
  */
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from 'react';
+import { LoadFailed, NoAccess } from './QueryState';
 import { ArchiveIcon, Avatar, Badge, Banner, Button, Card, CardBody, CardHeader, Center, Cluster, Dialog, DownloadIcon, EmptyState, Frame, Grid, Link, Menu, MoreIcon, NavTabs, PageHeader, PageLayout, PlusIcon, Skeleton, Stack, Tag, Text, TextField, useFormat, useToast } from '../index';
 import { ExampleShell } from './ExampleShell';
 import { DeletedElsewhere } from './Freshness';
@@ -339,20 +340,19 @@ function RecordPageContent({ recordId, initialAction, initialMenuOpen = false, i
 
   if (deletedElsewhere) return <DeletedElsewhere />;
 
+  // The read's arms, in order: a 403 is "no access", never the generic failure (see QueryState). Written
+  // out here, not through queryArm, so TypeScript narrows the query for the ready view below.
+  if (query.isError && isForbidden(query.error)) {
+    return (
+      <Center max="lg" gutters="lg">
+        <NoAccess what="this record" headingLevel={1} />
+      </Center>
+    );
+  }
   if (query.isError) {
     return (
       <Center max="lg" gutters="lg">
-        <EmptyState
-          reason="error"
-          headingLevel={1}
-          title="Couldn’t load this record"
-          description="The server didn’t answer as expected. Nothing was lost."
-          action={
-            <Button variant="secondary" onClick={() => void query.refetch()}>
-              Retry
-            </Button>
-          }
-        />
+        <LoadFailed what="this record" headingLevel={1} onRetry={() => void query.refetch()} />
       </Center>
     );
   }
