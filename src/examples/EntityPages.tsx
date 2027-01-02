@@ -25,7 +25,9 @@ import type { EntityConfig, EntityDraft } from '../app/registries/entities';
 import { FieldDisplay, FieldInput, isNumericField } from '../app/registries/fields';
 import { usePermission } from '../app/session';
 import { useTenant } from '../app/tenant';
-import { useNavigate } from '../app/url/useUrlState';
+import { useNavigate, useNavigationGuard } from '../app/url/useUrlState';
+import { useBeforeUnload } from '../app/model/drafts';
+import { UnsavedChangesDialog } from './Drafts';
 import { WORKSPACES } from '../app/workspaces';
 import { ExampleShell } from './ExampleShell';
 import { gated, PermissionNote } from './Permission';
@@ -305,7 +307,18 @@ function EntityForm<E extends Entity>({ config, existing, title, trail, initialD
   const saver = form?.useSave(existing, digits);
   const formId = `${config.path.slice(1)}-form`;
   const empty = Object.fromEntries((form?.fields ?? []).map((f) => [f.id, ''])) as EntityDraft;
-  const [draft, setDraft] = useState<EntityDraft>({ ...empty, ...(existing && form ? form.toDraft(existing, digits) : {}), ...initialDraft });
+  // The values the form opened with: what "dirty" is measured against, and what Discard goes back to.
+  const [start] = useState<EntityDraft>(() => ({ ...empty, ...(existing && form ? form.toDraft(existing, digits) : {}), ...initialDraft }));
+  const [draft, setDraft] = useState<EntityDraft>(start);
+  // Leaving with unsaved changes asks first (the same guard the record forms use); a saved form isn't dirty.
+  const [savedPath, setSavedPath] = useState<string | undefined>(undefined);
+  const dirty = savedPath === undefined && JSON.stringify(draft) !== JSON.stringify(start);
+  const guard = useNavigationGuard(dirty);
+  useBeforeUnload(dirty);
+  // After a save the guard must stand down before the form leaves: navigate from an effect that runs once it has.
+  useEffect(() => {
+    if (savedPath !== undefined) navigate(savedPath);
+  }, [savedPath, navigate]);
   const [touched, setTouched] = useState<Readonly<Record<string, boolean>>>({});
   const [failedSubmits, setFailedSubmits] = useState(initialSubmitted ? 1 : 0);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -336,7 +349,7 @@ function EntityForm<E extends Entity>({ config, existing, title, trail, initialD
     // One key per draft: a retry of the same draft sends the same key, so the server makes one entity.
     const fingerprint = JSON.stringify(draft);
     if (idempotency.current?.draft !== fingerprint) idempotency.current = { draft: fingerprint, key: crypto.randomUUID() };
-    saver.save(draft, { idempotencyKey: idempotency.current.key, onSuccess: (saved) => navigate(`${config.path}/${saved.id}`) });
+    saver.save(draft, { idempotencyKey: idempotency.current.key, onSuccess: (saved) => setSavedPath(`${config.path}/${saved.id}`) });
   };
 
   const focusField = (field: string) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -358,6 +371,7 @@ function EntityForm<E extends Entity>({ config, existing, title, trail, initialD
 
   return (
     <ExampleShell current={config.path} trail={trail} footer={actions}>
+      <UnsavedChangesDialog guard={guard} onDiscard={() => setDraft(start)} />
       <Center max="sm" gutters="lg">
         <Stack gap="lg">
           <PageHeader title={title} />
