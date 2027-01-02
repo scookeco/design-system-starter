@@ -985,31 +985,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 Variants: selection (multiple | single); size (sm | md | lg).
 States: hideLabel, disabled, required, defaultOpen.
 
-#### MultiSelect
-
-component, part of Combobox.
-
-Props:
-- `defaultValue?: readonly string[]`
-- `label: string`: Visible label and accessible name. Required.
-- `disabled?: boolean`
-- `name?: string`: Form field name: the chosen value is submitted (one value per chosen option when `selection="multiple"`).
-- `value?: readonly string[]`: The chosen values, in the order they were chosen.
-- `size?: 'sm' | 'md' | 'lg'`
-- `placeholder?: string`
-- `required?: boolean`
-- `description?: string`
-- `defaultOpen?: boolean`: Render the list open (gallery and tests).
-- `error?: string`
-- `onValueChange?: (value: string[]) => void`
-- `removeLabel?: (label: string) => string`: Accessible name of each chip's remove button: `(label) => 'Remove Legal'`.
-- `hideLabel?: boolean`
-- `options: readonly ComboboxOption[]`
-- `emptyMessage?: string`: Shown in the list when nothing matches what was typed.
-- `showOptionsLabel?: string`: Accessible name of the button that opens the list.
-
-Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
-
 **When to use**
 
 - Choosing one value from a list too long to scan (people, accounts, countries): type to narrow it.
@@ -1051,7 +1026,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 - Inside a Dialog the list portals into the dialog and Esc closes only the list.
 - Typing matches with a locale-aware “contains”, so accents and case don’t get in the way.
 - With `selection="multiple"` the options announce whether they’re selected and the list stays open while you choose. Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input.
-- `MultiSelect` is the same as `<Combobox selection="multiple" />`, kept for one release.
 
 Stories: `components-combobox--empty`, `components-combobox--with-value`, `components-combobox--with-description`, `components-combobox--with-error`, `components-combobox--disabled`, `components-combobox--small`, `components-combobox--large`, `components-combobox--open`, `components-combobox--in-dialog`, `components-combobox--multiple-empty`, `components-combobox--multiple-with-values`, `components-combobox--multiple-wrapping`, `components-combobox--multiple-with-error`, `components-combobox--multiple-disabled`, `components-combobox--multiple-open`, `components-combobox--type-and-choose`, `components-combobox--multiple-choose-and-remove`.
 Composes: Field, Icon, Picker, Tag.
@@ -1320,32 +1294,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 Variants: mode (range | single); size (sm | md | lg).
 States: hideLabel, disabled, required, defaultOpen.
 
-#### DateRangePicker
-
-component, part of DatePicker.
-
-Props:
-- `defaultValue?: DateRange | null`
-- `label: string`: Visible label and accessible name. Required.
-- `disabled?: boolean`
-- `value?: DateRange | null`
-- `size?: 'sm' | 'md' | 'lg'`
-- `max?: IsoDate`: Latest date that can be chosen (ISO).
-- `min?: IsoDate`: Earliest date that can be chosen (ISO).
-- `required?: boolean`
-- `description?: string`
-- `defaultOpen?: boolean`: Render the calendar open (gallery and tests).
-- `error?: string`
-- `onValueChange?: (value: DateRange | null) => void`
-- `hideLabel?: boolean`
-- `startName?: string`: Form field names for the two ends.
-- `endName?: string`
-- `calendarLabel?: string`: Accessible name of the button that opens the calendar.
-- `previousMonthLabel?: string`: Previous and next month buttons.
-- `nextMonthLabel?: string`
-
-Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
-
 **When to use**
 
 - A calendar date: a renewal, a due date, a birthday. Typed in the reader’s own order, or picked.
@@ -1376,7 +1324,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 - The locale comes from LocaleProvider, the same one `useFormat()` uses, so typed and displayed dates agree; the calendar opens on today in the provider’s time zone.
 - Inside a Dialog the calendar portals into it and Esc closes only the calendar.
 - A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight.
-- `DateRangePicker` is the same as `<DatePicker mode="range">`, kept for one release.
 
 Stories: `components-datepicker--empty`, `components-datepicker--with-value`, `components-datepicker--with-description`, `components-datepicker--with-error`, `components-datepicker--disabled`, `components-datepicker--small`, `components-datepicker--range-empty`, `components-datepicker--range-with-value`, `components-datepicker--range-with-error`, `components-datepicker--range-disabled`, `components-datepicker--range-open`, `components-datepicker--open`, `components-datepicker--german`, `components-datepicker--in-dialog`.
 Composes: Field, Icon, Picker.
@@ -1406,26 +1353,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 
 Variants: side (start | end); size (sm | md | lg).
 States: open, defaultOpen.
-
-#### Drawer
-
-component, part of Dialog.
-
-Props:
-- `title: string`: Accessible name and visible title (unless `hideTitle`). Required.
-- `children?: ReactNode`
-- `footer?: ReactNode`: Actions row, pinned to the bottom. Put the primary action last.
-- `size?: 'sm' | 'md'`: Width: `sm` for navigation, `md` (default) for details and filters.
-- `hideTitle?: boolean`: Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead).
-- `description?: string`: Short supporting text, announced with the title.
-- `trigger?: ReactElement`: Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls.
-- `open?: boolean`
-- `defaultOpen?: boolean`
-- `onOpenChange?: (open: boolean) => void`
-- `closeLabel?: string`: Label of the close button (icon-only, so it needs a name).
-- `side?: 'start' | 'end'` = `'end'`
-
-Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` escape hatches (need a reasoned lint disable).
 
 **When to use**
 
@@ -1485,7 +1412,6 @@ Closed styling API: no `className`/`style`; `UNSAFE_className`/`UNSAFE_style` es
 - Focus moves into the dialog, is trapped there, and returns to the trigger on close. Escape closes it.
 - The close button is icon-only, so it has a name (`closeLabel`, default “Close”).
 - A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically.
-- `Drawer` is the same as `<Dialog side="end">`, kept for one release.
 
 Stories: `components-dialog--closed`, `components-dialog--open`, `components-dialog--small`, `components-dialog--large`, `components-dialog--without-description`, `components-dialog--side-closed`, `components-dialog--side-end-open`, `components-dialog--side-start-open`, `components-dialog--side-without-footer`, `components-dialog--open-and-close`, `components-dialog--side-sheet-keeps-focus`.
 Composes: Icon.
@@ -2630,7 +2556,7 @@ States: open, defaultOpen.
 
 - A list of actions → `Menu`
 - A hint on hover or focus → `Tooltip`
-- Many filters, or a form with a submit → `Drawer` or `Dialog`
+- Many filters, or a form with a submit → `Dialog` (or a side `Dialog`)
 
 **Do:** A Filters button that opens a named popover of status checkboxes.
 
@@ -5129,13 +5055,13 @@ States: open, defaultOpen, defaultDrawerOpen.
 
 - An assistant that works beside the page it’s about (a record’s copilot): pass it as AppShell’s `assistant`, with a `ChatThread` over a `Composer` as its content.
 - People resize it (drag the edge, arrow keys on the edge, or Widen / Narrow) and close it to a launcher; the width is remembered under `storageKey`.
-- Below `size.breakpoint.md` it becomes a launcher in the header that opens the same content in a `Drawer`. Keep the conversation’s state in the page, not in the panel: the content moves between the two.
+- Below `size.breakpoint.md` it becomes a launcher in the header that opens the same content in a side `Dialog`. Keep the conversation’s state in the page, not in the panel: the content moves between the two.
 
 **When not to use**
 
 - A conversation that is the page → a full chat page (the Assistant chat example) inside `AppShell`
 - One AI suggestion inside a form → `Suggestion` beside the field
-- Details or filters for the page → `Drawer` or `PageLayout`’s aside
+- Details or filters for the page → a side `Dialog` or `PageLayout`’s aside
 
 **Do:** A thread over a composer, filling the panel; the page stays usable beside it.
 
@@ -5149,14 +5075,14 @@ States: open, defaultOpen, defaultDrawerOpen.
 **Don't:** A modal drawer for the assistant on a wide screen: it covers the page the answers are about.
 
 ```tsx
-<Drawer title="Assistant (don’t example)" trigger={<Button variant="secondary">Ask AI</Button>} />
+<Dialog side="end" title="Assistant (don’t example)" trigger={<Button variant="secondary">Ask AI</Button>} />
 ```
 
 **Accessibility**
 
 - The panel is a complementary landmark named by its heading. Opening it moves focus into it; closing it returns focus to the launcher.
 - The resize edge is a focusable separator with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` (CSS pixels); arrow keys resize it (Shift for bigger steps), Home and End jump to the limits. Widen / Narrow is the single-pointer alternative to dragging (WCAG 2.5.7).
-- Narrow, the Drawer brings its focus trap, Escape and focus return.
+- Narrow, the side Dialog brings its focus trap, Escape and focus return.
 
 Stories: `layouts-assistantpanel--open`, `layouts-assistantpanel--closed`, `layouts-assistantpanel--with-header-actions`, `layouts-assistantpanel--narrow`, `layouts-assistantpanel--narrow-open`.
 Composes: Button, Dialog, Icon, Spinner.
@@ -5553,7 +5479,6 @@ Semantic and component tokens as var() references, for inline custom properties 
 - `MenuItem` (`src/components/Menu/Menu.tsx`): `interface MenuItem { label: string; onSelect?: () => void; icon?: IconDefinition; tone?: 'default' | 'danger'; disabled?: boolean; shortcut?: string; }`
 - `MessageRole` (`src/components/Message/Message.tsx`): `type MessageRole = 'user' | 'assistant' | 'tool' | 'system'` Who a turn is from: the person, the assistant, a tool the assistant ran, or the system (a note in the thread).
 - `MeterStatus` (`src/components/Meter/Meter.tsx`): `type MeterStatus = 'ok' | 'warning' | 'danger'`
-- `MultiSelectOption` (`src/components/Combobox/Combobox.tsx`): `type MultiSelectOption = ComboboxOption`
 - `NavItem` (`src/components/Nav/Nav.tsx`): `interface NavItem { label: string; href: string; icon?: IconDefinition; }`
 - `NavSection` (`src/components/Nav/Nav.tsx`): `interface NavSection { label?: string; items: readonly NavItem[]; }`
 - `NavTab` (`src/components/NavTabs/NavTabs.tsx`): `interface NavTab { label: string; href: string; }`

@@ -8,7 +8,7 @@ export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup
 export { Switch, type SwitchProps } from './Switch/Switch';
 export { Checkbox, type CheckboxProps, type CheckedState } from './Checkbox/Checkbox';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge/Badge';
-export { Dialog, Drawer, type DialogProps, type DrawerProps } from './Dialog/Dialog';
+export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Toast, ToastProvider, useToast, type ToastAction, type ToastProps, type ToastProviderProps, type ToastTone } from './Toast/Toast';
 export {
   Table,
@@ -54,8 +54,8 @@ export { CodeBlock, type CodeBlockProps } from './CodeBlock/CodeBlock';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { Toggle, type ToggleProps } from './Toggle/Toggle';
 export { HoverCard, type HoverCardProps } from './HoverCard/HoverCard';
-export { Combobox, MultiSelect, type ComboboxProps, type ComboboxOption, type MultiSelectProps, type MultiSelectOption } from './Combobox/Combobox';
-export { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps, type DateRange, type IsoDate } from './DatePicker/DatePicker';
+export { Combobox, type ComboboxProps, type ComboboxOption } from './Combobox/Combobox';
+export { DatePicker, type DatePickerProps, type DateRange, type IsoDate } from './DatePicker/DatePicker';
 export { NumberField, type NumberFieldProps } from './NumberField/NumberField';
 export { Toolbar, ToolbarButton, ToolbarSeparator, type ToolbarProps, type ToolbarButtonProps } from './Toolbar/Toolbar';
 export { ResultList, ResultListItem, type ResultListProps, type ResultListItemProps } from './ResultList/ResultList';

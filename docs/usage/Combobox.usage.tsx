@@ -1,4 +1,4 @@
-import { Combobox, MultiSelect, Select, Stack } from '../../src/index';
+import { Combobox, Select, Stack } from '../../src/index';
 import type { UsageDoc } from './types';
 
 const PEOPLE = [
@@ -15,7 +15,7 @@ const EVENTS = [
 ];
 
 export const usage: UsageDoc = {
-  covers: [Combobox, MultiSelect],
+  covers: [Combobox],
   whenToUse: [
     'Choosing one value from a list too long to scan (people, accounts, countries): type to narrow it.',
     'A filter that picks one actor or one owner.',
@@ -54,6 +54,5 @@ export const usage: UsageDoc = {
     'Inside a Dialog the list portals into the dialog and Esc closes only the list.',
     'Typing matches with a locale-aware “contains”, so accents and case don’t get in the way.',
     'With `selection="multiple"` the options announce whether they’re selected and the list stays open while you choose. Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input.',
-    '`MultiSelect` is the same as `<Combobox selection="multiple" />`, kept for one release.',
   ],
 };

@@ -10,7 +10,7 @@ export const usage: UsageDoc = {
   whenNotToUse: [
     { situation: 'A list of actions', instead: '`Menu`' },
     { situation: 'A hint on hover or focus', instead: '`Tooltip`' },
-    { situation: 'Many filters, or a form with a submit', instead: '`Drawer` or `Dialog`' },
+    { situation: 'Many filters, or a form with a submit', instead: '`Dialog` (or a side `Dialog`)' },
   ],
   do: {
     caption: 'A Filters button that opens a named popover of status checkboxes.',
