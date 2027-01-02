@@ -18,6 +18,7 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { Badge, Banner, Button, Card, CardBody, CardHeader, Center, Cluster, currencyDigits, EmptyState, Link, PageHeader, PageLayout, PlusIcon, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text, useFormat } from '../index';
 import { isConflict } from '../app/model/mutations';
+import { LoadFailed, NoAccess, queryArm } from './QueryState';
 import { toRows } from '../app/model/projections';
 import { useAccounts, usePeople, useRecordCounts, useRecordList } from '../app/model/queries';
 import type { EntityConfig, EntityDraft } from '../app/registries/entities';
@@ -41,6 +42,7 @@ export function EntityListPage<E extends Entity>({ config }: { config: EntityCon
   const list = config.useList();
   const create = usePermission(config.capabilities.create ?? config.capabilities.read);
   const items = list.data ?? [];
+  const listArm = queryArm(list);
 
   return (
     <ExampleShell current={config.path}>
@@ -59,22 +61,15 @@ export function EntityListPage<E extends Entity>({ config }: { config: EntityCon
           />
           {config.form && config.capabilities.create ? <PermissionNote permission={create} /> : null}
 
-          {list.isPending ? (
+          {listArm === 'pending' ? (
             <Stack aria-busy="true">
               <Skeleton lines={5} />
               <Text size="caption" tone="muted" aria-live="polite">{`Loading ${config.label.many.toLowerCase()}…`}</Text>
             </Stack>
-          ) : list.isError ? (
-            <EmptyState
-              reason="error"
-              title={`Couldn’t load ${config.label.many.toLowerCase()}`}
-              description="The server didn’t answer as expected. Nothing was lost."
-              action={
-                <Button variant="secondary" onClick={() => void list.refetch()}>
-                  Retry
-                </Button>
-              }
-            />
+          ) : listArm === 'forbidden' ? (
+            <NoAccess what={config.label.many.toLowerCase()} />
+          ) : listArm === 'error' ? (
+            <LoadFailed what={config.label.many.toLowerCase()} onRetry={() => void list.refetch()} />
           ) : (
             <Stack gap="sm">
               <Text size="caption" tone="muted" numeric>
@@ -120,6 +115,7 @@ export function EntityRecordPage<E extends Entity>({ config, id }: { config: Ent
   const format = useFormat();
   const navigate = useNavigate();
   const query = config.useOne(id);
+  const recordArm = queryArm(query);
   const entity = query.data;
   const edit = usePermission(config.capabilities.edit ?? config.capabilities.read);
   const canEditAtAll = Boolean(config.form && config.capabilities.edit);
@@ -133,12 +129,16 @@ export function EntityRecordPage<E extends Entity>({ config, id }: { config: Ent
             <Text size="caption" tone="muted" aria-live="polite">{`Loading ${config.label.one.toLowerCase()}…`}</Text>
             <Skeleton shape="block" />
           </Stack>
-        ) : query.isError || !entity ? (
+        ) : recordArm === 'forbidden' ? (
+          <NoAccess what={`this ${config.label.one.toLowerCase()}`} headingLevel={1} />
+        ) : recordArm === 'error' ? (
+          <LoadFailed what={`this ${config.label.one.toLowerCase()}`} headingLevel={1} action={<Link href={config.path}>{`Back to ${config.label.many.toLowerCase()}`}</Link>} />
+        ) : !entity ? (
           <EmptyState
-            reason={query.isError ? 'error' : 'no-results'}
+            reason="no-results"
             headingLevel={1}
-            title={query.isError ? `Couldn’t load this ${config.label.one.toLowerCase()}` : `No such ${config.label.one.toLowerCase()}`}
-            description={query.isError ? 'The server didn’t answer as expected. Nothing was lost.' : 'It may have been deleted, or the link is out of date.'}
+            title={`No such ${config.label.one.toLowerCase()}`}
+            description="It may have been deleted, or the link is out of date."
             action={<Link href={config.path}>{`Back to ${config.label.many.toLowerCase()}`}</Link>}
           />
         ) : (

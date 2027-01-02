@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { mockApi, mockApiMeta, mswOverrides } from '../app/mocks/storybook';
 import { emptyWorkspace, fail, hold, malformed } from '../app/mocks/overrides';
 import { firstListedRecord } from '../app/mocks/live';
@@ -23,6 +24,16 @@ export const Loading: Story = { tags: ['busy'], parameters: mswOverrides(hold('g
 export const FirstUse: Story = { parameters: mswOverrides(...emptyWorkspace) };
 export const EmptyResults: Story = { parameters: mockApi({ url: '/records?q=no+such+record' }) };
 export const LoadError: Story = { parameters: mswOverrides(fail('get', '/records')) };
+/** A 403 on the read: "no access", not the generic failure, and no Retry (asking again gets the same answer). */
+export const LoadForbidden: Story = {
+  parameters: mswOverrides(fail('get', '/records', 403, 'forbidden', 'Your role cannot read records.')),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(canvas.getByText('You don’t have access to records')).toBeVisible());
+    await expect(canvas.queryByRole('button', { name: 'Retry' })).toBeNull();
+    await expect(canvas.queryByText('Couldn’t load records')).toBeNull();
+  },
+};
 /** A 200 whose body breaks the contract lands in the error state, never in the cache. */
 export const InvalidPayload: Story = { parameters: mswOverrides(malformed('/records')) };
 export const CreateDialogOpen: Story = { tags: ['modal-open'], args: { initialDialogOpen: true } };

@@ -78,6 +78,9 @@ export const RenameForbidden: Story = {
 };
 
 
+/** A 403 on the read: "no access", not the generic failure, and no Retry. */
+export const LoadForbidden: Story = { parameters: mswOverrides(fail('get', '/records/:id', 403, 'forbidden', 'Your role cannot read this record.')) };
+
 /** Another person renamed this record while it was open: the page shows their version in place. */
 export const EditedElsewhere: Story = { parameters: mockApi({ anotherUser: [{ kind: 'edit', id: 'r-1001', changes: { name: 'Annual hosting agreement (renegotiated)' } }] }) };
 /** Another person deleted this record while it was open: the page says so instead of offering actions on it. */
