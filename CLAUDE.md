@@ -18,6 +18,7 @@ npm run test:wcag22    # only the WCAG 2.2 story checks: target size, focus not 
 npm run test:visual:changed   # the same checks for only the stories your changes reach (since origin/main, uncommitted included), natively; on macOS screenshots compare with the merge base rendered on this machine; -- --dry-run for the plan
 npm run test:visual:canonical -- --update   # test:visual:changed in the CI image (Docker, linux/arm64: native on Apple silicon): checks and rewrites the committed Linux baselines your change moves
 npm run test:storybook # interaction tests: stories with a play function, run in a real browser (Vitest browser mode)
+npm run new:component -- Name   # scaffold a component: files, story, usage doc (with TODOs the tests reject until filled in) and its export
 npm run regen          # tokens + manifest: every generated file (after a merge conflict in one, take either side, then this)
 ```
 

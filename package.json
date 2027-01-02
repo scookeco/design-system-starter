@@ -34,7 +34,8 @@
     "test:visual:changed": "node scripts/test-visual-changed.ts",
     "test:visual:docker": "node scripts/visual-docker.ts",
     "test:visual:canonical": "node scripts/visual-docker.ts",
-    "test:storybook": "vitest run --project storybook"
+    "test:storybook": "vitest run --project storybook",
+    "new:component": "node scripts/new-component.ts"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",

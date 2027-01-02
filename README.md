@@ -147,6 +147,7 @@ No provider is chosen here. This is where one plugs in:
 | `npm run typecheck` | `tsc --noEmit`, strict. |
 | `npm run lint` | ESLint (`lint:js`) and Stylelint (`lint:css`), zero warnings allowed. |
 | `npm test` | Vitest: token, contrast, CSS-structure and component tests. |
+| `npm run new:component -- <Name>` | Scaffolds a component that follows every rule: component, stylesheet, story, usage doc and export. The usage doc has TODOs that `npm test` rejects until they are filled in. Walk the decision ladder first. |
 | `npm run test:storybook` | Interaction tests: every story with a `play` function, run in Chromium through the Storybook Vitest addon (Vitest browser mode). |
 | `npm run test:rules` | Lints every file in `fixtures/violations/` and asserts that the expected rule fires. |
 | `npm run dead-modules` | Fails on any module under `src/` or `docs/` that no entry point reaches (the app, `src/index.ts`, a story, a test, a script or config), naming each. Exceptions go in `KEEP` in `scripts/dead-modules.ts`, with a reason. |

@@ -43,6 +43,10 @@
       "description": "Vitest: token, contrast, CSS-structure and component tests."
     },
     {
+      "command": "npm run new:component -- <Name>",
+      "description": "Scaffolds a component that follows every rule: component, stylesheet, story, usage doc and export. The usage doc has TODOs that `npm test` rejects until they are filled in. Walk the decision ladder first."
+    },
+    {
       "command": "npm run test:storybook",
       "description": "Interaction tests: every story with a `play` function, run in Chromium through the Storybook Vitest addon (Vitest browser mode)."
     },
