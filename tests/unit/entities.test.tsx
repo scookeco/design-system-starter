@@ -86,6 +86,18 @@ describe('schema-driven pages', { timeout: PAGE_FLOW_TIMEOUT }, () => {
     await waitFor(() => expect(history.location().pathname).toMatch(/^\/accounts\/acme-a\d+$/));
   });
 
+  it('asks before leaving an edited account form, and Keep editing stays', async () => {
+    // The whole app, so Cancel is the app's link: a plain click in-app goes through the unsaved-changes guard.
+    const { history } = renderWithApp(<ExampleApp />, { url: '/accounts/new' });
+    fireEvent.change(await screen.findByLabelText('Name', { exact: false }), { target: { value: 'Relecloud' } });
+    fireEvent.click(screen.getByRole('link', { name: 'Cancel' }));
+    expect(await screen.findByRole('dialog', { name: 'Leave with unsaved changes?' })).toBeTruthy();
+    expect(history.location().pathname).toBe('/accounts/new');
+    fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Leave with unsaved changes?' })).toBeNull());
+    expect(history.location().pathname).toBe('/accounts/new');
+  });
+
   it('edits from the same form, starting from the server’s values; the new name shows in every record row', async () => {
     const { history } = renderWithApp(<ExampleApp />, { url: `/accounts/${account?.id ?? ''}/edit` });
     // The form renders only once the account has loaded (through the lazy route), so its first value is the server's.
