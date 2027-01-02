@@ -95,6 +95,9 @@ export const TypeAndChoose: Story = {
  * removing a chip puts focus back in the input.
  */
 export const MultipleChooseAndRemove: Story = {
+  // Ends with focus in the input, which opens the list: React Aria then hides the chips from assistive
+  // technology, so axe's aria-hidden-focus is relaxed here, as for MultipleOpen (modal-open).
+  tags: ['modal-open', '!autodocs'],
   args: { selection: 'multiple', label: 'Events', options: EVENTS, placeholder: 'Any event' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
