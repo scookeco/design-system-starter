@@ -18666,7 +18666,7 @@
       "chain": [
         "button.primary.bg",
         "color.action.primary",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": "#818cf8"
@@ -18681,7 +18681,7 @@
       "chain": [
         "button.primary.bg-hover",
         "color.action.primary-hover",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": "#a5b4fc"
@@ -18798,7 +18798,7 @@
       "value": "#4f46e5",
       "chain": [
         "color.action.primary",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": "#818cf8"
@@ -18812,7 +18812,7 @@
       "value": "#4338ca",
       "chain": [
         "color.action.primary-hover",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": "#a5b4fc"
@@ -18952,7 +18952,7 @@
       "value": "#eef2ff",
       "chain": [
         "color.bg.selected",
-        "color.indigo.50"
+        "color.brand.50"
       ],
       "modes": {
         "dark": "#1e1b4b"
@@ -19610,7 +19610,7 @@
       "value": "#4338ca",
       "chain": [
         "color.fg.link",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": "#a5b4fc"
@@ -19666,7 +19666,7 @@
       "value": "#4f46e5",
       "chain": [
         "color.focus",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": "#a5b4fc"

@@ -76,12 +76,13 @@ function Theming() {
       <DocSection title="Changing the brand, step by step" intro="For a rebrand of the one product: the house colours change for everyone.">
         <Stack as="ol" gap="xs">
           <li>
-            Add the new ramp to <code>tokens/primitive/color.json</code>, all eleven steps (50 to 950), so light and dark each have room to pick
-            a passing shade.
+            Create <code>tokens/brand/color.json</code> with the brand ramp, all eleven steps (50 to 950), so light and dark each have room to
+            pick a passing shade: <code>{'{ "color": { "$type": "color", "brand": { "50": { "$value": "#…" }, … } } }'}</code>. It is merged over
+            the house brand in <code>tokens/primitive/color.json</code> before the build, so you only write the steps you change.
           </li>
           <li>
-            In <code>tokens/semantic/color.json</code>, point each brand-carrying token above at the new ramp: the light <code>$value</code> and
-            the dark value under <code>$extensions.starter.modes.dark</code>.
+            Nothing in <code>tokens/semantic/</code> changes: every brand-carrying token above already reads the <code>brand</code> ramp,
+            in its light <code>$value</code> and in the dark value under <code>$extensions.starter.modes.dark</code>.
           </li>
           <li>
             Run <code>npm run tokens</code>. It regenerates tokens.css, tokens.ts and the token usage map.

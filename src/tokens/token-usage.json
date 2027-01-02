@@ -23676,7 +23676,7 @@
       "chain": [
         "button.primary.bg",
         "color.action.primary",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": {
@@ -23684,7 +23684,7 @@
           "chain": [
             "button.primary.bg",
             "color.action.primary",
-            "color.indigo.400"
+            "color.brand.400"
           ]
         }
       }
@@ -23698,7 +23698,7 @@
       "chain": [
         "button.primary.bg-hover",
         "color.action.primary-hover",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": {
@@ -23706,7 +23706,7 @@
           "chain": [
             "button.primary.bg-hover",
             "color.action.primary-hover",
-            "color.indigo.300"
+            "color.brand.300"
           ]
         }
       }
@@ -23829,14 +23829,14 @@
       "value": "#4f46e5",
       "chain": [
         "color.action.primary",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": {
           "value": "#818cf8",
           "chain": [
             "color.action.primary",
-            "color.indigo.400"
+            "color.brand.400"
           ]
         }
       }
@@ -23849,14 +23849,14 @@
       "value": "#4338ca",
       "chain": [
         "color.action.primary-hover",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": {
           "value": "#a5b4fc",
           "chain": [
             "color.action.primary-hover",
-            "color.indigo.300"
+            "color.brand.300"
           ]
         }
       }
@@ -24049,14 +24049,14 @@
       "value": "#eef2ff",
       "chain": [
         "color.bg.selected",
-        "color.indigo.50"
+        "color.brand.50"
       ],
       "modes": {
         "dark": {
           "value": "#1e1b4b",
           "chain": [
             "color.bg.selected",
-            "color.indigo.950"
+            "color.brand.950"
           ]
         }
       }
@@ -24569,14 +24569,14 @@
       "value": "#4338ca",
       "chain": [
         "color.fg.link",
-        "color.indigo.700"
+        "color.brand.700"
       ],
       "modes": {
         "dark": {
           "value": "#a5b4fc",
           "chain": [
             "color.fg.link",
-            "color.indigo.300"
+            "color.brand.300"
           ]
         }
       }
@@ -24629,14 +24629,14 @@
       "value": "#4f46e5",
       "chain": [
         "color.focus",
-        "color.indigo.600"
+        "color.brand.600"
       ],
       "modes": {
         "dark": {
           "value": "#a5b4fc",
           "chain": [
             "color.focus",
-            "color.indigo.300"
+            "color.brand.300"
           ]
         }
       }
