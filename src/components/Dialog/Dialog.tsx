@@ -42,8 +42,6 @@ interface SideDialogProps extends DialogBaseProps {
 /** `side` chooses the shape: omitted, a centred dialog; `start` or `end`, a side sheet. */
 export type DialogProps = CenteredDialogProps | SideDialogProps;
 
-/** @deprecated Use `DialogProps` with `side`. */
-export type DrawerProps = Omit<SideDialogProps, 'side'> & { side?: 'start' | 'end' };
 
 function CenteredDialog({
   title,
@@ -132,9 +130,4 @@ function SideDialog({
  */
 export function Dialog(props: DialogProps) {
   return props.side ? <SideDialog {...props} /> : <CenteredDialog {...props} />;
-}
-
-/** @deprecated Use `<Dialog side="end" />` (or `side="start"`). Kept for one release. */
-export function Drawer({ side = 'end', ...props }: DrawerProps) {
-  return <Dialog {...props} side={side} />;
 }

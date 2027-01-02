@@ -302,7 +302,7 @@ Semantic colour tokens hold both values as `light-dark(light, dark)`. `:root` se
 | Data display | `Table`, `Badge`, `Tag`, `Avatar`, `Card`, `Stat`, `Meter`, `Timeline`, `CodeBlock`, `Divider`, `Heading`, `Text`, `Highlight` (a marked passage in one of three tones) |
 | Feedback and page states | `Banner`, `Toast`, `EmptyState`, `Spinner`, `Skeleton`, `Progress`, `Tooltip` |
 | AI patterns | `ChatThread`, `Message`, `Composer`, `StreamingText` (safe Markdown, sentence-level announcements), `Citation` and `SourcesList`, `AiMarker`, `Suggestion` (ghost text), `ReviewChanges` (diffs, accept or reject, apply, undo), `Feedback`, `Disclosure`, `Accordion`, `Kbd`; the Guides → AI patterns page says which surface to use and the rules they share |
-| Overlays | `Dialog`, `Drawer`, `Popover`, `Menu`, `Tooltip`, `HoverCard` |
+| Overlays | `Dialog` (centred, or a side sheet with `side`), `Popover`, `Menu`, `Tooltip`, `HoverCard` |
 | Layout primitives | `Stack`, `Cluster`, `Grid`, `Center`, `Sidebar`, `Switcher`, `Cover`, `Frame`, `Box`, `Reel`, `Imposter`, `VisuallyHidden` |
 | Formatting | `LocaleProvider` (locale and time zone), `useFormat()` (date, time, relative time, number, percent, compact, money from integer minor units, list, file size), `createFormatter`, `currencyDigits` |
 

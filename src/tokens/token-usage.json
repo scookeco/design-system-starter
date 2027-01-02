@@ -5354,8 +5354,7 @@
       "kind": "component",
       "dir": "src/components/Combobox",
       "exports": [
-        "Combobox",
-        "MultiSelect"
+        "Combobox"
       ],
       "stylesheets": [
         "src/components/Combobox/Combobox.css",
@@ -7615,8 +7614,7 @@
       "kind": "component",
       "dir": "src/components/DatePicker",
       "exports": [
-        "DatePicker",
-        "DateRangePicker"
+        "DatePicker"
       ],
       "stylesheets": [
         "src/components/DatePicker/DatePicker.css"
@@ -8140,8 +8138,7 @@
       "kind": "component",
       "dir": "src/components/Dialog",
       "exports": [
-        "Dialog",
-        "Drawer"
+        "Dialog"
       ],
       "stylesheets": [
         "src/components/Dialog/Dialog.css",

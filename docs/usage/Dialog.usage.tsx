@@ -1,8 +1,8 @@
-import { Button, Cluster, Dialog, Drawer, PlusIcon, TextField } from '../../src/index';
+import { Button, Cluster, Dialog, PlusIcon, TextField } from '../../src/index';
 import type { UsageDoc } from './types';
 
 export const usage: UsageDoc = {
-  covers: [Dialog, Drawer],
+  covers: [Dialog],
   whenToUse: [
     'Confirming a destructive or irreversible action (`size="sm"`, danger button that repeats the verb).',
     'A quick create or edit of a light record: two or three fields.',
@@ -58,6 +58,5 @@ export const usage: UsageDoc = {
     'Focus moves into the dialog, is trapped there, and returns to the trigger on close. Escape closes it.',
     'The close button is icon-only, so it has a name (`closeLabel`, default “Close”).',
     'A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically.',
-    '`Drawer` is the same as `<Dialog side="end">`, kept for one release.',
   ],
 };

@@ -86,8 +86,6 @@ interface RangeDatePickerProps extends DateFieldBase {
 /** `mode` chooses the value: an ISO date (default), or `{ start, end }` with `mode="range"`. */
 export type DatePickerProps = SingleDatePickerProps | RangeDatePickerProps;
 
-/** @deprecated Use `DatePickerProps` with `mode="range"`. */
-export type DateRangePickerProps = Omit<RangeDatePickerProps, 'mode'>;
 
 /**
  * Where the calendar opens when there's no value: today in the time zone LocaleProvider set, not
@@ -284,9 +282,4 @@ function RangeDatePicker({
  */
 export function DatePicker(props: DatePickerProps) {
   return props.mode === 'range' ? <RangeDatePicker {...props} /> : <SingleDatePicker {...props} />;
-}
-
-/** @deprecated Use `<DatePicker mode="range" />`. Kept for one release. */
-export function DateRangePicker(props: DateRangePickerProps) {
-  return <RangeDatePicker {...props} mode="range" />;
 }

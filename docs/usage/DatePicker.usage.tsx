@@ -1,8 +1,8 @@
-import { DatePicker, DateRangePicker, TextField } from '../../src/index';
+import { DatePicker, TextField } from '../../src/index';
 import type { UsageDoc } from './types';
 
 export const usage: UsageDoc = {
-  covers: [DatePicker, DateRangePicker],
+  covers: [DatePicker],
   whenToUse: [
     'A calendar date: a renewal, a due date, a birthday. Typed in the reader’s own order, or picked.',
     'A range of days: a report period, an audit log’s date filter, a leave request. Use `mode="range"`: one field, one calendar, the two ends can’t be chosen out of order.',
@@ -26,6 +26,5 @@ export const usage: UsageDoc = {
     'The locale comes from LocaleProvider, the same one `useFormat()` uses, so typed and displayed dates agree; the calendar opens on today in the provider’s time zone.',
     'Inside a Dialog the calendar portals into it and Esc closes only the calendar.',
     'A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight.',
-    '`DateRangePicker` is the same as `<DatePicker mode="range">`, kept for one release.',
   ],
 };

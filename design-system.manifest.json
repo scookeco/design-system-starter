@@ -1498,7 +1498,7 @@
         "whenToUse": [
           "An assistant that works beside the page it’s about (a record’s copilot): pass it as AppShell’s `assistant`, with a `ChatThread` over a `Composer` as its content.",
           "People resize it (drag the edge, arrow keys on the edge, or Widen / Narrow) and close it to a launcher; the width is remembered under `storageKey`.",
-          "Below `size.breakpoint.md` it becomes a launcher in the header that opens the same content in a `Drawer`. Keep the conversation’s state in the page, not in the panel: the content moves between the two."
+          "Below `size.breakpoint.md` it becomes a launcher in the header that opens the same content in a side `Dialog`. Keep the conversation’s state in the page, not in the panel: the content moves between the two."
         ],
         "whenNotToUse": [
           {
@@ -1511,7 +1511,7 @@
           },
           {
             "situation": "Details or filters for the page",
-            "instead": "`Drawer` or `PageLayout`’s aside"
+            "instead": "a side `Dialog` or `PageLayout`’s aside"
           }
         ],
         "do": {
@@ -1520,12 +1520,12 @@
         },
         "dont": {
           "caption": "A modal drawer for the assistant on a wide screen: it covers the page the answers are about.",
-          "code": "<Drawer title=\"Assistant (don’t example)\" trigger={<Button variant=\"secondary\">Ask AI</Button>} />"
+          "code": "<Dialog side=\"end\" title=\"Assistant (don’t example)\" trigger={<Button variant=\"secondary\">Ask AI</Button>} />"
         },
         "accessibility": [
           "The panel is a complementary landmark named by its heading. Opening it moves focus into it; closing it returns focus to the launcher.",
           "The resize edge is a focusable separator with `aria-valuenow`, `aria-valuemin` and `aria-valuemax` (CSS pixels); arrow keys resize it (Shift for bigger steps), Home and End jump to the limits. Widen / Narrow is the single-pointer alternative to dragging (WCAG 2.5.7).",
-          "Narrow, the Drawer brings its focus trap, Escape and focus return."
+          "Narrow, the side Dialog brings its focus trap, Escape and focus return."
         ]
       },
       "unit": {
@@ -4691,8 +4691,7 @@
           "Label, description and error are wired by React Aria’s slots and laid out like every other field.",
           "Inside a Dialog the list portals into the dialog and Esc closes only the list.",
           "Typing matches with a locale-aware “contains”, so accents and case don’t get in the way.",
-          "With `selection=\"multiple\"` the options announce whether they’re selected and the list stays open while you choose. Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input.",
-          "`MultiSelect` is the same as `<Combobox selection=\"multiple\" />`, kept for one release."
+          "With `selection=\"multiple\"` the options announce whether they’re selected and the list stays open while you choose. Each chip’s remove button is named after its value (`removeLabel`); removing one returns focus to the input."
         ]
       },
       "unit": {
@@ -6099,8 +6098,7 @@
           "Each segment (day, month, year) is a spin button: type digits or use ↑ ↓; the calendar button opens a grid navigable with the arrow keys, Page Up/Down for months.",
           "The locale comes from LocaleProvider, the same one `useFormat()` uses, so typed and displayed dates agree; the calendar opens on today in the provider’s time zone.",
           "Inside a Dialog the calendar portals into it and Esc closes only the calendar.",
-          "A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight.",
-          "`DateRangePicker` is the same as `<DatePicker mode=\"range\">`, kept for one release."
+          "A range has two named ends (start and end) and one calendar that marks both ends and the days between. Values are calendar dates: to filter instants, convert the range to the start of the first day and the end of the last in the reader’s time zone (as the audit log does), never UTC midnight."
         ]
       },
       "unit": {
@@ -6232,177 +6230,6 @@
       "description": null,
       "partOf": "DatePicker",
       "definition": "interface DateRange { start: IsoDate; end: IsoDate; }"
-    },
-    {
-      "name": "DateRangePicker",
-      "kind": "component",
-      "source": "src/components/DatePicker/DatePicker.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "DatePicker",
-      "docs": "docs/usage/DatePicker.usage.tsx",
-      "props": [
-        {
-          "name": "defaultValue",
-          "type": "DateRange | null",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": true,
-          "default": null,
-          "description": "Visible label and accessible name. Required."
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "value",
-          "type": "DateRange | null",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
-          "required": false,
-          "default": null,
-          "description": null,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        {
-          "name": "max",
-          "type": "IsoDate",
-          "required": false,
-          "default": null,
-          "description": "Latest date that can be chosen (ISO)."
-        },
-        {
-          "name": "min",
-          "type": "IsoDate",
-          "required": false,
-          "default": null,
-          "description": "Earliest date that can be chosen (ISO)."
-        },
-        {
-          "name": "required",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": "Render the calendar open (gallery and tests)."
-        },
-        {
-          "name": "error",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "onValueChange",
-          "type": "(value: DateRange | null) => void",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "hideLabel",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "startName",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Form field names for the two ends."
-        },
-        {
-          "name": "endName",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "calendarLabel",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Accessible name of the button that opens the calendar."
-        },
-        {
-          "name": "previousMonthLabel",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Previous and next month buttons."
-        },
-        {
-          "name": "nextMonthLabel",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        }
-      ],
-      "inherits": [],
-      "closedApi": {
-        "className": false,
-        "style": false,
-        "UNSAFE_className": true,
-        "UNSAFE_style": true
-      },
-      "variants": {
-        "size": [
-          "sm",
-          "md",
-          "lg"
-        ]
-      },
-      "states": [
-        "disabled",
-        "required",
-        "defaultOpen",
-        "hideLabel"
-      ]
-    },
-    {
-      "name": "DateRangePickerProps",
-      "kind": "type-only",
-      "source": "src/components/DatePicker/DatePicker.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "DatePicker",
-      "propsOf": "DateRangePicker"
     },
     {
       "name": "DateStyle",
@@ -6590,8 +6417,7 @@
           "`title` is required and names the dialog; `description` is announced with it.",
           "Focus moves into the dialog, is trapped there, and returns to the trigger on close. Escape closes it.",
           "The close button is icon-only, so it has a name (`closeLabel`, default “Close”).",
-          "A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically.",
-          "`Drawer` is the same as `<Dialog side=\"end\">`, kept for one release."
+          "A side sheet is the same modal dialog: named by its required `title` (kept as the name when `hideTitle` hides it); Escape, the close button and a click on the scrim close it, and the page behind is inert. The trigger gets `aria-expanded` and `aria-controls` automatically."
         ]
       },
       "unit": {
@@ -6939,140 +6765,6 @@
       "description": null,
       "partOf": "Icon",
       "docs": "docs/usage/Icons.usage.tsx"
-    },
-    {
-      "name": "Drawer",
-      "kind": "component",
-      "source": "src/components/Dialog/Dialog.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "Dialog",
-      "docs": "docs/usage/Dialog.usage.tsx",
-      "props": [
-        {
-          "name": "title",
-          "type": "string",
-          "required": true,
-          "default": null,
-          "description": "Accessible name and visible title (unless `hideTitle`). Required."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode",
-          "required": false,
-          "default": null,
-          "description": "Actions row, pinned to the bottom. Put the primary action last."
-        },
-        {
-          "name": "size",
-          "type": "'sm' | 'md'",
-          "required": false,
-          "default": null,
-          "description": "Width: `sm` for navigation, `md` (default) for details and filters.",
-          "values": [
-            "sm",
-            "md"
-          ]
-        },
-        {
-          "name": "hideTitle",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": "Keep the title as the accessible name but don't show it (a navigation sheet that shows the brand instead)."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Short supporting text, announced with the title."
-        },
-        {
-          "name": "trigger",
-          "type": "ReactElement",
-          "required": false,
-          "default": null,
-          "description": "Element that opens the dialog, typically a system Button. It gets aria-expanded and aria-controls."
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(open: boolean) => void",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "closeLabel",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Label of the close button (icon-only, so it needs a name)."
-        },
-        {
-          "name": "side",
-          "type": "'start' | 'end'",
-          "required": false,
-          "default": "'end'",
-          "description": null,
-          "values": [
-            "start",
-            "end"
-          ]
-        }
-      ],
-      "inherits": [],
-      "closedApi": {
-        "className": false,
-        "style": false,
-        "UNSAFE_className": true,
-        "UNSAFE_style": true
-      },
-      "variants": {
-        "size": [
-          "sm",
-          "md"
-        ],
-        "side": [
-          "start",
-          "end"
-        ]
-      },
-      "states": [
-        "hideTitle",
-        "open",
-        "defaultOpen"
-      ]
-    },
-    {
-      "name": "DrawerProps",
-      "kind": "type-only",
-      "source": "src/components/Dialog/Dialog.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "Dialog",
-      "propsOf": "Drawer"
     },
     {
       "name": "EditIcon",
@@ -10338,179 +10030,6 @@
       "docs": "docs/usage/Icons.usage.tsx"
     },
     {
-      "name": "MultiSelect",
-      "kind": "component",
-      "source": "src/components/Combobox/Combobox.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "Combobox",
-      "docs": "docs/usage/Combobox.usage.tsx",
-      "props": [
-        {
-          "name": "defaultValue",
-          "type": "readonly string[]",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": true,
-          "default": null,
-          "description": "Visible label and accessible name. Required."
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Form field name: the chosen value is submitted (one value per chosen option when `selection=\"multiple\"`)."
-        },
-        {
-          "name": "value",
-          "type": "readonly string[]",
-          "required": false,
-          "default": null,
-          "description": "The chosen values, in the order they were chosen."
-        },
-        {
-          "name": "size",
-          "type": "'sm' | 'md' | 'lg'",
-          "required": false,
-          "default": null,
-          "description": null,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "required",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": "Render the list open (gallery and tests)."
-        },
-        {
-          "name": "error",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "onValueChange",
-          "type": "(value: string[]) => void",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "removeLabel",
-          "type": "(label: string) => string",
-          "required": false,
-          "default": null,
-          "description": "Accessible name of each chip's remove button: `(label) => 'Remove Legal'`."
-        },
-        {
-          "name": "hideLabel",
-          "type": "boolean",
-          "required": false,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "options",
-          "type": "readonly ComboboxOption[]",
-          "required": true,
-          "default": null,
-          "description": null
-        },
-        {
-          "name": "emptyMessage",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Shown in the list when nothing matches what was typed."
-        },
-        {
-          "name": "showOptionsLabel",
-          "type": "string",
-          "required": false,
-          "default": null,
-          "description": "Accessible name of the button that opens the list."
-        }
-      ],
-      "inherits": [],
-      "closedApi": {
-        "className": false,
-        "style": false,
-        "UNSAFE_className": true,
-        "UNSAFE_style": true
-      },
-      "variants": {
-        "size": [
-          "sm",
-          "md",
-          "lg"
-        ]
-      },
-      "states": [
-        "disabled",
-        "required",
-        "defaultOpen",
-        "hideLabel"
-      ]
-    },
-    {
-      "name": "MultiSelectOption",
-      "kind": "type-only",
-      "source": "src/components/Combobox/Combobox.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "Combobox",
-      "definition": "type MultiSelectOption = ComboboxOption"
-    },
-    {
-      "name": "MultiSelectProps",
-      "kind": "type-only",
-      "source": "src/components/Combobox/Combobox.tsx",
-      "status": "deprecated",
-      "description": null,
-      "partOf": "Combobox",
-      "propsOf": "MultiSelect"
-    },
-    {
       "name": "Nav",
       "kind": "component",
       "source": "src/components/Nav/Nav.tsx",
@@ -11677,7 +11196,7 @@
           },
           {
             "situation": "Many filters, or a form with a submit",
-            "instead": "`Drawer` or `Dialog`"
+            "instead": "`Dialog` (or a side `Dialog`)"
           }
         ],
         "do": {

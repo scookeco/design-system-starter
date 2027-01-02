@@ -60,10 +60,6 @@ interface MultipleComboboxProps extends ComboboxBaseProps {
 /** `selection` chooses the value: a string or null (default), or a list with `selection="multiple"`. */
 export type ComboboxProps = SingleComboboxProps | MultipleComboboxProps;
 
-/** @deprecated Use `ComboboxProps` with `selection="multiple"`. */
-export type MultiSelectProps = Omit<MultipleComboboxProps, 'selection'>;
-/** @deprecated Use `ComboboxOption`. */
-export type MultiSelectOption = ComboboxOption;
 
 /** The chosen values as removable chips, in the field before the input. */
 function Chosen({ options, removeLabel }: { options: readonly ComboboxOption[]; removeLabel: (label: string) => string }) {
@@ -228,9 +224,4 @@ function MultipleCombobox({
  */
 export function Combobox(props: ComboboxProps) {
   return props.selection === 'multiple' ? <MultipleCombobox {...props} /> : <SingleCombobox {...props} />;
-}
-
-/** @deprecated Use `<Combobox selection="multiple" />`. Kept for one release. */
-export function MultiSelect(props: MultiSelectProps) {
-  return <MultipleCombobox {...props} selection="multiple" />;
 }
