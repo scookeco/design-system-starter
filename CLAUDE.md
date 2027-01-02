@@ -28,6 +28,16 @@ Before proposing a merge of two components, read `docs/decisions/` (choices that
 
 Work on a branch. Never commit to `main` directly.
 
+## Working rules for agents
+
+- Search for existing code before writing new code (`rg` the name, and the manifest, before creating a component).
+- Ask before adding a dependency. Check that it exists and is maintained before proposing it.
+- Tidy and change behaviour in separate commits.
+- Before saying work is done, run `npm run check` (and `npm test`, and the affected browser tests) and show the output.
+- Use the words in `docs/glossary.md`: "primitive", "tier", "layer", "shell" and "unit" each mean one thing.
+
+Optional Claude Code hooks (typecheck before finishing, protect test files) are in `docs/agent-hooks.md`. They are not enabled by default.
+
 ## Repo map
 
 - `tokens/`: DTCG source (primitive → semantic → component). The only place values live.
